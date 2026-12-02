@@ -21,6 +21,15 @@ export interface Writing {
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
   {
+    slug: 'aims-line-by-line',
+    title: 'AIMS, line by line: where a signed-authority substrate already complies, and what it still owes',
+    description:
+      'An outside reviewer read our public code against the IETF agent identity model. The draft, requirement by requirement; signed MCP authorization against OAuth, capability by capability; the conventional assembly, the reviewer’s recommendation and our design side by side; what Cloudflare provides and what it does not; and twelve gaps, each with what closes it.',
+    kind: 'essay',
+    date: '2026-12-02',
+    file: 'aims-line-by-line.md',
+  },
+  {
     slug: 'testing-a-theory-of-the-interface-with-an-ontology',
     title: 'A machine proposed a theory of the silicon interface. The hard part was building what could prove it wrong.',
     description:
