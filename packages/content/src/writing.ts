@@ -22,9 +22,9 @@ export interface Writing {
 const AUTHORED: readonly Writing[] = [
   {
     slug: 'aims-line-by-line',
-    title: 'AIMS, line by line: where a signed-authority substrate already complies, and what it still owes',
+    title: 'AIMS, line by line: how a signed-authority substrate meets the IETF agent identity model, and where it differs on purpose',
     description:
-      'An outside reviewer read our public code against the IETF agent identity model. The draft, requirement by requirement; signed MCP authorization against OAuth, capability by capability; the conventional assembly, the reviewer’s recommendation and our design side by side; what Cloudflare provides and what it does not; and twelve gaps, each with what closes it.',
+      'Every normative requirement of the WIMSE working group’s AIMS draft, met by a named mechanism, three of them by equivalences declared up front. The architecture layer by layer, signed MCP authorization beside OAuth, the per-estate conformance statement an assessor receives, and the deliberate differences: because authority lives on chain, because the estates run on Cloudflare Workers, and because we chose to.',
     kind: 'essay',
     date: '2026-12-02',
     file: 'aims-line-by-line.md',
