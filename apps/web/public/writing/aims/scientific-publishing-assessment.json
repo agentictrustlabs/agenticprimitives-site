@@ -1,0 +1,388 @@
+{
+  "title": "AIMS assessment for the ISL Vitkavage reconstruction, edition 3",
+  "assessedOn": "2026-12-05",
+  "draft": "https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01",
+  "profile": "M1–M17 are the Agentic Primitives numbering for draft revision 01.",
+  "scope": {
+    "operation": "Publish the reconstructed scientific report, then retrieve and verify a quotation as an entitled reader. Include the sign-in, publisher, gateway, record tool, entitlement and audit boundaries supporting that operation.",
+    "subject": "interface-study-vitkavage-1990",
+    "edition": 3,
+    "exclusions": "Town-wide discovery, unrelated federation endpoints, other Home/Workspace workloads, other scientific editions and the broader Estate assurance score.",
+    "implementationSourceRevision": "e93f2745538351b64869eeb47a935df277b0b778",
+    "recordRevision": "5512de49097623b297730884a993cf7e0fb46d43",
+    "scientificSource": "https://archive.org/details/DTIC_ADA231244",
+    "companionArticle": "https://agenticprimitives.dev/writing/aims-in-scientific-publishing",
+    "versionedEntitledReader": "https://isl-publishing-web.richardpedersen3.workers.dev/@isl/interface-study-vitkavage-1990/v/3/3"
+  },
+  "dispositions": {
+    "Local check": "Selected behavior was observed in publishing fixtures. The row specifies any deployed or wider in-path verification needed.",
+    "Partial": "There is relevant artifact or implementation evidence. The whole scoped property has not been demonstrated.",
+    "Open": "No evidence of the required property was found for the participating components.",
+    "Conditional": "The rule applies when the cited protocol is used; the recorded reader exchange used a different credential type."
+  },
+  "evidence": {
+    "edition": {
+      "kind": "Fresh offline verification of actual release artefacts",
+      "date": "2026-12-05",
+      "archiveRevision": "5512de49097623b297730884a993cf7e0fb46d43",
+      "path": "works/interface-study-vitkavage-1990/releases/v3/",
+      "reader": "https://isl-publishing-web.richardpedersen3.workers.dev/@isl/interface-study-vitkavage-1990/v/3/1",
+      "method": "Using the ISL domain functions commitParts, workRoot and matchQuote, compared each archived part’s raw SHA-256, canonical content commitment, block count and block root with the manifest. Rebuilt the work root. Matched the historical test quotation and checked both cited edition roots against their archived manifests.",
+      "result": {
+        "edition": "3.0.0",
+        "parts": 14,
+        "blocks": 114,
+        "sha256AndCommitmentsMatched": 14,
+        "workRoot": "0xfcd44f55dcebd59aa4970988eaa9ab56e111d190c05008367eaa41e84661b2a1",
+        "citedSourceEditionsChecked": 2,
+        "exactQuoteMatches": 1,
+        "manifestFileSha256": "8ebdff0780e282489b855740b3afa80dca1ae07c2b69a155ea18ef3c3d657568",
+        "capturedReceipt": {
+          "date": "2026-11-13T16:23:57.635Z",
+          "endpoint": "Loopback gateway and synthetic Home in the recorded publishing runner. The receipt reports unchanged on that check.",
+          "result": "unchanged",
+          "publisherSignature": "verified",
+          "commitmentsEqual": true,
+          "quote": "verified"
+        }
+      },
+      "sourceEditions": [
+        {
+          "work": "paper-vitkavage-1990",
+          "edition": 1,
+          "kind": "technical report"
+        },
+        {
+          "work": "paper-vitkavage-1990-2",
+          "edition": 1,
+          "kind": "journal paper"
+        }
+      ]
+    },
+    "signature": {
+      "kind": "Fresh read-only signature verification of the actual release",
+      "observedAt": "2026-12-05T16:55:50.732Z",
+      "chainId": 34348,
+      "blockNumber": 189142,
+      "blockHash": "0xe80595a9088c48eb80ed60d60a2cd64bdc563eed6628f7d766c49df284975a75",
+      "blockTime": "2026-12-05T16:54:05Z",
+      "releaseId": "0xe15992b8effa59e6c37a99db75ca9b425f14eea188b165961fa92c3721c99e74",
+      "method": "Verified the EIP-191 signature over the raw release ID with viem verifyMessage at the pinned block, independently recovered the signer address and checked deployed code at that block.",
+      "result": "Signature recovery matched the release’s recorded publisher. Its address had no deployed code at the checked block. This verifies ECDSA publisher signing for v3. Workload enrollment and human consent are separate checks.",
+      "standard": "https://eips.ethereum.org/EIPS/eip-191"
+    },
+    "november": {
+      "kind": "Previously recorded release check",
+      "path": "evaluations/isl_publishing_live_receipt.json",
+      "captureTime": "2026-11-13T16:23:57.635Z",
+      "hostContext": "The runner used a loopback gateway and synthetic Home. Receipt field action was unchanged.",
+      "result": "Edition 3, 14 parts, publisher signature verified, commitments equal, quote verified. Historical outcome, not a new production publication.",
+      "sourceReceiptSha256": "a4fe77277d795b65b26ffebf217c1afeba389f72cf22a7753abaef85b404b6f0"
+    },
+    "local_flow": {
+      "kind": "Fresh local end-to-end publishing fixture",
+      "command": "pnpm publishing:e2e --knowledge-smoke",
+      "date": "2026-12-05",
+      "result": "12 checks passed through the actual publishing gateway code under local workerd with a synthetic Home and disposable D1. Included publisher sign-in, work publication, attributed review, a second version, and preservation of review history. The local chain RPC was disabled."
+    },
+    "targeted": {
+      "kind": "Fresh local targeted fixtures",
+      "package": "apps/isl-publishing-a2a",
+      "files": [
+        "test/release.test.ts",
+        "test/record-release.test.ts",
+        "test/entitlements.test.ts",
+        "test/quote.test.ts"
+      ],
+      "date": "2026-12-05",
+      "result": "10 selected tests passed. Covered release digest reproduction, recording/deduplication, attribution and work scoping, reading, entitlement revocation and quote proofs. The test count is independent of the number of AIMS requirements.",
+      "commandFromPackage": "pnpm exec vitest run test/release.test.ts test/record-release.test.ts test/entitlements.test.ts test/quote.test.ts --testNamePattern 'reproduces a Home page release byte-for-byte|queues every release once|a claimed release is not taken by an overlapping drain|queues the whole backfill only with a publisher contribute entitlement|the demo subject .* reads every work|a work-scoped grant opens that work and no other|a revoked entitlement is 403 again|grants once \\(idempotent\\)|verified: exact hash match on a signed work|a sentence from inside a paragraph' --reporter=verbose"
+    },
+    "privacy": {
+      "kind": "Fresh local fixture observations",
+      "paths": [
+        "apps/isl-publishing-a2a/test/science.test.ts",
+        "apps/isl-publishing-a2a/test/entitlements.test.ts",
+        "apps/isl-publishing-a2a/test/record-release.test.ts"
+      ],
+      "result": "Four scoped fixture checks passed for represented-reader token handling, restricted-release archiving, revocation/regrant and members-only read withdrawal. Selections can overlap the targeted suite."
+    },
+    "reader": {
+      "kind": "Source review supported by local fixtures",
+      "paths": [
+        "apps/isl-publishing-a2a/src/auth.ts",
+        "apps/isl-publishing-a2a/src/readers.ts",
+        "apps/isl-publishing-a2a/src/index.ts",
+        "apps/isl-publishing-a2a/test/entitlements.test.ts"
+      ],
+      "result": "Home ID token or configured service reader; issuer/audience/subject checks on the ID-token route; work-scoped D1 grants re-evaluated at read time. No OAuth access-token resource exchange is claimed for the selected reader operation."
+    },
+    "gateway": {
+      "kind": "Source and configuration review",
+      "paths": [
+        "apps/isl-publishing-a2a/src/agent.ts",
+        "apps/isl-publishing-a2a/src/index.ts",
+        "apps/isl-publishing-a2a/src/record-release.ts",
+        "apps/isl-mcp/src/index.ts"
+      ],
+      "result": "The application distinguishes the calling person, publishing service and backend tools. The native agent signing implementation binds a request to recipient, body, time and nonce. Recording deduplication and full publication retries have different semantics."
+    },
+    "release_source": {
+      "kind": "Source and release review",
+      "paths": [
+        "apps/isl-publishing-a2a/src/release.ts",
+        "apps/isl-publishing-a2a/src/index.ts",
+        "packages/isl-publishing-domain/src/manifest.ts"
+      ],
+      "result": "Release identity binds content and publisher. The verifier recognises multiple signature modes and records verified, invalid, unsigned or unchecked status. A verified release is evidence about that edition, not an end-to-end attestation of requester identity or the approval path."
+    },
+    "audit_source": {
+      "kind": "Source and record-schema review",
+      "paths": [
+        "apps/isl-mcp/migrations/0008_living_record.sql",
+        "apps/isl-publishing-a2a/src/readers.ts",
+        "apps/isl-publishing-a2a/src/record-release.ts"
+      ],
+      "result": "Append-only entitlement grants/revocations, releases, events and source references have useful audit data. An integrity-protected, retained decision/remediation chain containing all seven AIMS fields was not established by the release artefacts."
+    },
+    "config": {
+      "kind": "Reviewed configuration at the pinned source revision",
+      "paths": [
+        "apps/isl-publishing-a2a/wrangler.toml",
+        "apps/isl-mcp/wrangler.toml",
+        "apps/isl-mcp/src/index.ts"
+      ],
+      "result": "The reviewed publishing-to-MCP configuration selects the transitional credential; verification of the workspace delegation per MCP call is implemented as a separately enabled mode. Repository configuration alone does not attest to every running instance."
+    },
+    "protocols": {
+      "kind": "Public discovery and pinned implementation review",
+      "readerAgentCard": "https://isl-publishing-web.richardpedersen3.workers.dev/.well-known/agent-card.json",
+      "readerCardProtocol": "A2A 0.3.0",
+      "scienceAgentCard": "https://isl-publishing-web.richardpedersen3.workers.dev/api/science/.well-known/agent-card.json",
+      "scienceCardProtocol": "A2A 1.0 over JSON-RPC",
+      "islMcpRevision": "2025-06-18",
+      "result": "Discovery identifies supported interfaces. Only the protocols used by the chosen publish/read operation need a deployment-level security assessment."
+    }
+  },
+  "requirements": [
+    {
+      "id": "M1",
+      "requirement": "Uniquely identify the agent",
+      "draftSection": "6",
+      "disposition": "Partial",
+      "observed": "Edition 3 identifies a publisher address, and the reader gateway associates a verified Home subject with its entitlements. The stored release also identifies the account that acted.",
+      "verificationNeeded": "Capture the publishing agent and the record-service caller as distinct authenticated principals in the same run.",
+      "evidence": [
+        "edition",
+        "gateway",
+        "reader"
+      ]
+    },
+    {
+      "id": "M2",
+      "requirement": "Assign one WIMSE identifier per agent",
+      "draftSection": "6",
+      "disposition": "Open",
+      "observed": "The publication record uses account identifiers. The reviewed publishing path supplied no WIMSE identifier mapping for the participating agents.",
+      "verificationNeeded": "Resolve each participating agent to its one WIMSE identifier and match the result at the receiver.",
+      "evidence": [
+        "config",
+        "release_source"
+      ]
+    },
+    {
+      "id": "M3",
+      "requirement": "Bind a credential to its agent",
+      "draftSection": "7",
+      "disposition": "Partial",
+      "observed": "At the pinned Faithchain block, EIP-191 signature recovery matched the edition’s publisher address, which had no deployed code. This authenticates the release signer. The tool caller’s workload credential is a separate proof.",
+      "verificationNeeded": "At the record service, verify a request signed by the enrolled workload key and tie its live binding to the expected publishing or workspace agent.",
+      "evidence": [
+        "signature",
+        "config",
+        "release_source"
+      ]
+    },
+    {
+      "id": "M4",
+      "requirement": "Enforce explicit credential expiry",
+      "draftSection": "7",
+      "disposition": "Partial",
+      "observed": "Home token verification checks expiry when present. The delegated release-signing path checks the signing time against the delegation’s validity window. The publishing path also has a transitional service credential.",
+      "verificationNeeded": "Test explicit expiry, refusal and renewal at the consumers of the credentials this workflow uses, including the gateway-to-record credential. Keep the historical edition signature verifiable after its signing session ends.",
+      "evidence": [
+        "config",
+        "release_source",
+        "reader"
+      ]
+    },
+    {
+      "id": "M5",
+      "requirement": "Keep credentials out of the model",
+      "draftSection": "8",
+      "disposition": "Partial",
+      "observed": "A fixture showed that the gateway kept the represented reader’s identity token out of downstream record-tool arguments. Publishing connectors assemble tool credentials outside the model.",
+      "verificationNeeded": "Trace model inputs, tool returns and errors through this publishing operation using harmless test markers for its credentials.",
+      "evidence": [
+        "privacy",
+        "gateway"
+      ]
+    },
+    {
+      "id": "M6",
+      "requirement": "Consider relay and replay of a signed request",
+      "draftSection": "9.2.3",
+      "disposition": "Partial",
+      "observed": "Native request signing binds a body, audience, nonce and time. Local tests show the recorder queues an edition once, including when two workers try to claim it.",
+      "verificationNeeded": "Verify recipient binding and retry behavior across the complete publish request, including a restart between signing and recording. Queue deduplication covers one stage.",
+      "evidence": [
+        "gateway",
+        "targeted"
+      ]
+    },
+    {
+      "id": "M7",
+      "requirement": "Use the represented subject at an OAuth resource",
+      "draftSection": "10.3",
+      "disposition": "Conditional",
+      "observed": "The assessed reader route uses a Home identity token and a current work entitlement. The archived flow supplies no OAuth access-token exchange for this operation.",
+      "verificationNeeded": "If an OAuth-protected MCP client is used for this publication, show its resource server evaluating the subject along with audience, scope and other relevant claims.",
+      "evidence": [
+        "reader",
+        "config"
+      ]
+    },
+    {
+      "id": "M8",
+      "requirement": "Bind a solicited confirmation to a verifiable grant",
+      "draftSection": "10.8",
+      "disposition": "Partial",
+      "observed": "The edition has a verifiable publisher signature, and the gateway supports delegated publishing. The archived signature proves assent to the finished edition. The grant behind the proposed edition’s UI confirmation was not in the inspected evidence.",
+      "verificationNeeded": "Link the confirmation for a publication to its issuing authority, grant, checked plan and matching release, including the declared native equivalent when used.",
+      "evidence": [
+        "signature",
+        "release_source",
+        "local_flow"
+      ]
+    },
+    {
+      "id": "M9",
+      "requirement": "Require authority beyond a confirmation in the interface",
+      "draftSection": "10.8",
+      "disposition": "Partial",
+      "observed": "The Home publishing operation and the release verifier distinguish a verified owner signature from an unsigned or unchecked result. The archive can retain the verification status alongside a release.",
+      "verificationNeeded": "Record the same proposed release staying pending after a UI-only confirmation and completing after the required authority is presented.",
+      "evidence": [
+        "release_source",
+        "local_flow"
+      ]
+    },
+    {
+      "id": "M10",
+      "requirement": "Limit disclosure of a user’s identity",
+      "draftSection": "10.10",
+      "disposition": "Local check",
+      "observed": "The publishing gateway verified an on-behalf-of reader and omitted the reader token from the record-tool arguments. A second fixture kept restricted text and images out of a release archive.",
+      "verificationNeeded": "Capture the identity information the receiving service actually sees for one deployed entitled read and compare it with its intended audience.",
+      "evidence": [
+        "privacy",
+        "reader"
+      ]
+    },
+    {
+      "id": "M11",
+      "requirement": "Reconstruct what an agent did and under whose authority",
+      "draftSection": "11",
+      "disposition": "Partial",
+      "observed": "The archive links publisher, edition, content and two source versions. The stored November check also identifies the verified quotation. These reconstruct the publication outcome.",
+      "verificationNeeded": "Join the caller, authority decision, workload, tool invocation, release and subsequent entitled read under traceable request identifiers.",
+      "evidence": [
+        "edition",
+        "november",
+        "gateway"
+      ]
+    },
+    {
+      "id": "M12",
+      "requirement": "Enforce revoked or reduced rights promptly",
+      "draftSection": "11",
+      "disposition": "Local check",
+      "observed": "A publishing fixture withdrew a reader grant after successful access and refused the next read. A fresh grant restored access. A members-only fixture also refused a read following withdrawal.",
+      "verificationNeeded": "Measure the first affected request after a reader downgrade and a publishing delegation withdrawal at the deployed services for this flow.",
+      "evidence": [
+        "privacy",
+        "reader",
+        "targeted"
+      ]
+    },
+    {
+      "id": "M13",
+      "requirement": "Stop using stale authorization after a change",
+      "draftSection": "11",
+      "disposition": "Local check",
+      "observed": "The gateway rechecks active entitlements on reads. The same signed-in reader lost access after withdrawal. This exercised a previously authorized reader against the work.",
+      "verificationNeeded": "Verify any downstream cached decision or credential used by this route after withdrawal and after any risk notifications the route accepts.",
+      "evidence": [
+        "privacy",
+        "reader"
+      ]
+    },
+    {
+      "id": "M14",
+      "requirement": "Persist authorization decisions and remediation",
+      "draftSection": "11",
+      "disposition": "Partial",
+      "observed": "The publication service appends D1 grant and revocation records. It also records release and withdrawal events. A local two-edition run preserved the earlier review.",
+      "verificationNeeded": "Follow a durable sequence from the access verdict to its associated revocation or other remediation for this publication.",
+      "evidence": [
+        "reader",
+        "audit_source",
+        "local_flow"
+      ]
+    },
+    {
+      "id": "M15",
+      "requirement": "Make security audit records tamper-evident and retain them",
+      "draftSection": "11",
+      "disposition": "Partial",
+      "observed": "The signed manifest and reconstructed part roots establish the edition’s content integrity. The living record permits scientific content to be read back and verified.",
+      "verificationNeeded": "Verify tamper evidence, declared retention and recovery for the authorization and remediation log itself.",
+      "evidence": [
+        "edition",
+        "signature",
+        "audit_source"
+      ]
+    },
+    {
+      "id": "M16",
+      "requirement": "Record the seven pieces of decision context",
+      "draftSection": "11",
+      "disposition": "Partial",
+      "observed": "The publishing records contain actors, works, actions, times and content fingerprints. Withdrawal records can carry a reason.",
+      "verificationNeeded": "Recover one correlated example with authenticated agent, represented subject if applicable, resource, action and verdict, time and request ID, security posture, and remediation with cause.",
+      "evidence": [
+        "audit_source",
+        "reader",
+        "edition"
+      ]
+    },
+    {
+      "id": "M17",
+      "requirement": "Apply the security guidance of protocols in use",
+      "draftSection": "14",
+      "disposition": "Partial",
+      "observed": "The ISL publishing reader card declares A2A 0.3.0. Its separate science card advertises A2A 1.0 over JSON-RPC. The checked ISL MCP implementation uses the 2025-06-18 revision.",
+      "verificationNeeded": "Identify which interfaces this edition’s publish and read actually traverse, then verify their applicable signature, token, audience, transport and privacy controls on that deployment.",
+      "evidence": [
+        "config",
+        "protocols"
+      ]
+    }
+  ],
+  "resultCounts": {
+    "Partial": 12,
+    "Open": 1,
+    "Conditional": 1,
+    "Local check": 3
+  }
+}

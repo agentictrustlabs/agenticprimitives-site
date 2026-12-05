@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="730" viewBox="0 0 600 730" role="img" aria-labelledby="title desc">
+  <title id="title">How an ISL publishing request reaches the scientific record</title>
+  <desc id="desc">This is the ISL native authority design with workspace delegation enabled. A scientist submits a reconstruction through their Home and person agent. The publishing Worker receives the Agent2Agent request and presents the workspace’s delegation when calling an MCP tool. In this mode, the backend verifies the grant on chain and checks the requested operation. A signed edition identifies its sources. A review cites evidence for a particular version.</desc>
+  <defs>
+    <style>
+      text { font-family: Inter, system-ui, 'DejaVu Sans', sans-serif; }
+      .heading { font-size: 26px; font-weight: 700; letter-spacing: -.7px; }
+      .copy { font-size: 21px; }
+      .icon { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="600" height="730" fill="#f7f8f5"/>
+  <rect width="600" height="7" fill="#0f766e"/>
+  <text x="25" y="43" fill="#16635b" font-size="17" font-weight="700" letter-spacing="1.6">ISL PUBLISHING · NATIVE AUTHORITY DESIGN</text>
+  <text x="24" y="86" fill="#102a42" font-size="37" font-weight="700" letter-spacing="-1.5">Who can publish a study?</text>
+
+  <g transform="translate(24 112)">
+    <rect width="268" height="144" rx="13" fill="#e7eef4" stroke="#9aafbe" stroke-width="1.5"/>
+    <g class="icon" color="#29516d" transform="translate(17 17)">
+      <circle cx="14" cy="8" r="5.5"/>
+      <path d="M3 27c0-6 5-11 11-11s11 5 11 11"/>
+    </g>
+    <text x="56" y="41" fill="#173952" class="heading">Person agent</text>
+    <text x="17" y="78" fill="#304e66" class="copy">The scientist submits</text>
+    <text x="17" y="106" fill="#304e66" class="copy">a reconstruction</text>
+    <text x="17" y="134" fill="#304e66" class="copy">through their Home.</text>
+  </g>
+  <g transform="translate(308 112)">
+    <rect width="268" height="144" rx="13" fill="#dfefe8" stroke="#91b9ab" stroke-width="1.5"/>
+    <g class="icon" color="#21695b" transform="translate(15 17)">
+      <circle cx="9" cy="9" r="6"/>
+      <path d="m14 13 12 12 4-4-3-3-3 2-3-3 2-2-6-6"/>
+    </g>
+    <text x="54" y="41" fill="#155448" class="heading">Workspace</text>
+    <text x="17" y="78" fill="#2a594e" class="copy">Its agent delegates</text>
+    <text x="17" y="106" fill="#2a594e" class="copy">limited authority to</text>
+    <text x="17" y="134" fill="#2a594e" class="copy">the workload.</text>
+  </g>
+
+  <g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 257v46m-6-8 6 8 6-8" stroke="#315872"/>
+    <path d="M352 257v46m-6-8 6 8 6-8" stroke="#237060"/>
+  </g>
+  <text x="89" y="288" fill="#315872" font-size="19">A2A request</text>
+  <text x="370" y="288" fill="#236455" font-size="19">Signed grant</text>
+
+  <g transform="translate(24 309)">
+    <rect width="552" height="96" rx="13" fill="#1c405d"/>
+    <g class="icon" color="#c2deeb" transform="translate(21 26)">
+      <rect x="1" y="1" width="39" height="15" rx="3"/>
+      <rect x="1" y="24" width="39" height="15" rx="3"/>
+      <path d="M8 9h12m-12 23h12"/>
+      <circle cx="32" cy="8.5" r="1.3" fill="currentColor"/><circle cx="32" cy="31.5" r="1.3" fill="currentColor"/>
+    </g>
+    <text x="82" y="37" fill="#fff" class="heading">Publishing Worker</text>
+    <text x="82" y="71" fill="#e3eff5" class="copy">Presents the grant with each MCP tool call.</text>
+  </g>
+  <path d="M66 406v23m-6-8 6 8 6-8" fill="none" stroke="#386071" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(24 436)">
+    <rect width="552" height="101" rx="13" fill="#e3f0eb" stroke="#8aaf9f" stroke-width="1.5"/>
+    <g class="icon" color="#246c5d" transform="translate(22 27)">
+      <path d="m19 0 16 6v12c0 9-7 17-16 22C10 35 3 27 3 18V6z"/>
+      <path d="m11 20 6 6 12-14"/>
+    </g>
+    <text x="82" y="35" fill="#174f44" class="heading">ISL MCP backend</text>
+    <text x="82" y="65" fill="#27594d" class="copy">With workspace delegation enabled,</text>
+    <text x="82" y="90" fill="#27594d" class="copy">checks the grant on chain for each call.</text>
+  </g>
+
+  <path d="M24 566h552" stroke="#b1c1bd" stroke-width="1.5"/>
+  <text x="25" y="597" fill="#29516b" font-size="17" font-weight="700" letter-spacing="1.8">THE SCIENTIFIC RECORD</text>
+  <path d="M298 617v86" stroke="#c0cac9" stroke-width="1.5"/>
+  <text x="25" y="638" fill="#173952" class="heading">Signed edition</text>
+  <text x="25" y="668" fill="#344d5c" class="copy">Identifies the work and</text>
+  <text x="25" y="695" fill="#344d5c" class="copy">its source releases.</text>
+  <text x="321" y="638" fill="#174f44" class="heading">Scientific review</text>
+  <text x="321" y="668" fill="#344d5c" class="copy">Cites evidence for a</text>
+  <text x="321" y="695" fill="#344d5c" class="copy">specific version.</text>
+</svg>

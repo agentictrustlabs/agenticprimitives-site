@@ -21,6 +21,15 @@ export interface Writing {
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
   {
+    slug: 'aims-in-scientific-publishing',
+    title: 'Who can publish a scientific finding? AIMS in practice',
+    description:
+      'One silicon study reports both 1.8 and 1.08. Follow the disputed value through a signed edition, then see how the scientific publishing workflow measures up to all 17 AIMS requirements.',
+    kind: 'essay',
+    date: '2026-12-05',
+    file: 'aims-in-scientific-publishing.md',
+  },
+  {
     slug: 'aims-line-by-line',
     title: 'How Agentic Primitives extends the AIMS workload model',
     description:
