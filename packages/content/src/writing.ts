@@ -22,9 +22,9 @@ export interface Writing {
 const AUTHORED: readonly Writing[] = [
   {
     slug: 'aims-line-by-line',
-    title: 'How Faithnet measures up to AIMS, requirement by requirement',
+    title: 'How Agentic Primitives extends the AIMS workload model',
     description:
-      'Follow a 10 USDC payment from Pete to Joe through two architecture diagrams. See how Faithnet Estate demonstrated 15 of 17 AIMS requirements and what still needs proof.',
+      'Pete approves a 10 USDC payment to Joe. Follow the signed instruction across a change of Cloudflare Worker, from the treasury account that authorizes it to the receipt that records the outcome.',
     kind: 'essay',
     date: '2026-12-02',
     file: 'aims-line-by-line.md',
