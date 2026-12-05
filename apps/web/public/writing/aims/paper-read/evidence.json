@@ -332,9 +332,12 @@
         "apps/home/src/lib/org-membership.ts",
         "apps/home/src/lib/workspace-governor.ts",
         "apps/home/server/connect/org-membership.ts",
-        "apps/home/server/connect/related-orgs.ts"
+        "apps/home/server/connect/related-orgs.ts",
+        "apps/home/src/lib/membership-write.ts",
+        "apps/agent-runtime/src/interactions-do.ts"
       ],
-      "evidenceLimit": "Storage destinations are verified in the ceremony implementation. No private reader vault, workspace governance wire or per-reader transaction was sampled for this map."
+      "evidenceLimit": "Storage destinations are verified in the ceremony implementation. No private reader vault, workspace governance wire or per-reader transaction was sampled for this map.",
+      "readerMembershipRecord": "The Home membership.put handler writes the membership and credential subject into the person agent’s vault under org.membership:<lowercase organization address>. The credential subject links the admission decision and reader acceptance. The bilateral relationship credential, when countersigned, is a separate record with a copy in each vault."
     },
     "workbenchImplementation": {
       "repository": "isl-discovery-harness",
