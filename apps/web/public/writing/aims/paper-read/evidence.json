@@ -82,5 +82,46 @@
       "observed": "A member granted access at the publisher reads a members-only work and its image. Revoking that fixture grant closes subsequent page and image reads."
     }
   ],
-  "outstandingProductionWitness": "A real member's correlated read of this edition, linking the workspace audience, MCP tool call, publisher service authorization and returned digest. The public demo identity cannot exercise the member success case."
+  "outstandingProductionWitness": "A real member's correlated read of this edition, linking the workspace audience, MCP tool call, publisher service authorization and returned digest. The public demo identity cannot exercise the member success case.",
+  "assessmentComparison": {
+    "estateStatement": "https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/statement.json",
+    "estateDemonstrated": 15,
+    "estateTotal": 17,
+    "estateStillToDemonstrate": [
+      "M4",
+      "M17"
+    ],
+    "paperEvidenceCoverage": {
+      "applicable": 15,
+      "withControlOrPartialEvidence": 11,
+      "localControlTests": [
+        "M9",
+        "M12"
+      ],
+      "sourceReviewedControls": [
+        "M5",
+        "M10"
+      ],
+      "partialEvidence": [
+        "M1",
+        "M3",
+        "M4",
+        "M6",
+        "M11",
+        "M14",
+        "M17"
+      ],
+      "openForThisRead": [
+        "M2",
+        "M13",
+        "M15",
+        "M16"
+      ],
+      "outsideThisRead": [
+        "M7",
+        "M8"
+      ]
+    },
+    "interpretation": "The Estate number counts demonstrations in its audited scope. The Paper number counts applicable rows with supporting implementation or test evidence, including partial findings. The two measures cannot be compared as pass rates."
+  }
 }

@@ -6,6 +6,8 @@ Open the ISL workbench, choose **Studies**, open **Akgül Taner 2026**, then cho
 
 The IETF’s **AI Identity Management System (AIMS)** draft asks how a running agent proves who it is, what it can do for someone else, and how an operator can later reconstruct its actions. A single page turn gives us a precise way to examine all three questions. It also lets us distinguish what the application implements from what we can demonstrate for a real member in production. [IETF AIMS draft, revision 01](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01)
 
+**How this relates to Faithnet’s 15 of 17.** The Estate audit demonstrated 15 requirements at the Faithnet services it tested. For this particular Paper tab, 15 requirements apply and 11 have implementation or test evidence of varying strength. Four remain open for the tab. The two numbers measure different things. The [side-by-side assessment](#the-17-aims-checks-for-this-read) shows where we can reuse the Estate’s evidence and where this application makes a decision of its own.
+
 ## One study, two publications
 
 Fatma Betül Akgül Taner studied how cleaning, surface treatment and hydrogen annealing affect electrically active defects where silicon meets its oxide. The **original paper** reports the experiment. The **ISL study report** describes ISL’s attempt to reproduce it. The Paper tab follows an explicit link from the second publication to the first. [Journal article and DOI](https://doi.org/10.1007/s11664-026-13147-8)
@@ -59,6 +61,15 @@ Four local tests exercised the decisions independently. The MCP fixture listed t
 ## The 17 AIMS checks for this read
 
 The numbers below follow the Agentic Primitives crosswalk for draft 01. M1 through M16 track explicit requirements. M17 tracks the draft’s instruction to apply the security considerations of the protocols in use. Each row concerns **this paper read**. “Local test” means an executable check with fixtures. “Source” identifies a control in the implementation. “Open” identifies evidence or a control still needed. [AIMS identifiers and credentials](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-6) · [How the draft treats compliance evidence](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-13)
+
+| Assessment | Evidence and remaining checks |
+| --- | --- |
+| Faithnet Estate | **15 of 17 demonstrated** at the audited service boundaries. The two unfinished demonstrations are M4 (explicit credential expiry) and M17 (protocol security). |
+| ISL Paper tab | **11 of 15 applicable checks have supporting evidence.** Two have locally tested behavior (M9, M12), two have controls identified in source (M5, M10), and seven have partial evidence (M1, M3, M4, M6, M11, M14, M17). Four remain open for this read (M2, M13, M15, M16). M7 and M8 do not apply to this operation. |
+
+**Where the Estate evidence carries over.** An auditor can reuse a demonstration for the part of a request handled by the same verified component under the same policy and configuration. For M13, Faithnet recorded its Vault refusing the next protected read after a grant was revoked. That establishes how the Vault behaves. The Paper tab also keeps previously read pages in browser memory. To close M13 here, we need to see what that browser reuses and what the ISL services authorize after membership changes. The Estate result stands either way. [Published Estate assessment](/writing/aims-line-by-line) · [Estate evidence by requirement](https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/statement.json)
+
+**Where the deployment differs.** For M3, a Faithnet federation receiver verified a request signed by a key enrolled to its workload’s agent. On the Paper tab, the publisher checks the ISL tool service’s bearer credential and its current entitlement. Workspace delegation enforcement is switched off on the deployed ISL MCP Worker. A successful paper read would demonstrate the access decision. Evidence of a cryptographic binding between a workload key and an agent identifier must come from a receiver that enforces that binding. [Paper deployment and test evidence](/writing/aims/paper-read/evidence.json)
 
 ### Identity and authentication
 
