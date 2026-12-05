@@ -45,11 +45,14 @@ export function Markdown({ source }: { source: string }) {
         const b = raw.trim();
         if (!b) return null;
         if (b === '---') return <hr key={i} className="my-10 border-line" />;
-        const img = b.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+        // A Markdown image linked to its own local asset opens at full resolution.
+        const expandable = b.match(/^\[!\[([^\]]*)\]\((\/(?!\/)[^)]+)\)\]\(\2\)$/);
+        const img = expandable ?? b.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
         if (img) {
+          const picture = <img src={img[2]} alt={img[1]} className="w-full rounded-lg border border-line bg-cream" />;
           return (
-            <figure key={i} className="my-8">
-              <img src={img[2]} alt={img[1]} className="w-full rounded-lg border border-line bg-cream" />
+            <figure key={i} className={expandable ? 'relative left-1/2 my-8 w-[min(100vw-2rem,1440px)] -translate-x-1/2' : 'my-8'}>
+              {expandable ? <a href={img[2]} className="block cursor-zoom-in">{picture}</a> : picture}
               <figcaption className="mt-2 text-sm text-slate-500">{img[1]}</figcaption>
             </figure>
           );

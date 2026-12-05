@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1055" viewBox="0 0 1640 1055" role="img" aria-labelledby="title desc">
+<title id="title">ISL membership and authority</title><desc id="desc">Logical relationship and deployment diagram. The reader’s person agent is a member of isl-workbench.org. That organization governs isl-workbench.workspace. Directed grants connect the organization, person, workspace and endpoint delegate key. Workbench, A2A, MCP and Publishing are shown with their separate credentials, records and decisions.</desc>
+<defs>
+<marker id="assoc" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#182c3a" stroke-width="1.65"/></marker>
+<marker id="grant" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#604683" stroke-width="1.65"/></marker>
+<marker id="call" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#165b88"/></marker>
+<marker id="reply" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#165b88" stroke-width="1.65"/></marker>
+</defs>
+<rect width="1640" height="1055" fill="white"/>
+<text x="34" y="47" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#182c3a" text-anchor="start">ISL membership and authority</text>
+<text x="36" y="77" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#4a5863" text-anchor="start">Faithnet Estate  /  Akgül Taner study  /  relationships, signed grants and access to the source paper</text>
+<text x="1605" y="46" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#164b70" text-anchor="end">INFORMATION ARCHITECTURE</text>
+<path d="M34 94 H1606" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<circle cx="155" cy="123" r="7" stroke="#182c3a" fill="white" stroke-width="2"/>
+<path d="M155 130v20 M142 137h26 M155 150l-11 13m11-13 11 13" fill="none" stroke="#182c3a" stroke-width="2" stroke-linejoin="miter"/>
+<text x="178" y="147" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Reader</text>
+<circle cx="736" cy="123" r="7" stroke="#182c3a" fill="white" stroke-width="2"/>
+<path d="M736 130v20 M723 137h26 M736 150l-11 13m11-13 11 13" fill="none" stroke="#182c3a" stroke-width="2" stroke-linejoin="miter"/>
+<text x="759" y="147" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Organization steward</text>
+<circle cx="1044" cy="123" r="7" stroke="#182c3a" fill="white" stroke-width="2"/>
+<path d="M1044 130v20 M1031 137h26 M1044 150l-11 13m11-13 11 13" fill="none" stroke="#182c3a" stroke-width="2" stroke-linejoin="miter"/>
+<text x="1067" y="147" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Workspace custodian</text>
+<path d="M1305 142 H1348" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<rect x="1350" y="110" width="252" height="56" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="1476" y="131" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«PersonAgent»</text>
+<text x="1476" y="155" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#182c3a" text-anchor="middle">Custodian’s person agent</text>
+<path d="M198 166 V218" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="210" y="197" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="start">has custody of</text>
+<path d="M820 166 V218" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="832" y="197" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="start">authorized to act for</text>
+<path d="M1476 166 V218" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="1466" y="197" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="end">holds custody of</text>
+<g aria-label="Reader’s person agent">
+<rect x="38" y="220" width="322" height="138" fill="white" stroke="#182c3a" stroke-width="1.6"/>
+<rect x="38" y="220" width="322" height="58" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="199.0" y="240" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«PersonAgent»</text>
+<text x="199.0" y="265" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#182c3a" text-anchor="middle">Reader’s person agent</text>
+<text x="50" y="302" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Person vault: membership record</text>
+<text x="50" y="325" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">and relationships.data</text>
+<text x="50" y="348" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Selects this identity at sign-in.</text>
+</g>
+<g aria-label="isl-workbench.org">
+<rect x="659" y="220" width="322" height="138" fill="white" stroke="#182c3a" stroke-width="1.6"/>
+<rect x="659" y="220" width="322" height="58" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="820.0" y="240" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«OrganizationAgent»</text>
+<text x="820.0" y="265" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#182c3a" text-anchor="middle">isl-workbench.org</text>
+<text x="671" y="302" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Org vault: membership roster</text>
+<text x="671" y="325" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">org.membership:member:&lt;person&gt;</text>
+<text x="671" y="348" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Stores workspace descriptor.</text>
+</g>
+<g aria-label="isl-workbench.workspace">
+<rect x="1260" y="220" width="342" height="138" fill="white" stroke="#182c3a" stroke-width="1.6"/>
+<rect x="1260" y="220" width="342" height="58" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="1431.0" y="240" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«WorkspaceAgent»</text>
+<text x="1431.0" y="265" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#182c3a" text-anchor="middle">isl-workbench.workspace</text>
+<text x="1272" y="302" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Workspace vault: workspace.governor</text>
+<text x="1272" y="325" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Stores issued governance grants.</text>
+<text x="1272" y="348" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Represented by A2A workloads.</text>
+</g>
+<path d="M360 248 H657" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="508.5" y="239" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.8" font-weight="700" fill="#182c3a" text-anchor="middle">is a member of</text>
+<path d="M658 303 H362" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="510.0" y="294" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.8" font-weight="400" fill="#604683" text-anchor="middle">grants member access</text>
+<path d="M360 351 H657" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="508.5" y="342" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.8" font-weight="400" fill="#604683" text-anchor="middle">grants profile read</text>
+<path d="M981 248 H1258" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="1119.5" y="239" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.8" font-weight="700" fill="#182c3a" text-anchor="middle">governs</text>
+<path d="M981 303 H1258" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="1119.5" y="294" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.4" font-weight="400" fill="#604683" text-anchor="middle">delegates workspace operations¹</text>
+<path d="M1260 351 H983" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="1121.5" y="342" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#604683" text-anchor="middle">grants shared-content read¹</text>
+<path d="M198 360 V491" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="210" y="438" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4a5863" text-anchor="start">connects through</text>
+<path d="M1324 358 V414 H620 V491" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="933" y="403" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#604683" text-anchor="middle">custodian delegates named operations to endpoint key</text>
+<path d="M1483 695 V359" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="1497" y="462" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#4a5863" text-anchor="start">science A2A</text>
+<text x="1497" y="482" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#4a5863" text-anchor="start">represents</text>
+<text x="1497" y="502" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#4a5863" text-anchor="start">this account</text>
+<g aria-label="Faithnet Home">
+<rect x="58" y="494" width="280" height="115" fill="white" stroke="#182c3a" stroke-width="1.6"/>
+<rect x="58" y="494" width="280" height="58" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="198.0" y="514" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Identity provider»</text>
+<text x="198.0" y="539" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#182c3a" text-anchor="middle">Faithnet Home</text>
+<text x="70" y="576" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Issues the person’s ID token.</text>
+<text x="70" y="599" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Projects organization grants.</text>
+</g>
+<g aria-label="AKCS-managed key">
+<rect x="475" y="494" width="288" height="115" fill="white" stroke="#604683" stroke-width="1.6"/>
+<rect x="475" y="494" width="288" height="58" fill="#f1edf6" stroke="#604683" stroke-width="1.6"/>
+<text x="619.0" y="514" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Delegate key»</text>
+<text x="619.0" y="539" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#604683" text-anchor="middle">AKCS-managed key</text>
+<text x="487" y="576" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Signs workload proofs for A2A.</text>
+<text x="487" y="599" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Private key stays in AKCS.</text>
+</g>
+<g aria-label="ISL publisher of record">
+<rect x="883" y="494" width="310" height="115" fill="white" stroke="#604683" stroke-width="1.6"/>
+<rect x="883" y="494" width="310" height="58" fill="#f1edf6" stroke="#604683" stroke-width="1.6"/>
+<text x="1038.0" y="514" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Publisher»</text>
+<text x="1038.0" y="539" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#604683" text-anchor="middle">ISL publisher of record</text>
+<text x="895" y="576" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Issues and revokes document</text>
+<text x="895" y="599" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">and contribution entitlements.</text>
+</g>
+<rect x="1250" y="531" width="195" height="61" fill="#eef2f5" stroke="#182c3a" stroke-width="1.6"/>
+<text x="1348" y="551" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Science principal»</text>
+<text x="1348" y="577" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#182c3a" text-anchor="middle">Contributor</text>
+<path d="M1137 493 V463 H1348 V529" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="1241" y="451" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#604683" text-anchor="middle">grants /contribute</text>
+<path d="M1412 593 V693" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="1402" y="636" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#165b88" text-anchor="end">record.push</text>
+<path d="M198 609 V693" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="211" y="662" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#165b88" text-anchor="start">Home ID token</text>
+<path d="M519 695 V635 H278 V610" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="399" y="624" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="400" fill="#165b88" text-anchor="middle">look up org grants if needed</text>
+<path d="M620 609 V693" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="633" y="662" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4a5863" text-anchor="start">signs for</text>
+<path d="M1040 609 V693" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="1052" y="658" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16.4" font-weight="400" fill="#604683" text-anchor="start">grants publisher:isl/members</text>
+<g aria-label="Workbench / Paper">
+<rect x="40" y="696" width="300" height="115" fill="white" stroke="#164b70" stroke-width="1.6"/>
+<rect x="40" y="696" width="300" height="58" fill="#eaf2f7" stroke="#164b70" stroke-width="1.6"/>
+<text x="190.0" y="716" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Browser application»</text>
+<text x="190.0" y="741" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164b70" text-anchor="middle">Workbench / Paper</text>
+<text x="52" y="778" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Connected user’s tab</text>
+<text x="52" y="801" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Holds ID token in sessionStorage.</text>
+</g>
+<g aria-label="ISL workspace A2A">
+<rect x="475" y="696" width="290" height="115" fill="white" stroke="#164b70" stroke-width="1.6"/>
+<rect x="475" y="696" width="290" height="58" fill="#eaf2f7" stroke="#164b70" stroke-width="1.6"/>
+<text x="620.0" y="716" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Cloudflare Worker»</text>
+<text x="620.0" y="741" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164b70" text-anchor="middle">ISL workspace A2A</text>
+<text x="487" y="778" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Verifies identity and admission.</text>
+<text x="487" y="801" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Sets the reader’s audience.</text>
+</g>
+<g aria-label="ISL MCP">
+<rect x="903" y="696" width="277" height="115" fill="white" stroke="#164b70" stroke-width="1.6"/>
+<rect x="903" y="696" width="277" height="58" fill="#eaf2f7" stroke="#164b70" stroke-width="1.6"/>
+<text x="1041.5" y="716" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Cloudflare Worker»</text>
+<text x="1041.5" y="741" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164b70" text-anchor="middle">ISL MCP</text>
+<text x="915" y="778" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Filters by reader audience.</text>
+<text x="915" y="801" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Service identity: service:isl-mcp</text>
+</g>
+<g aria-label="ISL Publishing">
+<rect x="1333" y="696" width="270" height="115" fill="white" stroke="#164b70" stroke-width="1.6"/>
+<rect x="1333" y="696" width="270" height="58" fill="#eaf2f7" stroke="#164b70" stroke-width="1.6"/>
+<text x="1468.0" y="716" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">«Cloudflare Worker»</text>
+<text x="1468.0" y="741" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#164b70" text-anchor="middle">ISL Publishing</text>
+<text x="1345" y="778" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Document API and science A2A</text>
+<text x="1345" y="801" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Checks the caller’s grant.</text>
+</g>
+<path d="M341 755 H473" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="407.0" y="740" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="700" fill="#165b88" text-anchor="middle">A2A</text>
+<text x="407.0" y="781" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#165b88" text-anchor="middle">Home ID token</text>
+<path d="M766 755 H901" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="833.5" y="740" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="700" fill="#165b88" text-anchor="middle">MCP tool call</text>
+<text x="833.5" y="781" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#165b88" text-anchor="middle">reader audience</text>
+<path d="M1181 755 H1331" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="1256.0" y="740" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.5" font-weight="700" fill="#165b88" text-anchor="middle">HTTP page read</text>
+<text x="1256.0" y="781" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#165b88" text-anchor="middle">service identity</text>
+<path d="M1397 811 V855 H1117 V813" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="1256" y="878" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15.2" font-weight="400" fill="#165b88" text-anchor="middle">science A2A calls MCP record tools</text>
+<path d="M548 811 V902 H483 V925" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="491" y="867" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="middle">reads wire</text>
+<path d="M694 811 V899 H748 V925" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="705" y="844" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#165b88" text-anchor="start">checks local role</text>
+<text x="705" y="865" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#165b88" text-anchor="start">via Workbench API</text>
+<path d="M990 812 V925" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="1002" y="907" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="start">record tools write</text>
+<path d="M1495 811 V899 H1353 V925" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<path d="M1495 899 H1537 V925" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="1392" y="920" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="start">checks</text>
+<text x="1550" y="920" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="start">reads</text>
+<path d="M348 935 C348 925.9 611 925.9 611 935 V984 C611 993.1 348 993.1 348 984 Z" fill="#f6f8fa" stroke="#182c3a" stroke-width="1.5"/>
+<path d="M348 935 C348 942 611 942 611 935" fill="none" stroke="#182c3a" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="479.5" y="962" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3a" text-anchor="middle">A2A RecordStore</text>
+<text x="479.5" y="981" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">admin / service-wire</text>
+<path d="M638 935 C638 925.9 859 925.9 859 935 V984 C859 993.1 638 993.1 638 984 Z" fill="#f6f8fa" stroke="#182c3a" stroke-width="1.5"/>
+<path d="M638 935 C638 942 859 942 859 935" fill="none" stroke="#182c3a" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="748.5" y="962" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3a" text-anchor="middle">Workbench D1</text>
+<text x="748.5" y="981" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">members table · local roles</text>
+<path d="M878 935 C878 925.9 1141 925.9 1141 935 V984 C1141 993.1 878 993.1 878 984 Z" fill="#f6f8fa" stroke="#182c3a" stroke-width="1.5"/>
+<path d="M878 935 C878 942 1141 942 1141 935" fill="none" stroke="#182c3a" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1009.5" y="962" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3a" text-anchor="middle">Git and GraphDB</text>
+<text x="1009.5" y="981" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">scientific record and index</text>
+<path d="M1222 935 C1222 925.9 1461 925.9 1461 935 V984 C1461 993.1 1222 993.1 1222 984 Z" fill="#f6f8fa" stroke="#182c3a" stroke-width="1.5"/>
+<path d="M1222 935 C1222 942 1461 942 1461 935" fill="none" stroke="#182c3a" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1341.5" y="962" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3a" text-anchor="middle">Publishing D1</text>
+<text x="1341.5" y="981" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">entitlements and editions</text>
+<path d="M1475 935 C1475 925.9 1604 925.9 1604 935 V984 C1604 993.1 1475 993.1 1475 984 Z" fill="#f6f8fa" stroke="#182c3a" stroke-width="1.5"/>
+<path d="M1475 935 C1475 942 1604 942 1604 935" fill="none" stroke="#182c3a" stroke-width="1.2" stroke-linejoin="miter"/>
+<text x="1539.5" y="962" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#182c3a" text-anchor="middle">Private R2</text>
+<text x="1539.5" y="981" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#4a5863" text-anchor="middle">page images</text>
+<path d="M34 1007 H1606" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M38 1031 h43" fill="none" stroke="#182c3a" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#assoc)"/>
+<text x="93" y="1036" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="400" fill="#182c3a" text-anchor="start">relationship / storage</text>
+<path d="M287 1031 h43" fill="none" stroke="#604683" stroke-width="2.15" stroke-linejoin="miter" stroke-dasharray="7 5" marker-end="url(#grant)"/>
+<text x="342" y="1036" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="400" fill="#182c3a" text-anchor="start">grant: issuer → holder</text>
+<path d="M567 1031 h43" fill="none" stroke="#165b88" stroke-width="2.15" stroke-linejoin="miter" marker-end="url(#call)"/>
+<text x="622" y="1036" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="400" fill="#182c3a" text-anchor="start">runtime message</text>
+<text x="1604" y="1036" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4a5863" text-anchor="end">¹ Governance grants are shown with their scopes when issued.</text>
+</svg>
