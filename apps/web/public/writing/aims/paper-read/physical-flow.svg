@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1329" viewBox="0 0 640 1329" role="img" aria-labelledby="title desc">
+  <title id="title">How a paper page reaches the ISL workbench</title>
+  <desc id="desc">Request sequence for the Paper tab. The browser sends an A2A message with a Faithnet Home identity token to the ISL door. The door invokes a tool on ISL MCP with the caller-derived audience. ISL MCP reads HTTP projections on the publishing gateway using its own service reader credential. The work, page or image travels back through the tool and A2A response. The publisher uses D1 for records and private R2 for images. Separately, the publishing science A2A interface can invoke record tools on ISL MCP.</desc>
+  <defs>
+    <marker id="forward" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#0b615a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="back" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#835624" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="down" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#425760" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="640" height="1329" rx="0" fill="#fbfaf6" stroke="none"/>
+  <rect x="0" y="0" width="640" height="7" rx="0" fill="#0b615a" stroke="none"/>
+  <text x="24" y="44" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.5">WORKLOAD VIEW   /   AKGÜL TANER 2026</text>
+  <text x="24" y="98" font-family="'Georgia','DejaVu Serif',serif" font-size="39" font-weight="500" fill="#182e37" text-anchor="start" letter-spacing="-1">How a page reaches the tab</text>
+  <text x="24" y="133" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">A page request passes through three Cloudflare Workers.</text>
+  <rect x="24" y="158" width="592" height="68" rx="9" fill="#ecf2ee" stroke="none"/>
+  <text x="38" y="184" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">At connection</text>
+  <text x="38" y="210" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Faithnet Home returns an identity token to the browser.</text>
+  <text x="67" y="268" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">Reader</text>
+  <text x="67" y="294" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Browser</text>
+  <circle cx="67" cy="313" r="4" fill="#0b615a" stroke="none"/>
+  <path d="M67 318 V769" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <text x="224" y="268" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">ISL A2A</text>
+  <text x="224" y="294" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Runtime Worker</text>
+  <circle cx="224" cy="313" r="4" fill="#0b615a" stroke="none"/>
+  <path d="M224 318 V769" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <text x="401" y="268" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">ISL MCP</text>
+  <text x="401" y="294" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Tool Worker</text>
+  <circle cx="401" cy="313" r="4" fill="#0b615a" stroke="none"/>
+  <path d="M401 318 V769" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <text x="564" y="268" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">Publisher</text>
+  <text x="564" y="294" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Gateway Worker</text>
+  <circle cx="564" cy="313" r="4" fill="#0b615a" stroke="none"/>
+  <path d="M564 318 V769" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M70 358 H221" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <text x="145.5" y="347" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">message/send</text>
+  <rect x="101" y="372" width="236" height="64" rx="6" fill="#f1f4f0" stroke="none"/>
+  <text x="112" y="397" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Home identity token</text>
+  <text x="112" y="420" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">+ study, paper and page</text>
+  <path d="M227 468 H398" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <text x="312.5" y="457" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">tools/call</text>
+  <rect x="243" y="481" width="239" height="64" rx="6" fill="#f1f4f0" stroke="none"/>
+  <text x="254" y="506" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Service credential</text>
+  <text x="254" y="529" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">+ caller-derived audience</text>
+  <path d="M404 576 H561" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <text x="482.5" y="565" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">GET /public/…</text>
+  <rect x="325" y="590" width="267" height="87" rx="6" fill="#f6efe2" stroke="none"/>
+  <text x="336" y="615" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">HTTP read as service:isl-mcp</text>
+  <text x="336" y="638" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Looks up the grant in D1</text>
+  <text x="336" y="661" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">for the work’s audience.</text>
+  <path d="M561 698 H404" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
+  <text x="482.5" y="687" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">page record</text>
+  <path d="M398 734 H227" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
+  <text x="312.5" y="723" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">filtered result</text>
+  <path d="M221 769 H70" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
+  <text x="145.5" y="758" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">A2A task</text>
+  <path d="M24 797 H616" fill="none" stroke="#d4dcd7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="24" y="835" font-family="'Inter','Arial',sans-serif" font-size="28" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="-0.6">What the Paper tab requests</text>
+  <text x="24" y="877" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">List</text>
+  <text x="99" y="877" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.papers.list  →  wb_papers_list</text>
+  <text x="99" y="903" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Find source papers named by the study report.</text>
+  <path d="M99 917 H614" fill="none" stroke="#d4dcd7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="24" y="955" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">Page</text>
+  <text x="99" y="955" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.paper.page  →  wb_paper_page</text>
+  <text x="99" y="981" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Read the selected page and check its commitment.</text>
+  <path d="M99 995 H614" fill="none" stroke="#d4dcd7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="24" y="1033" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">Image</text>
+  <text x="99" y="1033" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.paper.image  →  wb_paper_image</text>
+  <text x="99" y="1059" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Check image bytes against the page’s SHA-256 digest.</text>
+  <rect x="24" y="1097" width="592" height="88" rx="9" fill="#17353b" stroke="none"/>
+  <text x="42" y="1129" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="600" fill="#fff" text-anchor="start" letter-spacing="0">Where the publisher reads</text>
+  <text x="42" y="1156" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">D1 holds work and entitlement records. The gated asset</text>
+  <text x="42" y="1179" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">route serves available page images from private R2.</text>
+  <rect x="24" y="1205" width="592" height="100" rx="9" fill="#f6efe2" stroke="#e5d8c7"/>
+  <text x="42" y="1232" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#835624" text-anchor="start" letter-spacing="1.2">SEPARATE SCIENCE RECORD INTERFACE</text>
+  <text x="42" y="1264" font-family="'Inter','Arial',sans-serif" font-size="25" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">Publishing A2A  →  ISL MCP record tools</text>
+  <text x="42" y="1292" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">RECORD_MCP binds the publisher to the ISL tool Worker.</text>
+</svg>

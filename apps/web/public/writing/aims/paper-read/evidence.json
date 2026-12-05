@@ -1,0 +1,86 @@
+{
+  "title": "AIMS evidence for reading the Akgül Taner paper from the ISL workbench",
+  "checkedOn": "2026-12-05",
+  "scope": "A custodian opening a cited original paper from a Faithnet ISL study",
+  "workbench": "https://isl-workbench.faithnet.io/#/study/akgul-taner-2026/paper",
+  "standard": "https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01",
+  "publicEntry": {
+    "health": "https://isl-workbench.faithnet.io/health",
+    "workspaceAgentCard": "https://isl-a2a.faithnet.io/.well-known/agent-card.json",
+    "publishingAgentCard": "https://isl-publishing-web.richardpedersen3.workers.dev/.well-known/agent-card.json",
+    "workspaceCardProtocol": "A2A 1.0 JSONRPC at /api/a2a",
+    "workbenchClient": "POST https://isl-a2a.faithnet.io/a2a using message/send",
+    "liveAsset": "/assets/index-DsJvo2xW.js",
+    "liveAssetSha256": "36677eec9671e798aeff9d30331ff21a985588c58883be886acbc11b2fbaf222",
+    "freshBrowser": "The linked study route showed the workbench and its sign-in action."
+  },
+  "productionReleaseMetadata": {
+    "method": "Read-only lookup of work, release and manifest metadata in production D1",
+    "studyReport": "interface-study-akgul-taner-2026",
+    "reportVersion": 1,
+    "reportAudience": "all",
+    "sourceRelation": "reproduces",
+    "sourcePaper": "paper-akgul-taner-2026",
+    "sourceVersion": 1,
+    "sourceAudience": "members",
+    "sourcePartCount": 15,
+    "sourceWorkRoot": "0x7b7de09d5c1132501caec4e12bb0be24baabeaf0549a859c7e0824ae882529ec",
+    "sourceRights": "The source intake records ALL-RIGHTS-RESERVED. The publisher classifies the edition as a reading copy.",
+    "releaseStatus": "Report and source active. The publisher records both signatures as verified."
+  },
+  "productionWorkerVersions": [
+    {
+      "worker": "isl-agent-runtime-production",
+      "version": "96f64ac7-4074-4c41-abe5-fad204eedf9e",
+      "readPath": "Verifies Home identity, determines admission and reader audience, and calls the ISL MCP binding. Transitional admission is enabled."
+    },
+    {
+      "worker": "isl-mcp-production",
+      "version": "9c21e14e-3603-44ef-ad1d-6e90e46cffd0",
+      "readPath": "Uses its publishing service binding, authenticates as a service, and filters the reply for the reader. Workspace wire enforcement was off."
+    },
+    {
+      "worker": "isl-publishing-a2a-production",
+      "version": "6db47a9c-e35e-435c-98e4-dad2ebf4fea3",
+      "readPath": "Authenticates the service reader on the HTTP document interface. Uses D1 for authorizations and publications, and private R2 for images. A separate science record interface has an MCP binding."
+    }
+  ],
+  "implementationReview": {
+    "repository": "isl-discovery-harness",
+    "revision": "e93f2745538351b64869eeb47a935df277b0b778",
+    "paths": [
+      "apps/isl-eval-workbench/src/study/Paper.tsx",
+      "apps/isl-eval-workbench/src/api.ts",
+      "packages/workspace-door/src/admission.ts",
+      "apps/isl-agent-runtime/src/door/ops.ts",
+      "apps/isl-mcp/src/wb/views.ts",
+      "apps/isl-mcp/src/publishing-service.ts",
+      "apps/isl-publishing-a2a/src/index.ts",
+      "apps/isl-publishing-a2a/src/readers.ts"
+    ]
+  },
+  "archiveVerification": {
+    "repository": "isl-living-record",
+    "revision": "5512de49097623b297730884a993cf7e0fb46d43",
+    "checks": "The archived report pins the same source edition and work root as the production record. All 15 archived page-text files and all 15 corresponding image assets matched their individually recorded SHA-256 digests."
+  },
+  "localChecks": [
+    {
+      "file": "apps/isl-mcp/test/workbench.test.ts",
+      "observed": "Member audience lists members' work. Ordinary audience is refused its page and image. An eligible image fixture is rehashed and relayed."
+    },
+    {
+      "file": "apps/isl-agent-runtime/test/door.test.ts",
+      "observed": "A2A returns an image as a file part with matching digest metadata."
+    },
+    {
+      "file": "apps/isl-publishing-a2a/test/entitlements.test.ts",
+      "observed": "A service reader can read the work its grant covers. The publisher refuses another work outside its scope."
+    },
+    {
+      "file": "apps/isl-publishing-a2a/test/entitlements.test.ts",
+      "observed": "A member granted access at the publisher reads a members-only work and its image. Revoking that fixture grant closes subsequent page and image reads."
+    }
+  ],
+  "outstandingProductionWitness": "A real member's correlated read of this edition, linking the workspace audience, MCP tool call, publisher service authorization and returned digest. The public demo identity cannot exercise the member success case."
+}

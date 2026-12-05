@@ -21,6 +21,15 @@ export interface Writing {
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
   {
+    slug: 'aims-workbench-paper-access',
+    title: 'Who can read this paper? AIMS inside the ISL workbench',
+    description:
+      'Follow a custodian opening the Akgül Taner paper in Faithnet, from Home identity through ISL A2A and MCP to the publisher’s page decision. See the two architecture diagrams and all 17 AIMS checks.',
+    kind: 'essay',
+    date: '2026-12-05',
+    file: 'aims-workbench-paper-access.md',
+  },
+  {
     slug: 'aims-in-scientific-publishing',
     title: 'Who can publish a scientific finding? AIMS in practice',
     description:
