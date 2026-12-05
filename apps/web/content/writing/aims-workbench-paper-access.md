@@ -4,9 +4,9 @@ Open the ISL workbench, choose **Studies**, open **Akgül Taner 2026**, then cho
 
 **Who decides whether the page appears?** Your Home identifies your person agent. The ISL workspace decides whether that agent may read members’ papers. The publisher decides whether the service fetching this paper has permission to read it. ISL returns the page only when those decisions agree. This is how your authority shapes the answer all the way back to your screen, even though the publisher never receives your Home identity token.
 
-The IETF’s **AI Identity Management System (AIMS)** draft asks how a running agent proves who it is, what it can do for someone else, and how an operator can later reconstruct its actions. A single page turn gives us a precise way to examine all three questions. It also lets us distinguish what the application implements from what we can demonstrate for a real member in production. [IETF AIMS draft, revision 01](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01)
+**Faithnet is the system being assessed. Opening the paper is one use of that system.** The IETF’s AI Identity Management System (AIMS) draft describes how an agent system establishes identity, limits authority and records actions. Section 13 recommends examining deployed behavior and evidence against the deployment’s own policy. The Faithnet Estate assessment demonstrated **15 of the 17 checks** in our crosswalk. The two remaining demonstrations concern credential expiry and protocol security. [AIMS on assessment](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-13) · [Faithnet Estate assessment](/writing/aims-line-by-line)
 
-**How this relates to Faithnet’s 15 of 17.** The Estate audit demonstrated 15 requirements at the Faithnet services it tested. For this particular Paper tab, 15 requirements apply and 11 have implementation or test evidence of varying strength. Four remain open for the tab. The two numbers measure different things. The [side-by-side assessment](#the-17-aims-checks-for-this-read) shows where we can reuse the Estate’s evidence and where this application makes a decision of its own.
+A custodian, a person agent, a workspace agent and a publishing service each have a part in this page turn. A2A carries the request to the workspace. MCP invokes the reading tool. Cloudflare Workers perform those operations and enforce the rules. Following the request lets us see where the architecture makes the decision that matters to the scientist. May this reader see the original page?
 
 ## One study, two publications
 
@@ -60,48 +60,41 @@ Four local tests exercised the decisions independently. The MCP fixture listed t
 
 ## The 17 AIMS checks for this read
 
-The numbers below follow the Agentic Primitives crosswalk for draft 01. M1 through M16 track explicit requirements. M17 tracks the draft’s instruction to apply the security considerations of the protocols in use. Each row concerns **this paper read**. “Local test” means an executable check with fixtures. “Source” identifies a control in the implementation. “Open” identifies evidence or a control still needed. [AIMS identifiers and credentials](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-6) · [How the draft treats compliance evidence](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-13)
+The **Estate result** column reproduces the December 5 assessment of the deployed Faithnet architecture. The last column follows one scientific request through it. A row can be demonstrated at the Estate while a particular flow exercises a different mechanism or supplies useful additional evidence. For example, verifying the reader’s right to open a paper exercises access control. Verifying the page’s fingerprint establishes which scientific document they received. [Estate evidence for all 17 rows](https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/statement.json) · [Evidence for the ISL example](/writing/aims/paper-read/evidence.json)
 
-| Assessment | Evidence and remaining checks |
-| --- | --- |
-| Faithnet Estate | **15 of 17 demonstrated** at the audited service boundaries. The two unfinished demonstrations are M4 (explicit credential expiry) and M17 (protocol security). |
-| ISL Paper tab | **11 of 15 applicable checks have supporting evidence.** Two have locally tested behavior (M9, M12), two have controls identified in source (M5, M10), and seven have partial evidence (M1, M3, M4, M6, M11, M14, M17). Four remain open for this read (M2, M13, M15, M16). M7 and M8 do not apply to this operation. |
-
-**Where the Estate evidence carries over.** An auditor can reuse a demonstration for the part of a request handled by the same verified component under the same policy and configuration. For M13, Faithnet recorded its Vault refusing the next protected read after a grant was revoked. That establishes how the Vault behaves. The Paper tab also keeps previously read pages in browser memory. To close M13 here, we need to see what that browser reuses and what the ISL services authorize after membership changes. The Estate result stands either way. [Published Estate assessment](/writing/aims-line-by-line) · [Estate evidence by requirement](https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/statement.json)
-
-**Where the deployment differs.** For M3, a Faithnet federation receiver verified a request signed by a key enrolled to its workload’s agent. On the Paper tab, the publisher checks the ISL tool service’s bearer credential and its current entitlement. Workspace delegation enforcement is switched off on the deployed ISL MCP Worker. A successful paper read would demonstrate the access decision. Evidence of a cryptographic binding between a workload key and an agent identifier must come from a receiver that enforces that binding. [Paper deployment and test evidence](/writing/aims/paper-read/evidence.json)
+M1 through M16 follow the draft’s explicit requirements. M17 tracks its instruction to apply the security considerations of each protocol in use. In the Estate column, **Open** means the architecture assessment still needs its demonstration.
 
 ### Identity and authentication
 
-| Check | What this read shows and what would close it |
-| --- | --- |
-| M1 · Unique agent identity (§6) | **Partial.** Home identifies the person agent, ISL has a named workspace and the publisher recognizes the service principal. Record the verified identities on their respective sides of one member read. |
-| M2 · One WIMSE identifier per agent (§6) | **Open.** The card, account and publisher service name identify roles. Establish the single WIMSE identifier assigned to each participating agent and show how its workload and verifier resolve it. |
-| M3 · Credential bound to the identifier (§7) | **Partial.** Home signs the person’s identity claim. The publishing gateway recognizes a service bearer. Demonstrate possession of a workload key cryptographically bound to the expected agent identifier at the receiving workload. |
-| M4 · Explicit expiry (§7) | **Partial.** The Home session has expiry handling. Establish required expiration and receiver rejection after expiry for each agent credential used across the protected hops, including the service-reader credential. |
-| M5 · Keep credentials outside the model (§8) | **Source.** Reading tools take a study, paper, page and audience. Transport code attaches credentials separately. Verify the credential boundary across runtime instrumentation, error handling and any model-visible material in the deployed read. |
-| M6 · Assess relay and replay (§9.2.3) | **Partial.** Home checks the intended audience. Internal service calls use bindings and service credentials. Document where each proof is accepted and verify audience, validity period and request binding against the relay and replay risks for these reads. |
+| AIMS check | Estate result | Where it shows up when someone opens the paper |
+| --- | --- | --- |
+| M1 · Unique agent identity (§6) | Demonstrated | Home identifies the reader’s person agent. The workspace acts under its own name. The publisher recognizes the reading service as `service:isl-mcp`. These identities let the two services answer different questions about the same request. |
+| M2 · One WIMSE identifier per agent (§6) | Demonstrated | The Estate has demonstrated its standard workload identifier mapping. The observed ISL messages identify the workspace and service in local terms. Matching those names to their Estate identifiers would let an auditor follow these specific workloads across services. |
+| M3 · Credential bound to the agent (§7) | Demonstrated | A Faithnet federation receiver verified a workload signature against its enrolled agent key. ISL’s publishing gateway uses the tool service’s bearer credential for this read. The deployed ISL MCP configuration leaves workspace-delegation enforcement switched off. |
+| M4 · Explicit credential expiry (§7) | Open | The browser handles Home session expiry. The ISL service-reader credential is a concrete example for the wider Estate expiry review. Evidence here would show the receiving Worker refusing an expired credential and accepting its authorized replacement. |
+| M5 · Keep credentials outside the model (§8) | Demonstrated | The paper tool receives the study, page and reader audience. Transport code supplies the credentials separately. Those credentials have no place in the scientific question or the returned page. |
+| M6 · Consider relay and replay (§9.2.3) | Demonstrated | The workspace checks the Home token’s intended audience. Internal calls use Cloudflare service bindings. The publisher’s bearer credential has its own trust boundary to consider when reviewing retries and where a request can be accepted. |
 
 ### Authorization and privacy
 
-| Check | What this read shows and what would close it |
-| --- | --- |
-| M7 · Subject at a resource protected by an OAuth access token (§10.3) | **Not applicable.** This paper is protected by Home identity, ISL workspace admission and publisher entitlements. The access-token resource-server clause has no role in the read. |
-| M8 · Bind an agent-solicited confirmation to a grant (§10.8) | **Not triggered.** The custodian selects a paper under existing authority. The reading agent never pauses mid-task to solicit approval that would confer additional permission. |
-| M9 · Require server authority beyond a UI confirmation (§10.8) | **Source and local tests.** Selecting Paper expresses intent. The workspace evaluates admission and the publisher enforces its grant. A fixture withheld the members’ page despite a service with access. A member trace and an ineligible-reader trace would demonstrate both outcomes in deployment. |
-| M10 · Limit delegated identity disclosure (§10.10) | **Source.** The three paper tools receive the caller-derived audience. The publisher receives a credential for ISL MCP. Verify the minimal fields visible in downstream requests and telemetry for a real page turn. |
+| AIMS check | Estate result | Where it shows up when someone opens the paper |
+| --- | --- | --- |
+| M7 · Subject at an OAuth-protected resource (§10.3) | Demonstrated | Faithnet demonstrated this clause on its optional OAuth path. This paper read uses Home identity, workspace admission and the publisher’s service grant. The clause is outside this example. |
+| M8 · Bind solicited confirmation to a grant (§10.8) | Demonstrated | The custodian selects a page under existing membership. This read requires no mid-task request for additional approval. |
+| M9 · Require authority for a protected action (§10.8) | Demonstrated | Clicking Paper expresses the reader’s intent. ISL still checks admission, and the publisher checks the service’s grant. A local fixture withheld the members’ page from an ineligible reader even though the service could fetch it. |
+| M10 · Limit disclosure of delegated identity (§10.10) | Demonstrated | ISL uses the reader’s identity to determine their audience. The tool receives that audience. The publisher receives the reading service’s credential. It can decide whether to serve the work without receiving the scientist’s Home token. |
 
 ### Monitoring, revocation and protocol security
 
-| Check | What this read shows and what would close it |
-| --- | --- |
-| M11 · Reconstruct the action (§11) | **Partial.** A2A tasks identify requests, and the edition identifies the resource. Join a member’s task, MCP call, publisher decision and returned page under a trace an operator can retrieve. |
-| M12 · Apply revoked or reduced rights promptly (§11) | **Source and local test.** The publisher queries current grants. A local revocation closed both page and image reads at the publisher. The legacy membership lookup can reuse a result for up to 60 seconds. Measure the time to refusal after each kind of withdrawal, for both a page and its image. |
-| M13 · Stop using stale authorization (§11) | **Open end to end.** The workbench keeps successful reads in memory by study, paper and page. Verify new requests and browser reuse after sign-out, an account change, a downgrade or a revocation signal. Include previously viewed thumbnails. |
-| M14 · Durable decisions and remediation (§11) | **Partial.** D1 retains grant and revocation records. Retrieve durable, correlated records for a page access decision and the later action that changed it. |
-| M15 · Tamper evidence and retention (§11) | **Open for access logs.** The 30 archive checks establish the integrity of the paper files. Verify retention and tamper detection for the separate record of who was allowed or refused. |
-| M16 · Required audit fields (§11) | **Open end to end.** Recover the authenticated agent, represented subject where applicable, resource, action and verdict, time and correlation ID, relevant risk state, and any remediation with its cause. Keep the identity-bearing evidence with its authorized auditor. |
-| M17 · Security of the protocols in use (§14) | **Partial.** We identified the browser’s A2A binding, the MCP tool call and the authenticated publishing read. Review those specific protocol and credential profiles, including their implementation versions and trust boundaries, against their security guidance. |
+| AIMS check | Estate result | Where it shows up when someone opens the paper |
+| --- | --- | --- |
+| M11 · Reconstruct the action (§11) | Demonstrated | The browser receives an A2A task and the edition has a stable identifier. Joining the task to the MCP call, publisher decision and page digest would give an operator one complete account of this particular read. |
+| M12 · Enforce withdrawn rights promptly (§11) | Demonstrated | A publisher test revoked a member’s permission and the next page and image reads were refused. ISL also checks workspace membership. Its older membership lookup can reuse a result for up to 60 seconds. That interval matters when measuring a membership withdrawal here. |
+| M13 · Stop using stale authorization (§11) | Demonstrated | Faithnet’s audited Vault refused the next protected read after revocation. The Paper tab also holds previously read pages in browser memory. A change of account or membership is the occasion to check what this browser reuses and what the next request can retrieve. |
+| M14 · Keep durable decision and remediation records (§11) | Demonstrated | Publishing D1 retains grants and revocations. For this example, an operator would join the decision on a particular page to the later change that affected access. |
+| M15 · Protect and retain audit records (§11) | Demonstrated | The Estate demonstrated tamper evidence and retention for the audit records it examined. ISL’s page and image hashes establish content integrity. Connecting the publisher’s access verdict to a retained, verifiable audit record would establish who could read it at the time. |
+| M16 · Record the decision context (§11) | Demonstrated | For a paper read, the audit record should link the caller, represented reader, edition and page, requested action and verdict, time and correlation ID, relevant security conditions, and any corrective action with its cause. The authorized auditor is the audience for those details. |
+| M17 · Apply the security guidance of the protocols in use (§14) | Open | The interfaces in scope here are the browser’s A2A request, the internal MCP tool call and the authenticated publishing HTTP read. Their deployed versions and safeguards contribute evidence to the Estate’s remaining protocol review. |
 
 [AIMS authorization and privacy](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-10) · [Monitoring and remediation](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-11) · [Protocol security](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-14)
 

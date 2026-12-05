@@ -24,7 +24,7 @@ const AUTHORED: readonly Writing[] = [
     slug: 'aims-workbench-paper-access',
     title: 'Who can read this paper? AIMS inside the ISL workbench',
     description:
-      'Follow a custodian opening the Akgül Taner paper in Faithnet, from Home identity through ISL A2A and MCP to the publisher’s page decision. See the two architecture diagrams and all 17 AIMS checks.',
+      'Follow a custodian opening the Akgül Taner paper in Faithnet, from Home identity through ISL A2A and MCP to the publisher’s page decision. See how this page turn illustrates Faithnet’s 17 AIMS checks.',
     kind: 'essay',
     date: '2026-12-05',
     file: 'aims-workbench-paper-access.md',
