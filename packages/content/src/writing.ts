@@ -22,9 +22,9 @@ export interface Writing {
 const AUTHORED: readonly Writing[] = [
   {
     slug: 'aims-line-by-line',
-    title: 'AIMS, line by line: how a signed-authority substrate is designed to meet the IETF agent identity model, and where it differs on purpose',
+    title: 'How Faithnet measures up to AIMS, requirement by requirement',
     description:
-      'Every normative requirement of the WIMSE working group’s AIMS draft, mapped to a named mechanism, three of them by equivalences declared up front, with the status of each component as of 2026-12-03: released, merged, in a test deployment, or specified. No estate is AIMS-compliant today. The architecture layer by layer, signed MCP authorization beside OAuth, the per-estate conformance statement an assessor will receive, the stricter bar we set before any estate may claim, and the deliberate differences from the draft.',
+      'Faithnet Estate demonstrated 15 of 17 requirements. See how an agent proves who sent it, what it may do, and when permission runs out. Two requirements still need evidence.',
     kind: 'essay',
     date: '2026-12-02',
     file: 'aims-line-by-line.md',
