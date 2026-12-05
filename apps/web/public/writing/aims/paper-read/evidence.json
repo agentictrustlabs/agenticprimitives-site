@@ -157,5 +157,91 @@
         "Discard a late response from a superseded request"
       ]
     }
+  },
+  "publishingAndOntology": {
+    "checkedOn": "2026-12-05",
+    "checkedScope": "Publishing and recordkeeping for the original paper and its ISL reproduction report. The intake workflow is inspected separately from the historical records for these editions.",
+    "liveInterfaces": {
+      "workbenchAgentCard": "https://isl-a2a.faithnet.io/.well-known/agent-card.json",
+      "publishingDocumentCard": "https://isl-publishing-web.richardpedersen3.workers.dev/.well-known/agent-card.json",
+      "publishingScienceCard": "https://isl-publishing-web.richardpedersen3.workers.dev/api/science/.well-known/agent-card.json",
+      "checked": "All three public cards answered HTTP 200. The Workbench and Publishing science cards advertised different A2A URLs and the same agentAddress for isl-workbench.workspace. The publishing document card describes its document capabilities."
+    },
+    "liveServiceBindings": {
+      "isl-agent-runtime-production": {
+        "MCP": "isl-mcp-production"
+      },
+      "isl-publishing-a2a-production": {
+        "RECORD_MCP": "isl-mcp-production",
+        "RECORD_MCP_AUTH": "bearer-transition"
+      },
+      "isl-mcp-production": {
+        "PUBLISHING": "isl-publishing-a2a-production",
+        "WORKSPACE_WIRE": "off"
+      },
+      "method": "Read-only inspection of the three active Cloudflare versions listed in productionWorkerVersions."
+    },
+    "knowledgeIntake": {
+      "method": "Read-only production D1 lookup matching publisher, work slug and release version. Count of entries in each intake’s mentions array. Only status and counts are reported.",
+      "releases": [
+        {
+          "slug": "interface-study-akgul-taner-2026",
+          "version": 1,
+          "status": "review_required",
+          "review_scope": "full-text",
+          "distinct_mentions": 10
+        },
+        {
+          "slug": "paper-akgul-taner-2026",
+          "version": 1,
+          "status": "review_required",
+          "review_scope": "full-text",
+          "distinct_mentions": 17
+        }
+      ]
+    },
+    "livingRecord": {
+      "repository": "isl-living-record",
+      "revision": "5512de49097623b297730884a993cf7e0fb46d43",
+      "checks": "Checked the release manifests and counted aligned RDF statements in the matching release files. Matched each count to its push manifest.",
+      "releaseStatements": {
+        "paper-akgul-taner-2026": 267,
+        "interface-study-akgul-taner-2026": 156
+      },
+      "otherPaperRecordKinds": [
+        "dossier",
+        "extraction",
+        "reconstruction",
+        "mapping-decision"
+      ],
+      "paperReleaseRelationships": {
+        "hasRelease": 1,
+        "hasWorkPart": 15,
+        "showsImage": 15
+      }
+    },
+    "implementation": {
+      "repository": "isl-discovery-harness",
+      "revision": "aeb57b4f47f11da5d70ea1d318257e67077a3b4f",
+      "paths": [
+        "apps/isl-publishing-a2a/src/intake.ts",
+        "apps/isl-publishing-a2a/src/index.ts",
+        "apps/isl-publishing-a2a/src/knowledge.ts",
+        "apps/isl-publishing-a2a/src/science.ts",
+        "apps/isl-publishing-a2a/src/record-release.ts",
+        "apps/isl-mcp/src/record-release.ts",
+        "packages/living-record/src/publish.ts",
+        "docs/PUBLISHING_KNOWLEDGE.md"
+      ]
+    },
+    "focusedFixtureChecks": {
+      "testsPassed": 28,
+      "suites": [
+        "apps/isl-publishing-a2a/test/intake.test.ts",
+        "apps/isl-publishing-a2a/test/knowledge.test.ts",
+        "apps/isl-publishing-a2a/test/science.test.ts",
+        "apps/isl-publishing-a2a/test/record-release.test.ts"
+      ]
+    }
   }
 }
