@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1040" viewBox="0 0 640 1040" role="img" aria-labelledby="title desc">
-  <title id="title">Who can read the Akgül Taner paper?</title>
-  <desc id="desc">A custodian connects a person agent through Faithnet Home. The Home signs an identity token. The ISL workspace agent uses the identified reader’s admission to derive a permitted audience. The publishing gateway checks the ISL tool service’s own reader entitlement. The ISL tool applies the caller audience to the publication response. The stable workspace identity and release commitment can outlast a Worker deployment.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1165" viewBox="0 0 640 1165" role="img" aria-labelledby="title desc">
+  <title id="title">The workspace custodian and the reader authorize different things</title>
+  <desc id="desc">The workspace custodian delegates to the endpoint key, and the reader connects a person agent in Home. Their roles meet at the ISL workspace. ISL A2A supplies the reader audience to MCP. The publisher checks service:isl-mcp and the tool filters the result for the reader.</desc>
   <defs>
     <marker id="forward" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#0b615a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -12,65 +12,48 @@
       <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#425760" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
     </marker>
   </defs>
-  <rect x="0" y="0" width="640" height="1040" rx="0" fill="#fbfaf6" stroke="none"/>
+  <rect x="0" y="0" width="640" height="1165" rx="0" fill="#fbfaf6" stroke="none"/>
   <rect x="0" y="0" width="640" height="7" rx="0" fill="#0b615a" stroke="none"/>
   <text x="24" y="44" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.5">AGENT VIEW   /   AKGÜL TANER 2026</text>
-  <text x="24" y="98" font-family="'Georgia','DejaVu Serif',serif" font-size="39" font-weight="500" fill="#182e37" text-anchor="start" letter-spacing="-1">Who can read the paper?</text>
-  <text x="24" y="133" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Follow the reader, the workspace and the publication.</text>
-  <path d="M58 266 V314" fill="none" stroke="#425760" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#down)"/>
-  <path d="M58 451 V499" fill="none" stroke="#425760" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#down)"/>
-  <path d="M58 661 V709" fill="none" stroke="#425760" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#down)"/>
-  <text x="79" y="300" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">connects through the person agent they control</text>
-  <text x="79" y="485" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">reader presents the Home identity token to ISL</text>
-  <text x="79" y="695" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">requests the work through the ISL tool service</text>
-  <g id="custodian">
-    <rect x="24" y="162" width="592" height="104" rx="12" fill="#ffffff" stroke="#d4dcd7"/>
-    <circle cx="58" cy="203" r="23" fill="#e8f1ec" stroke="none"/>
-    <g transform="translate(58 203)" stroke="#0b615a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <circle cx="0" cy="-8" r="6"/>
-      <path d="M-13 12v-2a13 13 0 0 1 26 0v2"/>
-    </g>
-    <text x="100" y="186" font-family="'Inter','Arial',sans-serif" font-size="14" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.4">CUSTODY</text>
-    <text x="100" y="216" font-family="'Inter','Arial',sans-serif" font-size="27" font-weight="700" fill="#182e37" text-anchor="start" letter-spacing="-0.5">The human custodian</text>
-    <text x="100" y="247" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Chooses the study in the workbench.</text>
-  </g>
-  <g id="home">
-    <rect x="24" y="320" width="592" height="131" rx="12" fill="#ffffff" stroke="#d4dcd7"/>
-    <circle cx="58" cy="361" r="23" fill="#e8f1ec" stroke="none"/>
-    <g transform="translate(58 361)" stroke="#0b615a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M-15 -2 0 -14 15 -2M-11 -4v16h22V-4M-3 12V3h6v9"/>
-    </g>
-    <text x="100" y="344" font-family="'Inter','Arial',sans-serif" font-size="14" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.4">AUTHENTICATION</text>
-    <text x="100" y="374" font-family="'Inter','Arial',sans-serif" font-size="27" font-weight="700" fill="#182e37" text-anchor="start" letter-spacing="-0.5">Faithnet Home</text>
-    <text x="100" y="405" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Signs a short-lived identity token that identifies</text>
-    <text x="100" y="431" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">the reader’s person agent to the workbench.</text>
-  </g>
-  <g id="workspace">
-    <rect x="24" y="505" width="592" height="156" rx="12" fill="#ffffff" stroke="#d4dcd7"/>
-    <circle cx="58" cy="546" r="23" fill="#e8f1ec" stroke="none"/>
-    <g transform="translate(58 546)" stroke="#0b615a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M0 -16 14 -8v15l-14 8-14-8V-8zM-14 -8 0 0 14 -8M0 0v15"/>
-    </g>
-    <text x="100" y="529" font-family="'Inter','Arial',sans-serif" font-size="14" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.4">WORKSPACE AUTHORIZATION</text>
-    <text x="100" y="559" font-family="'Inter','Arial',sans-serif" font-size="27" font-weight="700" fill="#182e37" text-anchor="start" letter-spacing="-0.5">ISL workspace agent</text>
-    <text x="100" y="590" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Checks the reader’s identity and membership.</text>
-    <text x="100" y="616" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Its decision sets the audience carried into the</text>
-    <text x="100" y="642" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">tool call (all entitled readers or members).</text>
-  </g>
-  <g id="publisher">
-    <rect x="24" y="715" width="592" height="160" rx="12" fill="#ffffff" stroke="#d4dcd7"/>
-    <circle cx="58" cy="756" r="23" fill="#e8f1ec" stroke="none"/>
-    <g transform="translate(58 756)" stroke="#0b615a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M-15 -11q8 -2 15 3 7 -5 15 -3v23q-8 -2 -15 2 -7 -4 -15 -2zM0 -8v22"/>
-    </g>
-    <text x="100" y="739" font-family="'Inter','Arial',sans-serif" font-size="14" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.4">PUBLICATION AUTHORIZATION</text>
-    <text x="100" y="769" font-family="'Inter','Arial',sans-serif" font-size="27" font-weight="700" fill="#182e37" text-anchor="start" letter-spacing="-0.5">ISL publisher</text>
-    <text x="100" y="800" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Checks whether service:isl-mcp can read this</text>
-    <text x="100" y="826" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">members-only work. ISL also filters the result</text>
-    <text x="100" y="852" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">using the individual reader’s audience.</text>
-  </g>
-  <rect x="24" y="899" width="592" height="117" rx="12" fill="#17353b" stroke="none"/>
-  <text x="44" y="933" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="600" fill="#fff" text-anchor="start" letter-spacing="-0.4">What survives a Worker replacement?</text>
-  <text x="44" y="965" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">The workspace keeps its smart-account identity.</text>
-  <text x="44" y="990" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">Release 1 of this 15-page paper keeps its commitment.</text>
+  <text x="24" y="98" font-family="'Georgia','DejaVu Serif',serif" font-size="39" font-weight="500" fill="#182e37" text-anchor="start" letter-spacing="-1">Who speaks for whom?</text>
+  <text x="24" y="133" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Two custody relationships meet at the ISL workspace.</text>
+  <rect x="24" y="167" width="286" height="216" rx="12" fill="#edf4ef" stroke="#d4dcd7"/>
+  <text x="41" y="196" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">BEFORE THE READ</text>
+  <text x="41" y="228" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace custodian</text>
+  <text x="41" y="258" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Authorizes the endpoint</text>
+  <text x="41" y="282" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">delegate key to act for</text>
+  <text x="41" y="306" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">the workspace, for named</text>
+  <text x="41" y="330" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">operations and a set time.</text>
+  <rect x="330" y="167" width="286" height="216" rx="12" fill="#fbf2e5" stroke="#d4dcd7"/>
+  <text x="347" y="196" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#835624" text-anchor="start" letter-spacing="1">AT SIGN-IN</text>
+  <text x="347" y="228" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Reader / custodian</text>
+  <text x="347" y="258" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Controls a person agent,</text>
+  <text x="347" y="282" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">chooses it in Home and</text>
+  <text x="347" y="306" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">connects the workbench</text>
+  <text x="347" y="330" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">under that identity.</text>
+  <path d="M165 383 V410 H241 V449" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <path d="M473 383 V410 H399 V449" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#back)"/>
+  <rect x="60" y="453" width="520" height="143" rx="12" fill="white" stroke="#d4dcd7"/>
+  <text x="77" y="482" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL A2A</text>
+  <text x="77" y="514" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace agent</text>
+  <text x="77" y="544" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Verifies the person’s Home token and membership.</text>
+  <text x="77" y="568" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Speaks for the workspace under its delegation.</text>
+  <path d="M550 596 V653" fill="none" stroke="#0b615a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <text x="34" y="631" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="650" fill="#0b615a" text-anchor="start" letter-spacing="0">reader audience + requested page</text>
+  <rect x="60" y="658" width="520" height="141" rx="12" fill="white" stroke="#d4dcd7"/>
+  <text x="77" y="687" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL MCP</text>
+  <text x="77" y="719" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace reading tool</text>
+  <text x="77" y="749" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Receives the permitted audience from ISL A2A.</text>
+  <text x="77" y="773" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">It will filter the page before returning it.</text>
+  <path d="M550 799 V858" fill="none" stroke="#0b615a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
+  <text x="34" y="833" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="650" fill="#0b615a" text-anchor="start" letter-spacing="0">tool service’s own credential</text>
+  <rect x="60" y="863" width="520" height="141" rx="12" fill="white" stroke="#d4dcd7"/>
+  <text x="77" y="892" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL PUBLISHING</text>
+  <text x="77" y="924" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Publisher</text>
+  <text x="77" y="954" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Checks the current grant for service:isl-mcp</text>
+  <text x="77" y="978" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">against the requested work and its audience.</text>
+  <rect x="24" y="1030" width="592" height="111" rx="12" fill="#17353b" stroke="none"/>
+  <text x="43" y="1065" font-family="'Inter','Arial',sans-serif" font-size="25" font-weight="650" fill="#fff" text-anchor="start" letter-spacing="0">What the reader gets</text>
+  <text x="43" y="1096" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f3f4ed" text-anchor="start" letter-spacing="0">The cited page when both permissions cover it.</text>
+  <text x="43" y="1120" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f3f4ed" text-anchor="start" letter-spacing="0">A broader service grant cannot widen the reader’s access.</text>
 </svg>

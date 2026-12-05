@@ -10,8 +10,8 @@
     "publishingAgentCard": "https://isl-publishing-web.richardpedersen3.workers.dev/.well-known/agent-card.json",
     "workspaceCardProtocol": "A2A 1.0 JSONRPC at /api/a2a",
     "workbenchClient": "POST https://isl-a2a.faithnet.io/a2a using message/send",
-    "liveAsset": "/assets/index-DsJvo2xW.js",
-    "liveAssetSha256": "36677eec9671e798aeff9d30331ff21a985588c58883be886acbc11b2fbaf222",
+    "liveAsset": "/assets/index-BLGqpQAd.js",
+    "liveAssetSha256": "b19b418f539aa2cf059c1589106b298a75c969741b470d890fe5cfe02df1a567",
     "freshBrowser": "The linked study route showed the workbench and its sign-in action."
   },
   "productionReleaseMetadata": {
@@ -80,6 +80,14 @@
     {
       "file": "apps/isl-publishing-a2a/test/entitlements.test.ts",
       "observed": "A member granted access at the publisher reads a members-only work and its image. Revoking that fixture grant closes subsequent page and image reads."
+    },
+    {
+      "file": "apps/isl-agent-runtime/test/door.test.ts",
+      "observed": "The ceremony routes report the delegate address, check the submitted grant and report the stored delegation."
+    },
+    {
+      "file": "packages/workspace-door/test/wire.test.ts",
+      "observed": "The verifier fixture accepts a valid workspace delegation and a fresh proof made by its delegate key."
     }
   ],
   "outstandingProductionWitness": "A real member's correlated read of this edition, linking the workspace audience, MCP tool call, publisher service authorization and returned digest. The public demo identity cannot exercise the member success case.",
@@ -93,5 +101,61 @@
       "M17"
     ],
     "roleOfThisExample": "The ISL Paper tab is a use case of the deployed architecture. The observations document how its components handle one resource and where additional transaction evidence would help."
+  },
+  "workspaceCeremony": {
+    "workspace": "isl-workbench.workspace",
+    "governingOrganization": "isl-workbench.org",
+    "workspaceCreated": "2026-11-11",
+    "workspaceCreationSource": "apps/isl-agent-runtime/wrangler.toml (production)",
+    "template": "service-agent-wire",
+    "participants": "The workspace custodian authorizes the endpoint delegate in Faithnet Home. The reader connects separately as their own person agent.",
+    "setupExchange": [
+      "Home reads the configured workspace, endpoint delegate address and operations from GET /admin/signer-address.",
+      "The custodian signs a workspace delegation covering a target, explicit operations and a time window.",
+      "Home delivers the delegation via POST /admin/service-wire. The runtime checks its shape and stores it."
+    ],
+    "historicalProductionCheck": {
+      "date": "2026-11-26",
+      "source": "docs/deployments/2026-11-26-isl-agent-runtime.md",
+      "recordedObservation": "A caller proving possession of the endpoint delegate key retrieved a previously issued, held workspace delegation. The record describes two permitted operations. It does not establish scope, expiry or presentation on a later Paper call."
+    },
+    "readBoundary": {
+      "appToA2a": "The connected person agent is authenticated with its Home identity token. The workspace derives the reader audience from admission.",
+      "a2aToMcp": "The resource selectors and the workspace-derived audience enter the document tool. Service authentication is present. When a usable workspace delegation is held the runtime also attaches it, delegate proof and the operation.",
+      "receiverConfiguration": "The inspected ISL MCP deployment had WORKSPACE_WIRE=off. It did not require the delegation proof on a paper read.",
+      "mcpToPublisher": "The publishing gateway checks the grant of service:isl-mcp. The MCP tool withholds work outside the caller audience."
+    },
+    "implementationPaths": [
+      "apps/isl-eval-workbench/src/connect.ts",
+      "packages/workspace-door/src/service-wire.ts",
+      "packages/workspace-door/src/presented.ts",
+      "apps/isl-agent-runtime/src/deps.ts"
+    ]
+  },
+  "workbenchRelease": {
+    "worker": "isl-eval-workbench-faithnet",
+    "checkedOn": "2026-12-05",
+    "sourceRevision": "aeb57b4f47f11da5d70ea1d318257e67077a3b4f",
+    "cloudflareVersion": "8732eaa6-dce7-4b9c-82c9-f03681a63fa7",
+    "trafficPercent": 100,
+    "previousPublicEntry": {
+      "liveAsset": "/assets/index-DsJvo2xW.js",
+      "liveAssetSha256": "36677eec9671e798aeff9d30331ff21a985588c58883be886acbc11b2fbaf222"
+    },
+    "checks": [
+      "The JavaScript digest from the canonical Workbench matches the tested build. The health endpoint returned 200. A fresh browser opening the linked study saw sign-in. The protected architecture entry retained its redirect.",
+      "All 121 Workbench tests passed. The production asset build passed the repository’s public-bundle checks."
+    ],
+    "readerRegressionTests": {
+      "file": "apps/isl-eval-workbench/test/paper-access.test.tsx",
+      "testsPassed": 5,
+      "cases": [
+        "Revisit a page after withdrawal",
+        "Hide and restore a tab with page and thumbnails",
+        "Change the connected account",
+        "Lose permission between the page and image requests",
+        "Discard a late response from a superseded request"
+      ]
+    }
   }
 }
