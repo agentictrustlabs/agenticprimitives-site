@@ -2,13 +2,29 @@
 
 Open the ISL workbench, choose **Studies**, open **Akgül Taner 2026**, then choose **Paper**. Imagine you are checking what the author measured after hydrogen annealing. The study gives you ISL’s interpretation. To judge it, you want to turn to the original page. You are asking for the source cited by this study, one page at a time. [Open the study](https://isl-workbench.faithnet.io/#/study/akgul-taner-2026) · [Open its Paper tab](https://isl-workbench.faithnet.io/#/study/akgul-taner-2026/paper)
 
+## Who gives a reader permission to open the study?
+
+**The ISL organization admits the person. The ISL publisher authorizes the reading service.** When you open a published study through the Workbench, both decisions matter.
+
+[![The left path follows the organization steward’s invitation to the reader’s person agent. The right path follows the publisher’s library grant to the ISL reading service. The two paths meet when MCP decides whether it can return the requested edition to the reader.](/writing/aims/paper-read/who-can-read-the-study.svg)](/writing/aims/paper-read/who-can-read-the-study.svg)
+
+[Open the reader authorization picture](/writing/aims/paper-read/who-can-read-the-study.svg) · [Download the high-resolution PNG](/writing/aims/paper-read/who-can-read-the-study.png)
+
+The **submitter** supplies the source for review. The **publisher** releases the edition and sets its audience. For Akgül Taner 2026, the reproduction report is available to the general Workbench audience. The original paper it cites has a members-only audience. One study therefore gives a reader two different things to open.
+
+Follow the **reader** down the left side. An ISL steward invites the reader’s person agent to the organization, and the reader accepts. At sign-in, Home identifies that person agent. Workbench A2A determines which audience it may use. The deployed Workbench also recognizes eligible roles on its existing local roster.
+
+Follow the **reading service** down the right side. The ISL publisher of record granted `service:isl-mcp` access to the general collection (`publisher:isl`) and the members’ collection (`publisher:isl/members`). When the service asks for an edition, Publishing checks that its grant covers the work. MCP then compares the edition’s audience with the reader’s audience before returning it. An admitted reader with general access can therefore open the report. When that reader selects the members-only source paper, MCP withholds the page even though the service has permission to fetch it. [Edition audiences and verified service grants](/writing/aims/paper-read/evidence.json)
+
+**Reading directly in the Publishing library** uses the same publisher with a different caller. A person signs in to Publishing with Home, and the gateway checks the grant recorded for that person’s own identity. A publisher grant can cover one work or an entire collection. [Publishing document interface](https://isl-publishing-web.richardpedersen3.workers.dev/.well-known/agent-card.json)
+
 ## Who is the reader a member of?
 
 **The reader’s person agent is a member of the ISL organization**, `isl-workbench.org`. That organization governs the **ISL workspace agent**, `isl-workbench.workspace`. The organization’s steward invites the reader, and the reader accepts through Home. The organization keeps the roster in its vault. The reader’s person agent keeps its own record of the relationship in its vault.
 
 [![The reader has custody of a person agent, which is a member of the ISL organization. The organization governs the workspace. Labeled arrows show the grants among them, the workspace custodian’s delegation to the endpoint key, and the publisher’s separate grants to the MCP service and to a contributor. Below the Workers, follow each delegation from its issuer to its storage location and the service that checks it.](/writing/aims/paper-read/information-architecture.svg)](/writing/aims/paper-read/information-architecture.svg)
 
-[Open the full-size architecture diagram](/writing/aims/paper-read/information-architecture.svg) · [Zoom in on the two A2A endpoints](/writing/aims/paper-read/endpoint-ceremonies.svg) · [High-resolution PNG](/writing/aims/paper-read/information-architecture.png) · [Print both diagrams as a vector PDF](/writing/aims/paper-read/isl-architecture.pdf)
+[Open the full-size architecture diagram](/writing/aims/paper-read/information-architecture.svg) · [Zoom in on the two A2A endpoints](/writing/aims/paper-read/endpoint-ceremonies.svg) · [High-resolution PNG](/writing/aims/paper-read/information-architecture.png) · [Print the reader, architecture and sequence diagrams](/writing/aims/paper-read/isl-architecture.pdf)
 
 Read the top row from left to right to see **which agent is the member and which agent governs the workspace**. Follow each dashed arrow from the issuer to the holder to see **who gives whom permission to do what**. At enrollment the organization grants member access to the reader’s person agent. The reader grants the organization permission to read their member profile. For the workspace, the organization can authorize operations such as reading the roster, and the workspace can grant the organization access to shared content. Follow the signed delegation from the workspace to the Workbench endpoint key, then the delivery arrow from Home to Workbench A2A and the storage arrow down to its RecordStore. The rows beneath the map explain how Publishing receives a caller’s delegation and how Publishing authenticates its own outgoing calls. [Where the two A2A endpoints get their authority](#where-do-the-two-a2a-endpoints-get-their-authority)
 
