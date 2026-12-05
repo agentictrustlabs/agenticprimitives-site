@@ -243,5 +243,79 @@
         "apps/isl-publishing-a2a/test/record-release.test.ts"
       ]
     }
+  },
+  "authorityStorage": {
+    "checkedOn": "2026-12-05",
+    "scope": "Issuer, recipient, storage and use of authority on the Faithnet ISL Paper tab. Publishing contributions are shown as a separate route.",
+    "verifiedServiceEntitlements": {
+      "method": "Read-only D1 aggregate for service:isl-mcp and the ordinary, members and two edition-specific candidate scopes. Excluded revoked grants and compared the recorded grantor with the ISL publishers table. No personal account identifiers or credential values are reported.",
+      "activeRows": [
+        {
+          "scope": "publisher:isl",
+          "issuer_role": "publisher of record",
+          "active_grants": 1
+        },
+        {
+          "scope": "publisher:isl/members",
+          "issuer_role": "publisher of record",
+          "active_grants": 1
+        }
+      ]
+    },
+    "additionalVerifiedWorkers": {
+      "isl-eval-workbench-api": "798b8091-1771-41e8-ab6f-8c0b16804421",
+      "isl-eval-workbench-faithnet": "8732eaa6-dce7-4b9c-82c9-f03681a63fa7"
+    },
+    "verifiedSettings": {
+      "isl-agent-runtime-production": {
+        "LEGACY_ADMISSION": "on",
+        "RECORDS": "Durable Object binding",
+        "WORKBENCH_API": "service binding",
+        "MCP": "service binding"
+      },
+      "isl-mcp-production": {
+        "WORKSPACE_WIRE": "off",
+        "PUBLISHING": "service binding"
+      },
+      "isl-publishing-a2a-production": {
+        "RECORD_MCP_AUTH": "bearer-transition",
+        "DB": "D1",
+        "ASSETS": "R2",
+        "RECORD_MCP": "service binding"
+      }
+    },
+    "homeCeremonyImplementation": {
+      "repository": "ap-home",
+      "revision": "79bc63577b3fbd70943500f32f383624a85d43b3",
+      "paths": [
+        "apps/home/src/components/onboarding/RecognizedEnroll.tsx",
+        "apps/home/src/home/onboarding.ts",
+        "apps/home/src/lib/org-membership.ts",
+        "apps/home/src/lib/workspace-governor.ts",
+        "apps/home/server/connect/org-membership.ts",
+        "apps/home/server/connect/related-orgs.ts"
+      ],
+      "evidenceLimit": "Storage destinations are verified in the ceremony implementation. No private reader vault, workspace governance wire or per-reader transaction was sampled for this map."
+    },
+    "workbenchImplementation": {
+      "repository": "isl-discovery-harness",
+      "revision": "aeb57b4f47f11da5d70ea1d318257e67077a3b4f",
+      "paths": [
+        "apps/isl-eval-workbench/src/session.ts",
+        "apps/isl-eval-workbench-api/src/members.ts",
+        "apps/isl-eval-workbench-api/src/index.ts",
+        "packages/workspace-door/src/home.ts",
+        "packages/workspace-door/src/admission.ts",
+        "apps/isl-agent-runtime/src/door/admission.ts",
+        "apps/isl-agent-runtime/src/deps.ts",
+        "apps/isl-agent-runtime/src/door/ops.ts",
+        "apps/isl-mcp/src/index.ts",
+        "apps/isl-mcp/src/publishing-service.ts",
+        "apps/isl-mcp/src/wb/views.ts",
+        "apps/isl-publishing-a2a/src/index.ts",
+        "apps/isl-publishing-a2a/src/readers.ts",
+        "apps/isl-publishing-a2a/src/science.ts"
+      ]
+    }
   }
 }

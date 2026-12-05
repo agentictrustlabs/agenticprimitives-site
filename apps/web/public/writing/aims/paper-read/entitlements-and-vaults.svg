@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="2410" viewBox="0 0 744 2410" role="img" aria-labelledby="title desc">
+<title id="title">Where the authority lives</title>
+<desc id="desc">Issuer and recipient, storage owner, and enforcement for the members-only Akgül Taner paper on Faithnet. The reader’s and governor’s vaults hold the native membership. The workspace vault holds governance grants when issued. The A2A Worker keeps its signed service delegation in a Durable Object. Publishing D1 holds the service entitlement. Match letters A through H to the Worker decisions below.</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#162f39" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#116557" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#594678" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#875019" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+</defs>
+<rect x="0" y="0" width="744" height="2410" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="744" height="7" rx="0" fill="#162f39" stroke="none"/>
+<text x="28" y="39" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.4" font-weight="700" letter-spacing="1.35">ISL SCIENTIFIC PUBLISHING</text>
+<text x="716" y="39" fill="#425861" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.25">FAITHNET AUTHORITY MAP</text>
+<text x="26" y="88" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="43" font-weight="500" letter-spacing="-1.25">Where the authority lives</text>
+<text x="28" y="119" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="0">Follow one member through the Akgül Taner paper request.</text>
+<text x="27" y="175" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="600" letter-spacing="0">Who issues it?</text>
+<text x="380" y="175" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="26" font-weight="600" letter-spacing="0">Where is it held?</text>
+<path d="M28 193 H716" fill="none" stroke="#bdc6c2" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="24" y="210" width="696" height="120" rx="12" fill="#eef5ef" stroke="none"/>
+<rect x="39" y="228" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="51" y="245" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">A</text>
+<text x="74" y="246" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Reader sign-in</text>
+<text x="43" y="278" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Faithnet Home identifies the</text>
+<text x="43" y="300" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">reader’s selected person agent.</text>
+<path d="M348 242 H373" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<g data-icon="workbench" transform="translate(383.5 226.5) scale(0.453125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="54" height="37" rx="4"/><path d="M5 19h54M24 54h16m-8-7v7"/><circle cx="11" cy="15" r=".9" fill="currentColor"/><path d="M15 38v-9l8-4 7 4 8-5 10 4" /></g>
+<text x="422" y="248" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Workbench browser tab</text>
+<text x="386" y="278" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Home ID token in tab memory</text>
+<text x="386" y="300" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">and sessionStorage (isl.session).</text>
+<rect x="24" y="337" width="696" height="120" rx="12" fill="#eef5ef" stroke="none"/>
+<rect x="39" y="355" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="51" y="372" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">B</text>
+<text x="74" y="373" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Org membership</text>
+<text x="43" y="405" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Steward of isl-workbench.org invites.</text>
+<text x="43" y="427" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Reader accepts in Faithnet Home.</text>
+<path d="M348 369 H373" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<g data-icon="governor" transform="translate(383.5 353.5) scale(0.453125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 23 26-15 26 15zM9 53h46M12 47h40M17 28v15m10-15v15m10-15v15m10-15v15"/></g>
+<text x="422" y="375" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Org and reader vaults</text>
+<text x="386" y="405" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Org vault holds the membership roster.</text>
+<text x="386" y="427" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Reader vault holds membership and</text>
+<text x="386" y="449" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">relationships.data.</text>
+<rect x="24" y="464" width="696" height="120" rx="12" fill="#f3eff7" stroke="none"/>
+<rect x="39" y="482" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="51" y="499" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">C</text>
+<text x="74" y="500" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Governance grants</text>
+<text x="43" y="532" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Workspace → org · read content.</text>
+<text x="43" y="554" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Org → workspace · operate.</text>
+<path d="M348 496 H373" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<g data-icon="workspace" transform="translate(383.5 480.5) scale(0.453125)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="m32 18 13 7-13 7-13-7zm-13 9v12l13 8 13-8V27M32 33v13"/></g>
+<text x="422" y="502" fill="#594678" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Workspace vault</text>
+<text x="386" y="532" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">workspace.governor, when issued.</text>
+<text x="386" y="554" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Org vault holds the workspace link.</text>
+<rect x="24" y="591" width="696" height="120" rx="12" fill="#eef5ef" stroke="none"/>
+<rect x="39" y="609" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="51" y="626" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">D</text>
+<text x="74" y="627" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Workbench admission</text>
+<text x="43" y="659" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Owner or inviter invites a reader.</text>
+<text x="43" y="681" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Acceptance creates the member row.</text>
+<path d="M348 623 H373" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<g data-icon="db" transform="translate(383.5 607.5) scale(0.453125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="14" rx="22" ry="8"/><path d="M10 14v34c0 5 10 9 22 9s22-4 22-9V14M10 30c0 5 10 9 22 9s22-4 22-9"/></g>
+<text x="422" y="629" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Workbench D1</text>
+<text x="386" y="659" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">isl-eval-workbench · members</text>
+<text x="386" y="681" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">The API can also request a personal</text>
+<text x="386" y="703" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">read grant in Publishing D1.</text>
+<rect x="24" y="718" width="696" height="120" rx="12" fill="#f3eff7" stroke="none"/>
+<rect x="39" y="736" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="51" y="753" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">E</text>
+<text x="74" y="754" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Endpoint delegation</text>
+<text x="43" y="786" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Custodian signs as the workspace</text>
+<text x="43" y="808" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">to authorize its A2A delegate key.</text>
+<path d="M348 750 H373" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<g data-icon="key" transform="translate(383.5 734.5) scale(0.453125)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="23" r="10"/><circle cx="20" cy="21" r="2.5"/><path d="m30 31 20 20 7-7-4-4-4 2 2-5-5-5-3 3-5-6"/></g>
+<text x="422" y="756" fill="#594678" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">A2A Durable Object</text>
+<text x="386" y="786" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">RecordStore · admin / service-wire</text>
+<text x="386" y="808" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">AKCS keeps the private signing key.</text>
+<rect x="24" y="845" width="696" height="120" rx="12" fill="#faf3e5" stroke="none"/>
+<rect x="39" y="863" width="24" height="24" rx="5" fill="#875019" stroke="none"/>
+<text x="51" y="880" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">F</text>
+<text x="74" y="881" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Publishing read grant</text>
+<text x="43" y="913" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">ISL publisher → service:isl-mcp</text>
+<text x="43" y="935" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">for the members’ collection.</text>
+<path d="M348 877 H373" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<g data-icon="db" transform="translate(383.5 861.5) scale(0.453125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="14" rx="22" ry="8"/><path d="M10 14v34c0 5 10 9 22 9s22-4 22-9V14M10 30c0 5 10 9 22 9s22-4 22-9"/></g>
+<text x="422" y="883" fill="#875019" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Publishing D1</text>
+<text x="386" y="913" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">isl-publishing · entitlements</text>
+<text x="386" y="935" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Active grant · publisher:isl/members.</text>
+<rect x="24" y="972" width="696" height="120" rx="12" fill="#f3eff7" stroke="none"/>
+<rect x="39" y="990" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="51" y="1007" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">G</text>
+<text x="74" y="1008" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Service credentials</text>
+<text x="43" y="1040" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Deployment operator provisions</text>
+<text x="43" y="1062" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">credentials for the Worker calls.</text>
+<path d="M348 1004 H373" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<g data-icon="key" transform="translate(383.5 988.5) scale(0.453125)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="23" r="10"/><circle cx="20" cy="21" r="2.5"/><path d="m30 31 20 20 7-7-4-4-4 2 2-5-5-5-3 3-5-6"/></g>
+<text x="422" y="1010" fill="#594678" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Cloudflare Worker secrets</text>
+<text x="386" y="1040" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">A2A and MCP share a transport key.</text>
+<text x="386" y="1062" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">MCP uses a reader key at Publishing.</text>
+<rect x="24" y="1099" width="696" height="120" rx="12" fill="#faf3e5" stroke="none"/>
+<rect x="39" y="1117" width="24" height="24" rx="5" fill="#875019" stroke="none"/>
+<text x="51" y="1134" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">H</text>
+<text x="74" y="1135" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Contribution grant</text>
+<text x="43" y="1167" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">Publisher or steward grants the</text>
+<text x="43" y="1189" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">contributor a scope for writing.</text>
+<path d="M348 1131 H373" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<g data-icon="publisher" transform="translate(383.5 1115.5) scale(0.453125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="M16 25q8-3 16 2 8-5 16-2v17q-8-3-16 2-8-5-16-2zM32 28v15"/></g>
+<text x="422" y="1137" fill="#875019" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Publishing D1</text>
+<text x="386" y="1167" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">entitlements · work or publisher</text>
+<text x="386" y="1189" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.4" font-weight="400" letter-spacing="0">scope ending in /contribute.</text>
+<text x="28" y="1280" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="29" font-weight="600" letter-spacing="0">Where each Worker checks authority</text>
+<text x="28" y="1314" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.8" font-weight="400" letter-spacing="0">The letters refer to the records above. Arrows follow the request.</text>
+<path d="M75 1417 v59" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<circle cx="75" cy="1380" r="31" fill="#e0f0e6" stroke="none"/>
+<g data-icon="workbench" transform="translate(52.5 1357.5) scale(0.703125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="54" height="37" rx="4"/><path d="M5 19h54M24 54h16m-8-7v7"/><circle cx="11" cy="15" r=".9" fill="currentColor"/><path d="M15 38v-9l8-4 7 4 8-5 10 4" /></g>
+<text x="127" y="1373" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">Workbench app</text>
+<text x="127" y="1402" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">The site Worker serves the app. The browser checks Home’s</text>
+<text x="127" y="1426" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">sign-in response and sends its ID token to ISL A2A.</text>
+<rect x="677" y="1354" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="689" y="1371" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">A</text>
+<path d="M75 1538 v59" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<circle cx="75" cy="1501" r="31" fill="#ece7f2" stroke="none"/>
+<g data-icon="endpoint" transform="translate(52.5 1478.5) scale(0.703125)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="10" width="42" height="43" rx="8"/><path d="M21 4v6m11-6v6m11-6v6M21 53v6m11-6v6m11-6v6M5 21h6m-6 11h6m-6 10h6m42-21h6m-6 11h6m-6 10h6"/><path d="M19 26h23m-7-6 7 6-7 6m10 6H22m7-6-7 6 7 6"/></g>
+<text x="127" y="1494" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">ISL workspace A2A</text>
+<text x="127" y="1523" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">Checks the Home token and any configured owner role. It asks</text>
+<text x="127" y="1547" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">the Workbench API for admission, then Home if still unadmitted.</text>
+<rect x="677" y="1475" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="689" y="1492" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">A</text>
+<path d="M75 1659 v59" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<circle cx="75" cy="1622" r="31" fill="#e0f0e6" stroke="none"/>
+<g data-icon="home" transform="translate(52.5 1599.5) scale(0.703125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 31 27-23 27 23M12 27v28h40V27"/><path d="M25 55V34h14v21"/><circle cx="33" cy="43" r="1"/></g>
+<text x="127" y="1615" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">Workbench API or Faithnet Home</text>
+<text x="127" y="1644" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">The API reads its D1 roster. Home reports the person’s grants.</text>
+<text x="127" y="1668" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">ISL A2A sets the audience for this request from that decision.</text>
+<rect x="617" y="1596" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="629" y="1613" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">B</text>
+<rect x="647" y="1596" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="659" y="1613" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">C</text>
+<rect x="677" y="1596" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="689" y="1613" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">D</text>
+<path d="M75 1780 v59" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<circle cx="75" cy="1743" r="31" fill="#e0f0e6" stroke="none"/>
+<g data-icon="mcp" transform="translate(52.5 1720.5) scale(0.703125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15 6 31l12 16m28-32 12 16-12 16"/><circle cx="26" cy="24" r="4"/><circle cx="40" cy="34" r="4"/><circle cx="24" cy="43" r="4"/><path d="m30 27 6 5m-1 4-7 5"/></g>
+<text x="127" y="1736" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">ISL MCP paper tool</text>
+<text x="127" y="1765" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">Receives the service credential and reader audience. A2A can</text>
+<text x="127" y="1789" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">attach its wire and fresh proof. MCP wire enforcement is off.</text>
+<rect x="647" y="1717" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="659" y="1734" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">E</text>
+<rect x="677" y="1717" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="689" y="1734" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">G</text>
+<path d="M75 1901 v59" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<circle cx="75" cy="1864" r="31" fill="#f7e9d0" stroke="none"/>
+<g data-icon="gateway" transform="translate(52.5 1841.5) scale(0.703125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="54" height="44" rx="5"/><path d="M5 19h54m-43 6q8-3 16 2 8-5 16-2v16q-8-3-16 2-8-5-16-2zM32 28v14"/><circle cx="11" cy="14" r="1" fill="currentColor"/></g>
+<text x="127" y="1857" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">Publishing document API</text>
+<text x="127" y="1886" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">Authenticates service:isl-mcp and checks its unrevoked D1</text>
+<text x="127" y="1910" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">scope against this paper. It returns the eligible edition data.</text>
+<rect x="647" y="1838" width="24" height="24" rx="5" fill="#875019" stroke="none"/>
+<text x="659" y="1855" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">F</text>
+<rect x="677" y="1838" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="689" y="1855" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">G</text>
+<circle cx="75" cy="1985" r="31" fill="#e0f0e6" stroke="none"/>
+<g data-icon="page" transform="translate(52.5 1962.5) scale(0.703125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h28l10 11v14M38 7v12h10M10 6v47h20m-13-28h22m-22 7h13"/><rect x="30" y="34" width="27" height="21" rx="2"/><path d="m31 51 8-9 6 6 4-4 7 7"/><circle cx="50" cy="40" r="1.6"/></g>
+<text x="127" y="1978" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="23.3" font-weight="700" letter-spacing="0">ISL MCP → A2A → reader</text>
+<text x="127" y="2007" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">MCP applies the reader audience before returning the page.</text>
+<text x="127" y="2031" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">An image takes another checked request and a digest check.</text>
+<rect x="617" y="1959" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="629" y="1976" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">B</text>
+<rect x="647" y="1959" width="24" height="24" rx="5" fill="#116557" stroke="none"/>
+<text x="659" y="1976" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">D</text>
+<rect x="677" y="1959" width="24" height="24" rx="5" fill="#875019" stroke="none"/>
+<text x="689" y="1976" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">F</text>
+<rect x="24" y="2091" width="696" height="231" rx="15" fill="#faf3e5" stroke="#e3d7be"/>
+<g data-icon="publisher" transform="translate(45 2113) scale(0.65625)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="M16 25q8-3 16 2 8-5 16-2v17q-8-3-16 2-8-5-16-2zM32 28v15"/></g>
+<text x="105" y="2141" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="22.8" font-weight="700" letter-spacing="0">When the caller contributes to Publishing</text>
+<rect x="45" y="2167" width="24" height="24" rx="5" fill="#875019" stroke="none"/>
+<text x="57" y="2184" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">H</text>
+<text x="82" y="2185" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.4" font-weight="600" letter-spacing="0">Publishing science A2A checks the contributor’s own scope</text>
+<text x="82" y="2211" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">in the same D1 entitlement table before calling an MCP record tool.</text>
+<rect x="45" y="2237" width="24" height="24" rx="5" fill="#594678" stroke="none"/>
+<text x="57" y="2254" fill="#ffffff" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="700" letter-spacing="0">G</text>
+<text x="82" y="2255" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18.4" font-weight="600" letter-spacing="0">The gateway authenticates to ISL MCP over RECORD_MCP.</text>
+<text x="82" y="2281" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.4" font-weight="400" letter-spacing="0">Git and GraphDB hold the scientific record. Private R2 holds images.</text>
+<path d="M28 2360 H716" fill="none" stroke="#bdc6c2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="2387" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="500" letter-spacing="0">Faithnet · 5 December 2026  |  Publisher service grant verified in production D1.</text>
+</svg>

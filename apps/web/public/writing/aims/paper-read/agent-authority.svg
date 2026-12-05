@@ -41,8 +41,9 @@
 <circle cx="551" cy="523" r="34" fill="#ffffff" stroke="none"/>
 <g data-icon="workspace" transform="translate(522 494) scale(0.90625)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="m32 18 13 7-13 7-13-7zm-13 9v12l13 8 13-8V27M32 33v13"/></g>
 <text x="551" y="582" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0">ISL workspace agent</text>
-<path d="M229 365 h125 q10 0 10 10 v136 q0 10 10 10 h138" fill="none" stroke="#116557" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#arrow-teal)"/>
-<text x="439" y="494" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="600" letter-spacing="0">is a member of</text>
+<path d="M229 365 h125 q10 0 10 10 v248 q0 10 10 10 h31" fill="none" stroke="#116557" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#arrow-teal)"/>
+<text x="439" y="489" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0">member of the</text>
+<text x="439" y="510" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0">governing org</text>
 <g data-icon="home" transform="translate(60.5 604.5) scale(0.453125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 31 27-23 27 23M12 27v28h40V27"/><path d="M25 55V34h14v21"/><circle cx="33" cy="43" r="1"/></g>
 <text x="102" y="615" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="500" letter-spacing="0">Signed in through</text>
 <text x="102" y="637" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0">Faithnet Home</text>
