@@ -1,86 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1458" viewBox="0 0 640 1458" role="img" aria-labelledby="title desc">
-  <title id="title">Workspace setup and a document read through A2A and MCP</title>
-  <desc id="desc">Setup shows Home discovering the workload delegate, the custodian approving the workspace delegation, and its delivery to ISL A2A. For a read, the browser sends its Home identity to ISL A2A. A2A calls ISL MCP with the reader audience. MCP reads the publishing HTTP resource as a service. The publisher checks the grant, then the result passes the reader audience filter and returns to the app.</desc>
-  <defs>
-    <marker id="forward" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#0b615a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="back" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#835624" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="down" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#425760" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="640" height="1458" rx="0" fill="#fbfaf6" stroke="none"/>
-  <rect x="0" y="0" width="640" height="7" rx="0" fill="#0b615a" stroke="none"/>
-  <text x="24" y="44" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.5">WORKLOAD VIEW   /   AKGÜL TANER 2026</text>
-  <text x="24" y="98" font-family="'Georgia','DejaVu Serif',serif" font-size="39" font-weight="500" fill="#182e37" text-anchor="start" letter-spacing="-1">How a page reaches the tab</text>
-  <text x="24" y="133" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">First authorize the endpoint. Then authorize a read.</text>
-  <rect x="24" y="158" width="592" height="226" rx="10" fill="#ecf2ee" stroke="#d4dcd7"/>
-  <text x="42" y="187" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">SETUP  /  WORKSPACE CUSTODIAN IN HOME</text>
-  <text x="42" y="220" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Home → ISL A2A</text>
-  <text x="250" y="220" font-family="'DejaVu Sans Mono',monospace" font-size="16" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">GET /admin/signer-address</text>
-  <text x="42" y="244" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">The Worker identifies its workspace and AKCS delegate.</text>
-  <text x="42" y="279" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Custodian → Home</text>
-  <text x="250" y="279" font-family="'DejaVu Sans Mono',monospace" font-size="16" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">Approve delegation</text>
-  <text x="42" y="303" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Names the workspace, allowed operations and time window.</text>
-  <text x="42" y="338" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Home → ISL A2A</text>
-  <text x="250" y="338" font-family="'DejaVu Sans Mono',monospace" font-size="16" font-weight="600" fill="#0b615a" text-anchor="start" letter-spacing="0">POST /admin/service-wire</text>
-  <text x="42" y="362" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">The Worker checks and stores the workspace delegation.</text>
-  <text x="24" y="426" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#835624" text-anchor="start" letter-spacing="1.2">READ  /  CONNECTED PERSON AGENT</text>
-  <text x="24" y="460" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Faithnet Home returns the person’s identity token to the app.</text>
-  <text x="67" y="510" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">Reader</text>
-  <text x="67" y="536" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Browser</text>
-  <circle cx="67" cy="555" r="4" fill="#0b615a" stroke="none"/>
-  <path d="M67 560 V1030" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <text x="224" y="510" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">ISL A2A</text>
-  <text x="224" y="536" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Runtime Worker</text>
-  <circle cx="224" cy="555" r="4" fill="#0b615a" stroke="none"/>
-  <path d="M224 560 V1030" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <text x="401" y="510" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">ISL MCP</text>
-  <text x="401" y="536" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Tool Worker</text>
-  <circle cx="401" cy="555" r="4" fill="#0b615a" stroke="none"/>
-  <path d="M401 560 V1030" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <text x="564" y="510" font-family="'Inter','Arial',sans-serif" font-size="23" font-weight="700" fill="#182e37" text-anchor="middle" letter-spacing="0">Publisher</text>
-  <text x="564" y="536" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="500" fill="#425760" text-anchor="middle" letter-spacing="0">Gateway Worker</text>
-  <circle cx="564" cy="555" r="4" fill="#0b615a" stroke="none"/>
-  <path d="M564 560 V1030" fill="none" stroke="#acb9b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <path d="M70 600 H221" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <text x="145.5" y="590" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">message/send</text>
-  <rect x="107" y="614" width="257" height="61" rx="6" fill="#f1f4f0" stroke="none"/>
-  <text x="117" y="638" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Home token and paper selectors</text>
-  <text x="117" y="660" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">ISL derives the reader audience.</text>
-  <path d="M227 719 H398" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <text x="312.5" y="709" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">tools/call</text>
-  <rect x="237" y="731" width="329" height="83" rx="6" fill="#f1f4f0" stroke="none"/>
-  <text x="247" y="755" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Service credential + reader audience</text>
-  <text x="247" y="777" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Runtime can attach held delegation</text>
-  <text x="247" y="799" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">and delegate proof.</text>
-  <path d="M404 853 H561" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <text x="482.5" y="843" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#0b615a" text-anchor="middle" letter-spacing="0">GET /public/…</text>
-  <rect x="318" y="864" width="281" height="61" rx="6" fill="#f6efe2" stroke="none"/>
-  <text x="328" y="888" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">As service:isl-mcp, for this work.</text>
-  <text x="328" y="910" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#182e37" text-anchor="start" letter-spacing="0">Publisher checks the grant in D1.</text>
-  <path d="M561 948 H404" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
-  <text x="482.5" y="938" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">page record</text>
-  <path d="M398 988 H227" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
-  <text x="312.5" y="978" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">audience-filtered result</text>
-  <path d="M221 1030 H70" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="8 5" marker-end="url(#back)"/>
-  <text x="145.5" y="1020" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="600" fill="#835624" text-anchor="middle" letter-spacing="0">A2A task</text>
-  <text x="24" y="1090" font-family="'Inter','Arial',sans-serif" font-size="25" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">MCP operations behind the Paper tab</text>
-  <text x="24" y="1132" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">List</text>
-  <text x="96" y="1132" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.papers.list  →  wb_papers_list</text>
-  <text x="96" y="1156" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Resolve the source edition from the report.</text>
-  <text x="24" y="1200" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">Page</text>
-  <text x="96" y="1200" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.paper.page  →  wb_paper_page</text>
-  <text x="96" y="1224" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Read the selected page and check its commitment.</text>
-  <text x="24" y="1268" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="0">Image</text>
-  <text x="96" y="1268" font-family="'DejaVu Sans Mono',monospace" font-size="17" font-weight="600" fill="#182e37" text-anchor="start" letter-spacing="0">isl.paper.image  →  wb_paper_image</text>
-  <text x="96" y="1292" font-family="'Inter','Arial',sans-serif" font-size="17" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Fetch the image from private R2 and verify SHA-256.</text>
-  <rect x="24" y="1322" width="592" height="112" rx="12" fill="#17353b" stroke="none"/>
-  <text x="42" y="1353" font-family="'Inter','Arial',sans-serif" font-size="22" font-weight="650" fill="#fff" text-anchor="start" letter-spacing="0">What the deployed MCP receiver checks</text>
-  <text x="42" y="1382" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">Service authentication is active. Per-call workspace wire</text>
-  <text x="42" y="1404" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">verification was off in the inspected deployment. The tool</text>
-  <text x="42" y="1426" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="400" fill="#f2f5ee" text-anchor="start" letter-spacing="0">enforces the reader audience on the document result.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="1640" viewBox="0 0 744 1640" role="img" aria-labelledby="title desc">
+<title id="title">From a signed grant to a paper page</title>
+<desc id="desc">First, the workspace custodian authorizes the A2A endpoint through Faithnet Home. Then the connected Workbench asks ISL A2A for a page. ISL A2A calls ISL MCP with the reader audience. MCP asks the publishing Worker as service:isl-mcp. The publisher checks grants in D1, reads the edition, and can fetch a private R2 image. MCP checks the audience and the image digest. The workspace returns an artifact to the Workbench.</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#162f39" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#116557" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#594678" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#875019" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+</defs>
+<rect x="0" y="0" width="744" height="1640" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="744" height="7" rx="0" fill="#162f39" stroke="none"/>
+<text x="28" y="39" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.4" font-weight="700" letter-spacing="1.35">ISL SCIENTIFIC PUBLISHING</text>
+<text x="716" y="39" fill="#425861" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.25">WORKLOAD INTERACTIONS</text>
+<text x="26" y="88" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="43" font-weight="500" letter-spacing="-1.25">From a signed grant to a page</text>
+<text x="28" y="119" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="0">Follow the arrows from the sender to the receiver in each exchange.</text>
+<rect x="24" y="145" width="696" height="485" rx="19" fill="#f4f0f7" stroke="#dfd8e8"/>
+<text x="44" y="188" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="30" font-weight="600" letter-spacing="-0.55">The workspace ceremony</text>
+<text x="44" y="218" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0">The custodian authorizes the workload before it represents ISL.</text>
+<circle cx="112" cy="272" r="31" fill="#e6dff0" stroke="none"/>
+<g data-icon="custodian" transform="translate(88.5 248.5) scale(0.734375)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="10" r="6.5"/><path d="M29 20v20m0-16-13 9-6-3m19-7 10 8 8-5M29 40 18 57m11-17 12 17"/><circle cx="51" cy="21" r="4.3"/><path d="m54 18 6-6m-3 3 2 2" stroke-width="2.6"/></g>
+<text x="112" y="327" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">ISL custodian</text>
+<path d="M112 343 V520" fill="none" stroke="#c4baca" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 6"/>
+<circle cx="372" cy="272" r="31" fill="#e6dff0" stroke="none"/>
+<g data-icon="home" transform="translate(348.5 248.5) scale(0.734375)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 31 27-23 27 23M12 27v28h40V27"/><path d="M25 55V34h14v21"/><circle cx="33" cy="43" r="1"/></g>
+<text x="372" y="327" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">Faithnet Home</text>
+<path d="M372 343 V520" fill="none" stroke="#c4baca" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 6"/>
+<circle cx="633" cy="272" r="31" fill="#e6dff0" stroke="none"/>
+<g data-icon="endpoint" transform="translate(609.5 248.5) scale(0.734375)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="10" width="42" height="43" rx="8"/><path d="M21 4v6m11-6v6m11-6v6M21 53v6m11-6v6m11-6v6M5 21h6m-6 11h6m-6 10h6m42-21h6m-6 11h6m-6 10h6"/><path d="M19 26h23m-7-6 7 6-7 6m10 6H22m7-6-7 6 7 6"/></g>
+<text x="633" y="327" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.6" font-weight="700" letter-spacing="0">ISL A2A</text>
+<path d="M633 343 V520" fill="none" stroke="#c4baca" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3 6"/>
+<text x="501.0" y="360" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Request delegate details</text>
+<circle cx="372" cy="369" r="3.8" fill="#594678" stroke="none"/>
+<path d="M372 369 H630" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="504.0" y="406" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Return key and operations</text>
+<circle cx="633" cy="415" r="3.8" fill="#594678" stroke="none"/>
+<path d="M633 415 H375" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="240.5" y="453" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Sign for the workspace</text>
+<circle cx="112" cy="462" r="3.8" fill="#594678" stroke="none"/>
+<path d="M112 462 H369" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="501.0" y="502" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Deliver the signed grant</text>
+<circle cx="372" cy="511" r="3.8" fill="#594678" stroke="none"/>
+<path d="M372 511 H630" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<circle cx="68" cy="574" r="25" fill="#e6dff0" stroke="none"/>
+<g data-icon="key" transform="translate(49.5 555.5) scale(0.578125)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="23" r="10"/><circle cx="20" cy="21" r="2.5"/><path d="m30 31 20 20 7-7-4-4-4 2 2-5-5-5-3 3-5-6"/></g>
+<text x="109" y="554" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20.5" font-weight="700" letter-spacing="0">The endpoint checks and stores the grant.</text>
+<text x="109" y="583" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.6" font-weight="400" letter-spacing="0">It binds a delegate key to a workspace, operations and dates.</text>
+<text x="109" y="607" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.6" font-weight="400" letter-spacing="0">The Agentic Key Custody Service (AKCS) manages that key.</text>
+<text x="29" y="687" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="32" font-weight="600" letter-spacing="-0.5">A member opens page one</text>
+<text x="29" y="719" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="0">The Workbench starts with the reader’s signed Home identity.</text>
+<circle cx="97" cy="776" r="36" fill="#e0f0e6" stroke="none"/>
+<g data-icon="workbench" transform="translate(69 748) scale(0.875)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="54" height="37" rx="4"/><path d="M5 19h54M24 54h16m-8-7v7"/><circle cx="11" cy="15" r=".9" fill="currentColor"/><path d="M15 38v-9l8-4 7 4 8-5 10 4" /></g>
+<text x="97" y="841" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0">Workbench</text>
+<text x="97" y="865" fill="#425861" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="400" letter-spacing="0">browser</text>
+<path d="M97 885 V1098" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M97 1256 V1450" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<circle cx="280" cy="776" r="36" fill="#ece7f2" stroke="none"/>
+<g data-icon="endpoint" transform="translate(252 748) scale(0.875)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="10" width="42" height="43" rx="8"/><path d="M21 4v6m11-6v6m11-6v6M21 53v6m11-6v6m11-6v6M5 21h6m-6 11h6m-6 10h6m42-21h6m-6 11h6m-6 10h6"/><path d="M19 26h23m-7-6 7 6-7 6m10 6H22m7-6-7 6 7 6"/></g>
+<text x="280" y="841" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0">ISL A2A</text>
+<text x="280" y="865" fill="#425861" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="400" letter-spacing="0">workspace Worker</text>
+<path d="M280 885 V1098" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M280 1256 V1450" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<circle cx="463" cy="776" r="36" fill="#e0f0e6" stroke="none"/>
+<g data-icon="mcp" transform="translate(435 748) scale(0.875)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15 6 31l12 16m28-32 12 16-12 16"/><circle cx="26" cy="24" r="4"/><circle cx="40" cy="34" r="4"/><circle cx="24" cy="43" r="4"/><path d="m30 27 6 5m-1 4-7 5"/></g>
+<text x="463" y="841" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0">ISL MCP</text>
+<text x="463" y="865" fill="#425861" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="400" letter-spacing="0">tool Worker</text>
+<path d="M463 885 V1098" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M463 1256 V1450" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<circle cx="646" cy="776" r="36" fill="#f7e9d0" stroke="none"/>
+<g data-icon="gateway" transform="translate(618 748) scale(0.875)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="54" height="44" rx="5"/><path d="M5 19h54m-43 6q8-3 16 2 8-5 16-2v16q-8-3-16 2-8-5-16-2zM32 28v14"/><circle cx="11" cy="14" r="1" fill="currentColor"/></g>
+<text x="646" y="841" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0">Publishing</text>
+<text x="646" y="865" fill="#425861" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="400" letter-spacing="0">gateway Worker</text>
+<path d="M646 885 V1098" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<path d="M646 1256 V1450" fill="none" stroke="#bdc6c2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 6"/>
+<text x="187.0" y="907" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Request page 1</text>
+<text x="187.0" y="927" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">Home identity token</text>
+<circle cx="97" cy="936" r="3.8" fill="#116557" stroke="none"/>
+<path d="M97 936 H277" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<text x="370.0" y="982" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">wb_paper_page</text>
+<text x="370.0" y="1002" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">audience = members</text>
+<circle cx="280" cy="1011" r="3.8" fill="#116557" stroke="none"/>
+<path d="M280 1011 H460" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<text x="553.0" y="1057" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Read edition 1</text>
+<text x="553.0" y="1077" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">as service:isl-mcp</text>
+<circle cx="463" cy="1086" r="3.8" fill="#116557" stroke="none"/>
+<path d="M463 1086 H643" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<path d="M646 1098 v20" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<rect x="24" y="1121" width="696" height="129" rx="14" fill="#f8f2e5" stroke="#e7d9bd"/>
+<text x="42" y="1150" fill="#875019" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20.4" font-weight="700" letter-spacing="0">Resources the publishing gateway checks</text>
+<g data-icon="db" transform="translate(46 1174) scale(0.75)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="14" rx="22" ry="8"/><path d="M10 14v34c0 5 10 9 22 9s22-4 22-9V14M10 30c0 5 10 9 22 9s22-4 22-9"/></g>
+<text x="107" y="1194" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0">Cloudflare D1</text>
+<text x="107" y="1218" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0">Service grants and page records</text>
+<g data-icon="bucket" transform="translate(399 1175) scale(0.71875)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="14" rx="23" ry="7"/><path d="m9 15 6 34c2 8 31 8 34 0l6-34"/><path d="M25 36v-4a7 7 0 0 1 14 0v4"/><rect x="23" y="36" width="18" height="13" rx="3"/></g>
+<text x="459" y="1194" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="0">Private R2 bucket</text>
+<text x="459" y="1218" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="400" letter-spacing="0">Image on a separate read</text>
+<text x="556.0" y="1272" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Authorized page</text>
+<text x="556.0" y="1292" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">and its audience</text>
+<circle cx="646" cy="1301" r="3.8" fill="#875019" stroke="none"/>
+<path d="M646 1301 H466" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<text x="373.0" y="1342" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Check audience</text>
+<text x="373.0" y="1362" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">verify image digest¹</text>
+<circle cx="463" cy="1371" r="3.8" fill="#116557" stroke="none"/>
+<path d="M463 1371 H283" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<text x="190.0" y="1412" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="650" letter-spacing="0">Return the artifact</text>
+<text x="190.0" y="1432" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="400" letter-spacing="0">to the reader</text>
+<circle cx="280" cy="1441" r="3.8" fill="#116557" stroke="none"/>
+<path d="M280 1441 H100" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<rect x="24" y="1470" width="696" height="101" rx="14" fill="#edf4ef" stroke="#d5e3da"/>
+<g data-icon="check" transform="translate(45.5 1498.5) scale(0.671875)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 5 22 8v17c0 12-7 20-22 29-15-9-22-17-22-29V13z"/><path d="m21 31 8 8 15-17"/></g>
+<text x="106" y="1505" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0">What the MCP receiver enforces</text>
+<text x="106" y="1533" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.2" font-weight="400" letter-spacing="0">It authenticates the service and filters the result for the reader.</text>
+<text x="106" y="1556" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.2" font-weight="400" letter-spacing="0">Workspace delegation proof enforcement is switched off on this hop.</text>
+<path d="M28 1590 H716" fill="none" stroke="#bdc6c2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="1617" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="500" letter-spacing="0">¹ A separate image request checks the SHA-256 digest before returning bytes.</text>
 </svg>

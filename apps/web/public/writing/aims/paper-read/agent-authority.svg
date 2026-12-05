@@ -1,59 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1165" viewBox="0 0 640 1165" role="img" aria-labelledby="title desc">
-  <title id="title">The workspace custodian and the reader authorize different things</title>
-  <desc id="desc">The workspace custodian delegates to the endpoint key, and the reader connects a person agent in Home. Their roles meet at the ISL workspace. ISL A2A supplies the reader audience to MCP. The publisher checks service:isl-mcp and the tool filters the result for the reader.</desc>
-  <defs>
-    <marker id="forward" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#0b615a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="back" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#835624" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-    <marker id="down" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0.6 0.7 5 3.5 0.6 6.3" fill="none" stroke="#425760" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="640" height="1165" rx="0" fill="#fbfaf6" stroke="none"/>
-  <rect x="0" y="0" width="640" height="7" rx="0" fill="#0b615a" stroke="none"/>
-  <text x="24" y="44" font-family="'Inter','Arial',sans-serif" font-size="16" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1.5">AGENT VIEW   /   AKGÜL TANER 2026</text>
-  <text x="24" y="98" font-family="'Georgia','DejaVu Serif',serif" font-size="39" font-weight="500" fill="#182e37" text-anchor="start" letter-spacing="-1">Who speaks for whom?</text>
-  <text x="24" y="133" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Two custody relationships meet at the ISL workspace.</text>
-  <rect x="24" y="167" width="286" height="216" rx="12" fill="#edf4ef" stroke="#d4dcd7"/>
-  <text x="41" y="196" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">BEFORE THE READ</text>
-  <text x="41" y="228" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace custodian</text>
-  <text x="41" y="258" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Authorizes the endpoint</text>
-  <text x="41" y="282" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">delegate key to act for</text>
-  <text x="41" y="306" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">the workspace, for named</text>
-  <text x="41" y="330" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">operations and a set time.</text>
-  <rect x="330" y="167" width="286" height="216" rx="12" fill="#fbf2e5" stroke="#d4dcd7"/>
-  <text x="347" y="196" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#835624" text-anchor="start" letter-spacing="1">AT SIGN-IN</text>
-  <text x="347" y="228" font-family="'Inter','Arial',sans-serif" font-size="20" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Reader / custodian</text>
-  <text x="347" y="258" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Controls a person agent,</text>
-  <text x="347" y="282" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">chooses it in Home and</text>
-  <text x="347" y="306" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">connects the workbench</text>
-  <text x="347" y="330" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">under that identity.</text>
-  <path d="M165 383 V410 H241 V449" fill="none" stroke="#0b615a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <path d="M473 383 V410 H399 V449" fill="none" stroke="#835624" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#back)"/>
-  <rect x="60" y="453" width="520" height="143" rx="12" fill="white" stroke="#d4dcd7"/>
-  <text x="77" y="482" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL A2A</text>
-  <text x="77" y="514" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace agent</text>
-  <text x="77" y="544" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Verifies the person’s Home token and membership.</text>
-  <text x="77" y="568" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Speaks for the workspace under its delegation.</text>
-  <path d="M550 596 V653" fill="none" stroke="#0b615a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <text x="34" y="631" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="650" fill="#0b615a" text-anchor="start" letter-spacing="0">reader audience + requested page</text>
-  <rect x="60" y="658" width="520" height="141" rx="12" fill="white" stroke="#d4dcd7"/>
-  <text x="77" y="687" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL MCP</text>
-  <text x="77" y="719" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Workspace reading tool</text>
-  <text x="77" y="749" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Receives the permitted audience from ISL A2A.</text>
-  <text x="77" y="773" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">It will filter the page before returning it.</text>
-  <path d="M550 799 V858" fill="none" stroke="#0b615a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#forward)"/>
-  <text x="34" y="833" font-family="'Inter','Arial',sans-serif" font-size="18" font-weight="650" fill="#0b615a" text-anchor="start" letter-spacing="0">tool service’s own credential</text>
-  <rect x="60" y="863" width="520" height="141" rx="12" fill="white" stroke="#d4dcd7"/>
-  <text x="77" y="892" font-family="'Inter','Arial',sans-serif" font-size="15" font-weight="700" fill="#0b615a" text-anchor="start" letter-spacing="1">ISL PUBLISHING</text>
-  <text x="77" y="924" font-family="'Inter','Arial',sans-serif" font-size="24" font-weight="650" fill="#182e37" text-anchor="start" letter-spacing="0">Publisher</text>
-  <text x="77" y="954" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">Checks the current grant for service:isl-mcp</text>
-  <text x="77" y="978" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#425760" text-anchor="start" letter-spacing="0">against the requested work and its audience.</text>
-  <rect x="24" y="1030" width="592" height="111" rx="12" fill="#17353b" stroke="none"/>
-  <text x="43" y="1065" font-family="'Inter','Arial',sans-serif" font-size="25" font-weight="650" fill="#fff" text-anchor="start" letter-spacing="0">What the reader gets</text>
-  <text x="43" y="1096" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f3f4ed" text-anchor="start" letter-spacing="0">The cited page when both permissions cover it.</text>
-  <text x="43" y="1120" font-family="'Inter','Arial',sans-serif" font-size="19" font-weight="400" fill="#f3f4ed" text-anchor="start" letter-spacing="0">A broader service grant cannot widen the reader’s access.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="744" height="1320" viewBox="0 0 744 1320" role="img" aria-labelledby="title desc">
+<title id="title">Who can act for whom?</title>
+<desc id="desc">Two stick figures show the reader and the ISL custodian. Each controls a person agent. The reader connects theirs to the Workbench through Faithnet Home. The custodian’s person agent holds custody of the ISL workspace, governed by the ISL organization. The workspace delegates bounded authority to the endpoint key. ISL A2A admits the reader. ISL MCP enforces the reader audience and fetches the cited paper under its own publishing entitlement.</desc>
+<defs>
+<marker id="arrow-ink" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#162f39" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-teal" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#116557" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-purple" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#594678" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+<marker id="arrow-amber" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="8" refY="5" orient="auto-start-reverse"><path d="m1 1 7 4-7 4" fill="none" stroke="#875019" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></marker>
+</defs>
+<rect x="0" y="0" width="744" height="1320" rx="0" fill="#faf9f4" stroke="none"/>
+<rect x="0" y="0" width="744" height="7" rx="0" fill="#162f39" stroke="none"/>
+<text x="28" y="39" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.4" font-weight="700" letter-spacing="1.35">ISL SCIENTIFIC PUBLISHING</text>
+<text x="716" y="39" fill="#425861" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.25">AGENT RELATIONSHIPS</text>
+<text x="26" y="88" fill="#162f39" text-anchor="start" font-family="Georgia, 'DejaVu Serif', serif" font-size="43" font-weight="500" letter-spacing="-1.25">Who can act for whom?</text>
+<text x="28" y="119" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="400" letter-spacing="0">Two people, their agents, and the rights needed to read one paper.</text>
+<rect x="24" y="145" width="338" height="510" rx="19" fill="#edf5ee" stroke="#d2e1d5"/>
+<rect x="382" y="145" width="338" height="510" rx="19" fill="#f3eff7" stroke="#e0d9e8"/>
+<circle cx="193" cy="203" r="43" fill="#d9eadd" stroke="none"/>
+<g data-icon="reader" transform="translate(157.5 167.5) scale(1.10938)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="10" r="6.5"/><path d="M30 20v20m0-16-12 10-6-2m18-9 10 9 8-1M30 40 20 57m10-17 12 17"/><path d="m40 26 7-1 5 3 6-2v10l-6 2-5-3-7 1z" fill="#faf9f4" stroke-width="1.8"/></g>
+<text x="193" y="275" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0">Reader</text>
+<path d="M193 289 v39" fill="none" stroke="#162f39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+<text x="207" y="314" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="500" letter-spacing="0">has custody of</text>
+<circle cx="193" cy="365" r="33" fill="#ffffff" stroke="none"/>
+<g data-icon="person-agent" transform="translate(165 337) scale(0.875)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><circle cx="32" cy="25" r="6"/><path d="M21 43c2-11 20-11 22 0M15 20l5-3m23 31 6-3" /></g>
+<text x="193" y="425" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Reader’s person agent</text>
+<path d="M193 438 v48" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<text x="206" y="467" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="500" letter-spacing="0">connects to</text>
+<circle cx="193" cy="523" r="34" fill="#ffffff" stroke="none"/>
+<g data-icon="workbench" transform="translate(164 494) scale(0.90625)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="54" height="37" rx="4"/><path d="M5 19h54M24 54h16m-8-7v7"/><circle cx="11" cy="15" r=".9" fill="currentColor"/><path d="M15 38v-9l8-4 7 4 8-5 10 4" /></g>
+<text x="193" y="582" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0">Workbench app</text>
+<circle cx="551" cy="203" r="43" fill="#e5ddef" stroke="none"/>
+<g data-icon="custodian" transform="translate(515.5 167.5) scale(1.10938)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="10" r="6.5"/><path d="M29 20v20m0-16-13 9-6-3m19-7 10 8 8-5M29 40 18 57m11-17 12 17"/><circle cx="51" cy="21" r="4.3"/><path d="m54 18 6-6m-3 3 2 2" stroke-width="2.6"/></g>
+<text x="551" y="275" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0">ISL workspace custodian</text>
+<path d="M551 289 v39" fill="none" stroke="#162f39" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-ink)"/>
+<text x="565" y="314" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="500" letter-spacing="0">has custody of</text>
+<circle cx="551" cy="365" r="33" fill="#ffffff" stroke="none"/>
+<g data-icon="person-agent" transform="translate(523 337) scale(0.875)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><circle cx="32" cy="25" r="6"/><path d="M21 43c2-11 20-11 22 0M15 20l5-3m23 31 6-3" /></g>
+<text x="551" y="425" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21.2" font-weight="700" letter-spacing="0">Custodian’s person agent</text>
+<path d="M551 438 v48" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+<text x="564" y="467" fill="#594678" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="500" letter-spacing="0">holds custody of</text>
+<circle cx="551" cy="523" r="34" fill="#ffffff" stroke="none"/>
+<g data-icon="workspace" transform="translate(522 494) scale(0.90625)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="m32 18 13 7-13 7-13-7zm-13 9v12l13 8 13-8V27M32 33v13"/></g>
+<text x="551" y="582" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0">ISL workspace agent</text>
+<path d="M229 365 h125 q10 0 10 10 v136 q0 10 10 10 h138" fill="none" stroke="#116557" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#arrow-teal)"/>
+<text x="439" y="494" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.8" font-weight="600" letter-spacing="0">is a member of</text>
+<g data-icon="home" transform="translate(60.5 604.5) scale(0.453125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 31 27-23 27 23M12 27v28h40V27"/><path d="M25 55V34h14v21"/><circle cx="33" cy="43" r="1"/></g>
+<text x="102" y="615" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="500" letter-spacing="0">Signed in through</text>
+<text x="102" y="637" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="0">Faithnet Home</text>
+<text x="551" y="608" fill="#594678" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="15.8" font-weight="500" letter-spacing="0">isl-workbench.workspace</text>
+<g data-icon="governor" transform="translate(414.5 619.5) scale(0.421875)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 23 26-15 26 15zM9 53h46M12 47h40M17 28v15m10-15v15m10-15v15m10-15v15"/></g>
+<text x="453" y="639" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.6" font-weight="600" letter-spacing="0">Governor · isl-workbench.org</text>
+<path d="M154 523 H47 q-9 0 -9 9 V775 q0 9 9 9 h105" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<path d="M590 523 h115 q9 0 9 9 v243 q0 9 -9 9 H592" fill="none" stroke="#594678" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+<text x="195" y="713" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="650" letter-spacing="0">Presents the reader’s</text>
+<text x="195" y="737" fill="#116557" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="500" letter-spacing="0">Home identity token</text>
+<text x="546" y="713" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.9" font-weight="650" letter-spacing="0">Grants its endpoint key</text>
+<text x="546" y="737" fill="#594678" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="500" letter-spacing="0">scoped, time-limited authority</text>
+<circle cx="714" cy="727" r="16" fill="#faf9f4" stroke="none"/>
+<g data-icon="signed" transform="translate(701.5 714.5) scale(0.390625)" fill="none" color="#594678" stroke="#594678" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h25l11 11v17m-12-28v12h12M14 6v50h29m-23-31h20m-20 7h14m3 19 4-10 12-12 6 6-13 13z"/><path d="m50 32 6 6"/></g>
+<rect x="154" y="756" width="436" height="86" rx="14" fill="#eef2f0" stroke="#b7c6bd"/>
+<g data-icon="endpoint" transform="translate(173.5 773.5) scale(0.796875)" fill="none" color="#162f39" stroke="#162f39" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="10" width="42" height="43" rx="8"/><path d="M21 4v6m11-6v6m11-6v6M21 53v6m11-6v6m11-6v6M5 21h6m-6 11h6m-6 10h6m42-21h6m-6 11h6m-6 10h6"/><path d="M19 26h23m-7-6 7 6-7 6m10 6H22m7-6-7 6 7 6"/></g>
+<text x="243" y="794" fill="#162f39" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="0">ISL A2A endpoint</text>
+<text x="243" y="820" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="400" letter-spacing="0">Checks the reader’s membership.</text>
+<path d="M372 842 v20 q0 8 -8 8 H186 q-8 0 -8 8 v53" fill="none" stroke="#116557" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-teal)"/>
+<text x="199" y="908" fill="#116557" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="600" letter-spacing="0">Passes the reader’s audience to the tool</text>
+<circle cx="178" cy="981" r="43" fill="#e0f0e6" stroke="none"/>
+<g data-icon="mcp" transform="translate(145 948) scale(1.03125)" fill="none" color="#116557" stroke="#116557" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15 6 31l12 16m28-32 12 16-12 16"/><circle cx="26" cy="24" r="4"/><circle cx="40" cy="34" r="4"/><circle cx="24" cy="43" r="4"/><path d="m30 27 6 5m-1 4-7 5"/></g>
+<circle cx="566" cy="981" r="43" fill="#f7e9d0" stroke="none"/>
+<g data-icon="publisher" transform="translate(533 948) scale(1.03125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m32 4 24 13v29L32 60 8 46V17z"/><path d="M16 25q8-3 16 2 8-5 16-2v17q-8-3-16 2-8-5-16-2zM32 28v15"/></g>
+<path d="M515 981 H229" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#arrow-amber)"/>
+<text x="372" y="961" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.8" font-weight="650" letter-spacing="0">Grants the service access</text>
+<text x="372" y="1007" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16.5" font-weight="500" letter-spacing="0">to this work or collection</text>
+<text x="178" y="1057" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0">ISL MCP service</text>
+<text x="178" y="1086" fill="#116557" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" letter-spacing="0">service:isl-mcp</text>
+<text x="566" y="1057" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="0">ISL Publishing agent</text>
+<text x="566" y="1086" fill="#425861" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="500" letter-spacing="0">Controls access to the edition</text>
+<path d="M566 1095 V1116" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<rect x="24" y="1120" width="696" height="141" rx="14" fill="#f8f2e5" stroke="#e7d9bd"/>
+<text x="42" y="1150" fill="#875019" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0">The cited scientific resource</text>
+<g data-icon="study" transform="translate(113.5 1168.5) scale(0.703125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10h32l7 8v36H12zM43 10v9h8M21 27h18m-18 7h11"/><path d="m22 46 6-6 5 3 8-8"/></g>
+<text x="136" y="1241" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="650" letter-spacing="0">ISL study report</text>
+<g data-icon="paper" transform="translate(344.5 1168.5) scale(0.703125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h27l10 11v39H14zM40 7v12h11M21 26h22m-22 6h15m-15 15h22"/><path d="m21 42 5-5 5 3 7-6"/></g>
+<text x="367" y="1241" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="650" letter-spacing="0">Original paper · v1</text>
+<g data-icon="page" transform="translate(585.5 1168.5) scale(0.703125)" fill="none" color="#875019" stroke="#875019" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h28l10 11v14M38 7v12h10M10 6v47h20m-13-28h22m-22 7h13"/><rect x="30" y="34" width="27" height="21" rx="2"/><path d="m31 51 8-9 6 6 4-4 7 7"/><circle cx="50" cy="40" r="1.6"/></g>
+<text x="608" y="1241" fill="#162f39" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="650" letter-spacing="0">Page 1 and its image</text>
+<path d="M174 1195 h152" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<text x="248" y="1186" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0">cites</text>
+<path d="M405 1195 h162" fill="none" stroke="#875019" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-amber)"/>
+<text x="485" y="1186" fill="#875019" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="0">contains</text>
+<path d="M28 1270 H716" fill="none" stroke="#bdc6c2" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="1297" fill="#425861" text-anchor="start" font-family="Inter, Arial, sans-serif" font-size="15.5" font-weight="500" letter-spacing="0">Akgül Taner 2026  ·  The edition contains 15 members-only pages.</text>
 </svg>
