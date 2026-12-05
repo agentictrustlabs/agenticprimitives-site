@@ -18,7 +18,7 @@
     "Local check": "Selected behavior was observed in publishing fixtures. The row specifies any deployed or wider in-path verification needed.",
     "Partial": "There is relevant artifact or implementation evidence. The whole scoped property has not been demonstrated.",
     "Open": "No evidence of the required property was found for the participating components.",
-    "Conditional": "The rule applies when the cited protocol is used; the recorded reader exchange used a different credential type."
+    "Not applicable": "The scoped workflow does not use the mechanism this draft requirement covers. There is no verification task for this row."
   },
   "evidence": {
     "edition": {
@@ -115,7 +115,7 @@
         "apps/isl-publishing-a2a/src/index.ts",
         "apps/isl-publishing-a2a/test/entitlements.test.ts"
       ],
-      "result": "Home ID token or configured service reader; issuer/audience/subject checks on the ID-token route; work-scoped D1 grants re-evaluated at read time. No OAuth access-token resource exchange is claimed for the selected reader operation."
+      "result": "The publishing gateway verifies the signed Home identity token and its issuer and audience, identifies the reader by its subject, and rechecks active work-scoped D1 entitlements on reads."
     },
     "gateway": {
       "kind": "Source and configuration review",
@@ -242,14 +242,13 @@
     },
     {
       "id": "M7",
-      "requirement": "Use the represented subject at an OAuth resource",
+      "requirement": "Use the represented subject at an OAuth-protected resource",
       "draftSection": "10.3",
-      "disposition": "Conditional",
-      "observed": "The assessed reader route uses a Home identity token and a current work entitlement. The archived flow supplies no OAuth access-token exchange for this operation.",
-      "verificationNeeded": "If an OAuth-protected MCP client is used for this publication, show its resource server evaluating the subject along with audience, scope and other relevant claims.",
+      "disposition": "Not applicable",
+      "observed": "Section 10.3 applies only to resources protected by OAuth access tokens. In this publication, Home authenticates the reader and the publishing gateway authorizes access through a current entitlement to the work.",
+      "verificationNeeded": null,
       "evidence": [
-        "reader",
-        "config"
+        "reader"
       ]
     },
     {
@@ -382,7 +381,7 @@
   "resultCounts": {
     "Partial": 12,
     "Open": 1,
-    "Conditional": 1,
+    "Not applicable": 1,
     "Local check": 3
   }
 }
