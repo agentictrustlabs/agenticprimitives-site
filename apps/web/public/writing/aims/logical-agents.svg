@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="470" viewBox="0 0 680 470" role="img" aria-labelledby="title desc">
+  <title id="title">Logical agent view of Pete’s 10 USDC payment to Joe</title>
+  <desc id="desc">The person agents pete.me and joe.me each have a named A2A endpoint and a relationship to a separate, unnamed treasury service agent. On chain, the transfer runs from Pete’s treasury smart account to Joe’s treasury smart account.</desc>
+  <defs>
+    <g id="person" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="20" cy="12" r="6.5"/>
+      <path d="M7 32c0-7.2 5.8-12 13-12s13 4.8 13 12"/>
+    </g>
+    <g id="vault" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="2" width="42" height="34" rx="5"/>
+      <rect x="7" y="7" width="30" height="24" rx="3"/>
+      <circle cx="21" cy="19" r="6"/>
+      <path d="m21 13 0-3m-5 12-3 2m13-2 3 2M38 12h3m-3 12h3M8 37v3m29-3v3"/>
+    </g>
+  </defs>
+  <rect width="680" height="470" fill="#f7f8f5"/>
+  <path d="M0 0h680v7H0z" fill="#0f766e"/>
+  <g font-family="Inter, system-ui, 'DejaVu Sans', sans-serif">
+    <text x="30" y="44" fill="#0f625b" font-size="16" font-weight="700" letter-spacing="2">LOGICAL AGENT VIEW</text>
+    <text x="28" y="90" fill="#102a42" font-size="40" font-weight="700" letter-spacing="-1.8">Pete sends Joe 10 USDC</text>
+
+    <!-- The two upper cards are the named person agents. -->
+    <g transform="translate(28 119)">
+      <rect width="243" height="94" rx="13" fill="#e8eef4" stroke="#9eb2c3" stroke-width="1.6"/>
+      <circle cx="33" cy="34" r="20" fill="#d4e0eb"/>
+      <use href="#person" x="13" y="14" color="#234b70"/>
+      <text x="64" y="43" font-size="30" font-weight="700" fill="#173854">pete.me</text>
+      <text x="15" y="76" font-size="19" fill="#304e66">Named A2A endpoint</text>
+    </g>
+    <g transform="translate(409 119)">
+      <rect width="243" height="94" rx="13" fill="#deefe9" stroke="#91b8ac" stroke-width="1.6"/>
+      <circle cx="33" cy="34" r="20" fill="#c2e2d6"/>
+      <use href="#person" x="13" y="14" color="#1b665b"/>
+      <text x="64" y="43" font-size="30" font-weight="700" fill="#14564d">joe.me</text>
+      <text x="15" y="76" font-size="19" fill="#285b51">Named A2A endpoint</text>
+    </g>
+
+    <!-- These links express an association. Only the horizontal arrow moves money. -->
+    <g fill="none" stroke="#738593" stroke-width="2.4">
+      <path d="M82 213v62m381-62v62" stroke-dasharray="4 5"/>
+      <circle cx="82" cy="275" r="3.5" fill="#738593"/><circle cx="463" cy="275" r="3.5" fill="#738593"/>
+    </g>
+    <g font-size="19" fill="#435763">
+      <text x="96" y="250">uses</text><text x="477" y="250">uses</text>
+    </g>
+
+    <g transform="translate(28 280)">
+      <rect width="225" height="156" rx="13" fill="#193c59"/>
+      <use href="#vault" x="16" y="15" color="#bdcfdf"/>
+      <text x="16" y="93" fill="#fff" font-size="23" font-weight="700" letter-spacing="-.8">Pete’s treasury</text>
+      <text x="16" y="123" fill="#e0eaf1" font-size="18">Smart account</text>
+      <text x="16" y="145" fill="#e0eaf1" font-size="18">No public name</text>
+    </g>
+    <g transform="translate(427 280)">
+      <rect width="225" height="156" rx="13" fill="#165a50"/>
+      <use href="#vault" x="16" y="15" color="#b3ddd0"/>
+      <text x="16" y="93" fill="#fff" font-size="23" font-weight="700" letter-spacing="-.8">Joe’s treasury</text>
+      <text x="16" y="123" fill="#e1f2ec" font-size="18">Smart account</text>
+      <text x="16" y="145" fill="#e1f2ec" font-size="18">No public name</text>
+    </g>
+
+    <g text-anchor="middle">
+      <text x="340" y="331" fill="#804700" font-size="27" font-weight="700" letter-spacing="-.9">10 USDC</text>
+      <path d="M258 355h152" fill="none" stroke="#9b610b" stroke-width="4" stroke-linecap="round"/>
+      <path d="m404 345 16 10-16 10" fill="none" stroke="#9b610b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="340" y="389" fill="#684a25" font-size="19">on chain</text>
+    </g>
+  </g>
+</svg>

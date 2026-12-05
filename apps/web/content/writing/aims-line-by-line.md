@@ -6,7 +6,29 @@ AIMS stands for Agent Identity Management System. The Internet Engineering Task 
 
 This assessment uses the November 2 draft (revision 01). We use M1 through M17 to track its 16 mandatory statements and its instruction to follow the security guidance of the standards it references. Each result applies to the named Faithnet deployment and the cases actually tested. The draft leaves compliance criteria outside its scope. An independent assessor still needs to review the evidence and the three places where our design meets the draft’s intent through a different mechanism. [Draft §13](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-13) · [Estate statement with all 17 results](https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/statement.json)
 
-Jump to the two open requirements, [expiring credentials](#m4-does-every-credential-stop-working-when-it-expires) and [protocol security](#m17-are-the-protocols-faithnet-uses-secured-as-their-standards-require), or see [what it takes to make a production claim](#what-it-takes-to-make-a-production-claim).
+See [the payment diagrams](#one-payment-two-views-of-an-agent), jump to the two open requirements, [expiring credentials](#m4-does-every-credential-stop-working-when-it-expires) and [protocol security](#m17-are-the-protocols-faithnet-uses-secured-as-their-standards-require), or see [what it takes to make a production claim](#what-it-takes-to-make-a-production-claim).
+
+## One payment, two views of an agent
+
+An **agent’s identity outlives the workload that runs it**. The AIMS draft describes an agent as a workload. In Agentic Primitives, an agent is the person, organization or service identified by a smart account. A workload is a running deployment, such as a Cloudflare Worker, that can prove it is acting for that account. Pete’s payment to Joe illustrates why we make that distinction. [How the AIMS draft describes a workload](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-4)
+
+### The logical view follows the money
+
+Suppose Pete asks his agent to send Joe **10 USDC**. Pete and Joe each have a named person agent reachable over Agent2Agent (A2A) as `pete.me` and `joe.me`. Each also has a separate treasury service agent. “Pete’s treasury” and “Joe’s treasury” are descriptions we use here. Neither treasury needs a registered name. Each has its own smart account and can be identified by its chain and account address.
+
+![Pete and Joe each have a named person agent and a separate unnamed treasury. The 10 USDC moves from Pete’s treasury account to Joe’s.](/writing/aims/logical-agents.svg)
+
+The relationship tells the app which treasury Pete means. Spending requires a signed delegation that Pete’s treasury accepts. For this payment, the approved plan fixes the paying account, the receiving account, the chain, the token and the amount. Those terms give “send Joe 10 USDC” a precise meaning even when the software serving either treasury moves. [Open the logical diagram as a full-resolution PNG](/writing/aims/logical-agents.png)
+
+### The physical view follows the request
+
+At approval time, suppose a Cloudflare Worker serves Pete’s treasury at endpoint A. After the request and delegation are signed, the treasury moves to endpoint B. When it is time to make the payment, the service looks up the current endpoint for the same treasury account. The replacement workload must prove control of a key currently bound to that account. The service also checks that the delegation is still valid and covers this exact transfer.
+
+![Endpoint A serves Pete’s treasury at approval. At execution, the workload at endpoint B proves it serves the same account, and the service checks the payment grant.](/writing/aims/physical-workloads.svg)
+
+Pete’s payment can go ahead through endpoint B if both checks pass. Execution stops if the grant has expired, has been revoked, or requires a key the replacement workload cannot prove it holds. Substituting another account for Joe’s treasury or changing the amount requires new approval. The same reasoning applies if Joe’s treasury changes endpoints. The destination for the funds is still Joe’s treasury account on chain. [Open the workload diagram as a full-resolution PNG](/writing/aims/physical-workloads.png)
+
+**What Faithnet demonstrated.** Pete and Joe illustrate the architecture. The measured M3 test used Alice’s account. A separate federation Worker verified her workload’s signed request against its current key binding and expiry. A live payment through a mid-request endpoint change remains a separate scenario to verify. [M3 workload-binding evidence](https://github.com/agentictrustlabs/ap-home/blob/414e4cd1b5374a72292f9ccd15a7b75d93427546/docs/aims/faithnet-closure-2026-12-05/3db42cfb855891d1e2c785edbc933b4978778bb6db158b9f69de6f118a8aa816.txt)
 
 ## How a request moves through Faithnet
 

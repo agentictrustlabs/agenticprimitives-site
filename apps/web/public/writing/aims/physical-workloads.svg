@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="610" viewBox="0 0 680 610" role="img" aria-labelledby="title desc">
+  <title id="title">Physical workload view when Pete’s treasury changes endpoints</title>
+  <desc id="desc">Pete approves one payment from his treasury to Joe’s treasury for 10 USDC. Between approval and execution, the Cloudflare Worker serving Pete’s treasury can move from endpoint A to B. The new workload proves its current binding to the same treasury. The receiver checks the grant and payment terms before the smart accounts can settle on chain.</desc>
+  <defs>
+    <g id="worker" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+      <rect x="2" y="2" width="37" height="12" rx="3"/><rect x="2" y="20" width="37" height="12" rx="3"/>
+      <path d="M8 8h11m-11 18h11"/><circle cx="31" cy="8" r="1.4" fill="currentColor"/><circle cx="31" cy="26" r="1.4" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="680" height="610" fill="#f7f8f5"/>
+  <path d="M0 0h680v7H0z" fill="#193c59"/>
+  <g font-family="Inter, system-ui, 'DejaVu Sans', sans-serif">
+    <text x="30" y="44" fill="#29516b" font-size="16" font-weight="700" letter-spacing="2">PHYSICAL WORKLOAD VIEW</text>
+    <text x="28" y="90" fill="#102a42" font-size="39" font-weight="700" letter-spacing="-1.8">One treasury, two endpoints</text>
+
+    <!-- The signed instruction is established before the endpoint change. -->
+    <rect x="28" y="115" width="624" height="99" rx="13" fill="#193c59"/>
+    <g transform="translate(45 137)" fill="none" stroke="#bfdbec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 0h26l11 11v42H3z"/><path d="M29 0v12h11M10 23h18m-18 8h10m1 12 4 4 9-11"/>
+    </g>
+    <text x="106" y="141" fill="#cbdce7" font-size="16" font-weight="700" letter-spacing="1.5">PETE’S SIGNED PAYMENT</text>
+    <text x="106" y="170" fill="#fff" font-size="23" font-weight="600" letter-spacing="-.4">From Pete’s treasury</text>
+    <text x="106" y="198" fill="#fff" font-size="23" font-weight="600" letter-spacing="-.4">To Joe’s treasury</text>
+    <path d="M534 134v58" stroke="#628198" stroke-width="1.4"/>
+    <text x="591" y="156" fill="#fff" font-size="29" font-weight="700" text-anchor="middle">10</text>
+    <text x="591" y="183" fill="#deebf2" font-size="18" font-weight="700" text-anchor="middle">USDC</text>
+
+    <text x="29" y="255" fill="#324958" font-size="22" font-weight="600">Workers serving Pete’s treasury</text>
+    <g transform="translate(28 273)">
+      <rect width="251" height="111" rx="12" fill="#edf0f1" stroke="#94a2ad" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <use href="#worker" x="17" y="18" color="#677985"/>
+      <text x="70" y="42" font-size="21" fill="#425461">At approval</text>
+      <text x="17" y="86" font-size="30" font-weight="700" fill="#354b5d" letter-spacing="-1">Endpoint A</text>
+    </g>
+    <g transform="translate(401 273)">
+      <rect width="251" height="111" rx="12" fill="#deefe9" stroke="#529989" stroke-width="2.2"/>
+      <use href="#worker" x="17" y="18" color="#226b60"/>
+      <text x="70" y="42" font-size="21" fill="#255d52">At execution</text>
+      <text x="17" y="86" font-size="30" font-weight="700" fill="#14564d" letter-spacing="-1">Endpoint B</text>
+    </g>
+    <path d="M292 328h92m-10-8 11 8-11 8" fill="none" stroke="#5e7181" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M526 385v25m-7-9 7 10 7-10" fill="none" stroke="#216f61" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="28" y="419" width="624" height="96" rx="12" fill="#fff" stroke="#b1c6bd" stroke-width="1.7"/>
+    <g transform="translate(48 443)" fill="none" stroke="#226b60" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m20 0 17 7v11c0 10-6 17-17 23C9 35 3 28 3 18V7z"/>
+      <path d="m12 20 6 6 12-14"/>
+    </g>
+    <text x="107" y="453" fill="#183d36" font-size="25" font-weight="700" letter-spacing="-.6">Check before execution</text>
+    <text x="107" y="483" fill="#334f48" font-size="19">Current key binding, grant and payment terms</text>
+
+    <path d="M70 516v32m-7-9 7 10 7-10" fill="none" stroke="#9b610b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="107" y="557" fill="#724306" font-size="24" font-weight="700">On-chain settlement</text>
+    <text x="107" y="583" fill="#604e39" font-size="19">10 USDC to Joe’s treasury if the checks pass.</text>
+  </g>
+</svg>

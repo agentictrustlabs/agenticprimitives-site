@@ -24,7 +24,7 @@ const AUTHORED: readonly Writing[] = [
     slug: 'aims-line-by-line',
     title: 'How Faithnet measures up to AIMS, requirement by requirement',
     description:
-      'Faithnet Estate demonstrated 15 of 17 requirements. See how an agent proves who sent it, what it may do, and when permission runs out. Two requirements still need evidence.',
+      'Follow a 10 USDC payment from Pete to Joe through two architecture diagrams. See how Faithnet Estate demonstrated 15 of 17 AIMS requirements and what still needs proof.',
     kind: 'essay',
     date: '2026-12-02',
     file: 'aims-line-by-line.md',
