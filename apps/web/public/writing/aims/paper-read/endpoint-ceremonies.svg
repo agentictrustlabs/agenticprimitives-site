@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="654" viewBox="0 0 1640 654" role="img" aria-labelledby="title desc">
+<title id="title">Where the A2A delegations are created, saved and used</title><desc id="desc">Read each row from left to right. The workspace custodian signs the Workbench key delegation in Home. The Workbench A2A stores it in its RecordStore. A workspace caller can present a scoped session to Publishing. For its own outbound calls, the Publishing Worker uses a transition service credential. The paper read uses a separate publisher-issued entitlement.</desc>
+<defs>
+<marker id="assoc" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#182c3a" stroke-width="1.65"/></marker>
+<marker id="grant" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#604683" stroke-width="1.65"/></marker>
+<marker id="call" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#165b88"/></marker>
+<marker id="reply" viewBox="0 0 11 10" markerWidth="9" markerHeight="9" refX="9.5" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#165b88" stroke-width="1.65"/></marker>
+</defs>
+<rect width="1640" height="654" fill="white"/>
+<text x="37" y="43" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="31" font-weight="700" fill="#182c3a" text-anchor="start">Where the A2A delegations are created, saved and used</text>
+<text x="37" y="72" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#4a5863" text-anchor="start">A wire is a signed delegation. Read across each row to see who signs, who keeps the record, and who checks it.</text>
+<path d="M36 89 H1603" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<rect x="36" y="105" width="1567" height="45" fill="#eef2f5" stroke="#a2adb5" stroke-width="1"/>
+<text x="50" y="134" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#164b70" text-anchor="start">Endpoint or request</text>
+<text x="328" y="134" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#164b70" text-anchor="start">Create or issue</text>
+<text x="749" y="134" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#164b70" text-anchor="start">Save</text>
+<text x="1146" y="134" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#164b70" text-anchor="start">Use or enforce</text>
+<rect x="36" y="150" width="1567" height="112" fill="white" stroke="#a2adb5" stroke-width="1"/>
+<rect x="36" y="150" width="278" height="112" fill="#eaf2f7" stroke="#a2adb5" stroke-width="1"/>
+<path d="M735 150v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M1132 150v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<text x="50" y="181" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#164b70" text-anchor="start">Workbench A2A</text>
+<text x="50" y="208" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Workspace → Workbench key</text>
+<text x="50" y="230" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Endpoint delegation</text>
+<text x="328" y="179" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Custodian signs in Faithnet Home</text>
+<text x="328" y="204" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Workbench → People → Authorise.</text>
+<text x="328" y="225" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Home binds the AKCS delegate key to a</text>
+<text x="328" y="246" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">target, allowed operations and expiry.</text>
+<text x="749" y="179" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Workbench A2A · RecordStore</text>
+<text x="749" y="204" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Home posts the signed wire to the endpoint.</text>
+<text x="749" y="225" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Durable Object: admin / service-wire.</text>
+<text x="749" y="246" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">The private signing key stays in AKCS.</text>
+<text x="1146" y="179" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Workbench A2A → MCP</text>
+<text x="1146" y="204" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">With a current wire, A2A sends it with delegate</text>
+<text x="1146" y="225" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">proof and the operation. MCP wire enforcement</text>
+<text x="1146" y="246" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">was off at the December 5 check.</text>
+<rect x="36" y="262" width="1567" height="112" fill="white" stroke="#a2adb5" stroke-width="1"/>
+<rect x="36" y="262" width="278" height="112" fill="#eaf2f7" stroke="#a2adb5" stroke-width="1"/>
+<path d="M735 262v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M1132 262v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<text x="50" y="293" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#164b70" text-anchor="start">Publishing science A2A</text>
+<text x="50" y="320" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Workspace caller → Publishing</text>
+<text x="50" y="342" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Incoming agent session</text>
+<text x="328" y="291" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Workspace caller signs this request</text>
+<text x="328" y="316" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">A workspace harness uses the Workbench wire</text>
+<text x="328" y="337" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">when it permits harness.ask for this target.</text>
+<text x="328" y="358" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">The delegate signs a new A2A-Session assertion.</text>
+<text x="749" y="291" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Wire stays with Workbench A2A</text>
+<text x="749" y="316" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Publishing D1 records the assertion digest</text>
+<text x="749" y="337" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">and expiry in a2a_claims. The publisher’s</text>
+<text x="749" y="358" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">content grants live in entitlements.</text>
+<text x="1146" y="291" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Publishing verifies the caller</text>
+<text x="1146" y="316" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Checks the signed delegation, scope, expiry,</text>
+<text x="1146" y="337" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">revocation and one-time assertion. A record.push</text>
+<text x="1146" y="358" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">also needs a contribution grant.</text>
+<rect x="36" y="374" width="1567" height="112" fill="white" stroke="#a2adb5" stroke-width="1"/>
+<rect x="36" y="374" width="278" height="112" fill="#eaf2f7" stroke="#a2adb5" stroke-width="1"/>
+<path d="M735 374v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M1132 374v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<text x="50" y="405" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#164b70" text-anchor="start">Publishing science A2A</text>
+<text x="50" y="432" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Publishing → MCP record tools</text>
+<text x="50" y="454" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Outbound service identity</text>
+<text x="328" y="403" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Separate Publishing delegate key</text>
+<text x="328" y="428" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Wire mode expects a workspace delegation to</text>
+<text x="328" y="449" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Publishing’s key for the record tools. A second</text>
+<text x="328" y="470" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">completed custodian ceremony is unverified.</text>
+<text x="749" y="403" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Publishing Worker configuration</text>
+<text x="749" y="428" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Wire mode reads RECORD_MCP_WIRE.</text>
+<text x="749" y="449" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">This binding was absent from the active</text>
+<text x="749" y="470" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Publishing version on December 5.</text>
+<text x="1146" y="403" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Publishing → MCP today</text>
+<text x="1146" y="428" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Publishing authenticates record-tool calls with</text>
+<text x="1146" y="449" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">its configured service credential. The active</text>
+<text x="1146" y="470" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">mode was bearer-transition.</text>
+<rect x="36" y="486" width="1567" height="112" fill="white" stroke="#a2adb5" stroke-width="1"/>
+<rect x="36" y="486" width="278" height="112" fill="#eaf2f7" stroke="#a2adb5" stroke-width="1"/>
+<path d="M735 486v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<path d="M1132 486v112" fill="none" stroke="#a2adb5" stroke-width="1" stroke-linejoin="miter"/>
+<text x="50" y="517" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#164b70" text-anchor="start">Publishing document API</text>
+<text x="50" y="544" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">MCP → Publishing</text>
+<text x="50" y="566" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Paper read entitlement</text>
+<text x="328" y="515" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">ISL publisher grants document access</text>
+<text x="328" y="540" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">The publisher of record grants service:isl-mcp</text>
+<text x="328" y="561" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">permission to fetch the members’ collection.</text>
+<text x="328" y="582" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">Scope: publisher:isl/members.</text>
+<text x="749" y="515" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Publishing D1 · entitlements</text>
+<text x="749" y="540" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">The grant names the service and its scope.</text>
+<text x="749" y="561" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">A revocation refers to the original grant.</text>
+<text x="1146" y="515" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#182c3a" text-anchor="start">Publishing checks the service grant</text>
+<text x="1146" y="540" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">For page one, Publishing checks MCP’s grant.</text>
+<text x="1146" y="561" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">MCP separately filters the page using the reader</text>
+<text x="1146" y="582" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#182c3a" text-anchor="start">audience supplied by Workbench A2A.</text>
+<text x="38" y="630" font-family="Arial, Liberation Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4a5863" text-anchor="start">The November 26 deployment record confirms the Workbench held a wire. A wire valid for a particular later request requires evidence from that request.</text>
+</svg>

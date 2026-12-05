@@ -130,7 +130,46 @@
       "packages/workspace-door/src/service-wire.ts",
       "packages/workspace-door/src/presented.ts",
       "apps/isl-agent-runtime/src/deps.ts"
-    ]
+    ],
+    "endpointComparison": {
+      "checkedOn": "2026-12-05",
+      "workbench": {
+        "ceremony": "The Workbench People action opens Faithnet Home service-agent-wire. The custodian signs as the workspace for the endpoint’s AKCS delegate key. Home posts the resulting wire to the Workbench endpoint.",
+        "storage": "Workbench RecordStore Durable Object, admin instance, service-wire. The record contains wire, delegate, validUntil and storedAt.",
+        "runtime": "A usable wire can be presented to MCP with a short-lived delegate proof and the operation. Active MCP version 9c21e14e-3603-44ef-ad1d-6e90e46cffd0 served 100% of traffic with WORKSPACE_WIRE=off.",
+        "evidenceLimit": "The November 26 deployment confirms possession on that date. The two methods then authorized excluded harness.ask. The current contents of the stored delegation were not sampled."
+      },
+      "publishingIncoming": {
+        "agentCall": "The workspace science client can use a suitably scoped Workbench wire and sign an A2A-Session assertion. Publishing verifies the caller and enforces the content entitlement separately.",
+        "storage": "Publishing D1 a2a_claims retains assertion digests and expiry for replay protection. Publishing D1 entitlements holds content grants."
+      },
+      "publishingOutgoing": {
+        "implementation": "Wire mode reads a workspace-to-Publishing delegation from the RECORD_MCP_WIRE Worker secret. The Publishing delegate signs the proof for the requested record tool.",
+        "checkedVersion": "6db47a9c-e35e-435c-98e4-dad2ebf4fea3",
+        "trafficPercent": 100,
+        "mode": "bearer-transition",
+        "wireBindingPresent": false,
+        "serviceCredentialBindingPresent": true,
+        "method": "Read-only inspection of active deployment, nonsecret mode setting and binding names.",
+        "conclusion": "The active Publishing Worker uses a service credential for the record MCP hop. Issuance of a separate Publishing endpoint wire has not been demonstrated."
+      },
+      "implementationReferences": {
+        "isl-discovery-harness@aeb57b4f47f11da5d70ea1d318257e67077a3b4f": [
+          "apps/isl-eval-workbench/src/People.tsx",
+          "apps/isl-agent-runtime/src/deps.ts",
+          "packages/workspace-door/src/service-wire.ts",
+          "packages/workspace-door/src/presented.ts",
+          "apps/isl-publishing-a2a/scripts/science-client.mts",
+          "apps/isl-publishing-a2a/src/science.ts",
+          "apps/isl-publishing-a2a/src/migrations/003-science.sql",
+          "docs/deployments/2026-11-26-isl-agent-runtime.md"
+        ],
+        "ap-home@79bc63577b3fbd70943500f32f383624a85d43b3": [
+          "apps/home/src/home/onboarding.ts",
+          "apps/home/src/whitelabel/config.ts"
+        ]
+      }
+    }
   },
   "workbenchRelease": {
     "worker": "isl-eval-workbench-faithnet",
