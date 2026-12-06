@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="680" viewBox="0 0 1180 680" role="img" aria-labelledby="title desc">
+<title id="title">Who grants authority to whom?</title><desc id="desc">The custodian uses Home to act for the governing organization and the workspace. The organization grants the workspace operating authority. The workspace grants content read to the organization and service authority to its A2A delegate key. The first two grants live in the workspace vault. The third lives in Worker KV.</desc>
+<defs>
+<marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#22598b" stroke-width="1.5"/></marker>
+<marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#11645b" stroke-width="1.5"/></marker>
+<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#142f43" stroke-width="1.5"/></marker>
+<marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#815017" stroke-width="1.5"/></marker>
+</defs>
+<rect width="1180" height="680" fill="#f8faf9"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="59" fill="#142f43" font-size="40" font-weight="700" text-anchor="start">Who grants authority to whom?</text>
+<g transform="translate(46,89)" fill="none" stroke="#142f43" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="15" cy="6" r="4"/><path d="M15 11v9m-9-3 9-5 9 5m-9 3-6 10m6-10 6 10"/>
+</g>
+<text x="93" y="103" fill="#142f43" font-size="23" font-weight="700" text-anchor="start">The custodian approves at Home.</text>
+<text x="93" y="132" fill="#4b6371" font-size="20" font-weight="400" text-anchor="start">Each grant names the agent whose authority the custodian is exercising.</text>
+<text x="62" y="190" fill="#4b6371" font-size="15" font-weight="700" text-anchor="start">ISSUING AGENT</text>
+<text x="449" y="190" fill="#4b6371" font-size="15" font-weight="700" text-anchor="middle">PERMISSION GRANTED</text>
+<text x="622" y="190" fill="#4b6371" font-size="15" font-weight="700" text-anchor="start">RECIPIENT</text>
+<text x="876" y="190" fill="#4b6371" font-size="15" font-weight="700" text-anchor="start">SIGNED GRANT STORED IN</text>
+<rect x="40" y="205" width="1100" height="128" rx="9" fill="#ffffff" stroke="#cbd9dc" stroke-width="1.5"/>
+<g transform="translate(61,251)" fill="none" stroke="#22598b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1 10 16 2l15 8ZM4 29h24M7 12v12m9-12v12m9-12v12M4 25h24"/>
+</g>
+<text x="106" y="270" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Governing org</text>
+<text x="450" y="254" fill="#22598b" font-size="19" font-weight="700" text-anchor="middle">Operate the workspace</text>
+<text x="450" y="278" fill="#4b6371" font-size="17" font-weight="400" text-anchor="middle">Maintain descriptor · read roster</text>
+<path d="M299 298 H598" fill="none" stroke="#22598b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<g transform="translate(623,251)" fill="none" stroke="#22598b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="7" width="28" height="21" rx="3"/><path d="M9 7V4h14v3M2 14h28m-17 0v3h6v-3"/>
+</g>
+<text x="667" y="270" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Workspace</text>
+<path d="M846 227 v84" fill="none" stroke="#cbd9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="874" y="261" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Workspace vault</text>
+<text x="874" y="290" fill="#4b6371" font-size="16" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">workspace.governor</text>
+<rect x="40" y="346" width="1100" height="128" rx="9" fill="#ffffff" stroke="#cbd9dc" stroke-width="1.5"/>
+<g transform="translate(61,392)" fill="none" stroke="#22598b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="7" width="28" height="21" rx="3"/><path d="M9 7V4h14v3M2 14h28m-17 0v3h6v-3"/>
+</g>
+<text x="106" y="411" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Workspace</text>
+<text x="450" y="395" fill="#22598b" font-size="19" font-weight="700" text-anchor="middle">Read scoped content</text>
+<text x="450" y="419" fill="#4b6371" font-size="17" font-weight="400" text-anchor="middle">For the org’s member-read path</text>
+<path d="M299 439 H598" fill="none" stroke="#22598b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a0)"/>
+<g transform="translate(623,392)" fill="none" stroke="#22598b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M1 10 16 2l15 8ZM4 29h24M7 12v12m9-12v12m9-12v12M4 25h24"/>
+</g>
+<text x="667" y="411" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Governing org</text>
+<path d="M846 368 v84" fill="none" stroke="#cbd9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="874" y="402" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Workspace vault</text>
+<text x="874" y="431" fill="#4b6371" font-size="16" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">workspace.governor</text>
+<rect x="40" y="487" width="1100" height="128" rx="9" fill="#ffffff" stroke="#cbd9dc" stroke-width="1.5"/>
+<g transform="translate(61,533)" fill="none" stroke="#11645b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="7" width="28" height="21" rx="3"/><path d="M9 7V4h14v3M2 14h28m-17 0v3h6v-3"/>
+</g>
+<text x="106" y="552" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">Workspace</text>
+<text x="450" y="536" fill="#11645b" font-size="19" font-weight="700" text-anchor="middle">Serve this workspace</text>
+<text x="450" y="560" fill="#4b6371" font-size="17" font-weight="400" text-anchor="middle">Time-limited · workspace.serve</text>
+<path d="M299 580 H598" fill="none" stroke="#11645b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a1)"/>
+<g transform="translate(623,533)" fill="none" stroke="#11645b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="10" cy="11" r="7"/><path d="m15 16 12 12 4-4-4-1 1-4-4 1-5-5"/>
+</g>
+<text x="667" y="552" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">A2A delegate</text>
+<path d="M846 509 v84" fill="none" stroke="#cbd9dc" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="874" y="543" fill="#142f43" font-size="20" font-weight="700" text-anchor="start">A2A Worker KV</text>
+<text x="874" y="572" fill="#4b6371" font-size="16" font-weight="400" text-anchor="start" font-family="Consolas, Liberation Mono, monospace">GRANTS / service-wire</text>
+<text x="46" y="653" fill="#4b6371" font-size="19" font-weight="400" text-anchor="start">The A2A delegate’s private key lives in the estate’s AKCS tenant. The signed grant travels separately.</text>
+</g>
+</svg>

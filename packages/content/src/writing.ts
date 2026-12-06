@@ -21,6 +21,15 @@ export interface Writing {
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
   {
+    slug: 'creating-a-workspace',
+    title: 'How a workspace gets its agent and authorizes its A2A endpoint',
+    description:
+      'Follow the two Setup buttons in Faithnet. See who creates the workspace, where AKCS keeps the endpoint key, and how a signed grant lets the A2A Worker serve members.',
+    kind: 'essay',
+    date: '2026-12-06',
+    file: 'creating-a-workspace.md',
+  },
+  {
     slug: 'aims-workbench-paper-access',
     title: 'Who can read this paper? AIMS inside the ISL workbench',
     description:
