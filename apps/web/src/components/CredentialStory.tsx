@@ -98,7 +98,7 @@ export function CredentialStory() {
           </div>
         </div>
       </div>
-      <ol className="grid grid-cols-2 gap-1.5 border-t border-white/10 p-4 sm:grid-cols-3 sm:p-6 lg:grid-cols-5" aria-label="Jump to a step">
+      <ol className="grid grid-cols-2 gap-1.5 border-t border-white/10 p-4 sm:grid-cols-3 sm:p-6 lg:grid-cols-6" aria-label="Jump to a step">
         {VC_STEPS.map((s,i) => <li key={s.title}>
           <button type="button" onClick={() => { select(i); showMap(); }} aria-current={index === i ? 'step' : undefined}
             className={`flex h-full min-h-11 w-full items-baseline gap-2 rounded-md border px-2.5 py-2.5 text-left text-[13px] font-semibold hover:bg-white/10 ${index === i ? 'border-brass bg-white/10 text-white' : 'border-white/10 text-slate-300'}`}>

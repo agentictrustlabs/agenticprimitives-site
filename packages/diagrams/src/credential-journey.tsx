@@ -7,10 +7,11 @@ import { FONT, MONO } from './primitives';
 
 const sea = '#57dfc5', brass = '#ffd179', blue = '#8abbff', violet = '#c3adff';
 const sites = {
-  home:    [150, 141, 'AP1 Home', sea],
-  mailbox: [450, 141, 'AP1 mailbox', brass],
-  town:    [750, 141, 'Town chain', blue],
-  registry:[1050, 141, 'Commons registry', violet],
+  home:    [120, 141, 'AP1 Home', sea],
+  check:   [360, 141, 'AP1 email check', brass],
+  inbox:   [600, 141, 'Maya’s inbox', sea],
+  town:    [840, 141, 'Town chain', blue],
+  registry:[1080, 141, 'Commons registry', violet],
   agent:   [150, 349, 'Personal agent', sea],
   issuer:  [450, 349, 'AP1 Connect', brass],
   keys:    [750, 349, 'Signing service', brass],
@@ -28,19 +29,29 @@ type Transfer = {
   map?: { label: string; x: number; y: number; both?: boolean };
 };
 export const VC_STEPS: readonly Transfer[] = [
-  { title: 'Check the code', from: 'home', to: 'mailbox', packet: 'Six-digit code',
-    map: { label: 'Code', x: 300, y: 114, both: true },
-    detail: 'Maya enters the six digits sent to her inbox. Home passes her answer to AP1’s mailbox service, which sent the code and checks it against the address she used.' },
-  { title: 'Bind the receipt', from: 'mailbox', to: 'home', packet: 'Private receipt',
+  { title: 'Enter an address', from: 'home', to: 'check', packet: 'Maya’s email address',
+    map: { label: 'Check', x: 240, y: 108, both: true },
+    detail: 'Maya enters an address she already uses. Home asks AP1’s email verification service to send a code to that address. Her inbox can be with any email provider.' },
+  { title: 'Send the code', from: 'check', to: 'inbox', packet: 'Six-digit code by email',
+    map: { label: 'Code', x: 480, y: 108 },
+    detail: 'AP1 generates a six-digit code and sends it by email. Maya’s provider delivers the message to her usual inbox. The provider has no role in issuing the credential.' },
+  { title: 'Enter the code', from: 'inbox', to: 'home', packet: 'Maya types the six digits',
+    via: 'M 550 80 C 474 6 248 6 174 80',
+    map: { label: 'Maya types the code', x: 362, y: 25 },
+    detail: 'Maya reads the message and types the code into AP1 Home herself. Home does not need access to her inbox.' },
+  { title: 'Check the code', from: 'home', to: 'check', packet: 'Address and code',
+    detail: 'Home passes Maya’s answer to the estate’s verification service. The service checks that the code matches the address she entered and that the code is still valid.' },
+  { title: 'Bind the receipt', from: 'check', to: 'home', packet: 'Private receipt',
     detail: 'AP1 binds the check to Maya’s Smart Agent, creating the agent first if necessary. Home keeps the signed receipt on the server. It can start one email issuance within five minutes.' },
   { title: 'Ask for both VCs', from: 'home', to: 'agent', packet: 'One request for two credentials',
-    via: 'M 232 162 C 291 207 224 249 190 303',
-    map: { label: 'Request', x: 297, y: 205 },
+    via: 'M 194 160 C 269 207 211 249 190 303',
+    map: { label: 'Request', x: 161, y: 249 },
     detail: 'Once vault access is ready, Home automatically asks for Estate Member and Email Verified together. Opening Credentials can pick up that same request. Maya’s agent checks what it already holds.' },
   { title: 'Check the receipt', from: 'agent', to: 'issuer', packet: 'Evidence for each missing VC',
     detail: 'The agent asks AP1 Connect for each credential it needs. For Email Verified, Connect checks the receipt’s signature, time, estate and holder. The VC says Maya controls a mailbox and omits the address.' },
   { title: 'Check agent control', from: 'town', to: 'issuer', packet: 'Evidence for Estate Member',
-    map: { label: 'Control', x: 579, y: 203 },
+    via: 'M 775 162 C 731 182 734 237 669 260 S 571 289 526 317',
+    map: { label: 'Control', x: 649, y: 295 },
     detail: 'For Estate Member, Connect checks the town chain to confirm that Maya’s sign-in credential controls her agent. Membership can succeed even if the mailbox receipt is missing.' },
   { title: 'Sign each VC', from: 'issuer', to: 'keys', packet: 'One approved document at a time',
     map: { label: 'Sign', x: 600, y: 318, both: true },
@@ -66,7 +77,7 @@ export const VC_STEPS: readonly Transfer[] = [
     via: 'M 243 323 Q 253 246 294 246 H 873 Q 913 246 918 281 Q 925 336 955 336',
     detail: 'This separate path starts when Maya claims a .me name or selects one she owns. Her agent finds the registration and sends the naming service proof linking her agent to that request.' },
   { title: 'Confirm ownership', from: 'registry', to: 'names', packet: 'Current owner and registration epoch', naming: true,
-    via: 'M 1115 163 C 1205 209 1190 279 1120 319',
+    via: 'M 1150 165 C 1203 209 1186 279 1120 319',
     map: { label: 'Owner', x: 1111, y: 248 },
     detail: 'AP Commons naming matches the original town action to the finalized registration. It checks who owns the name now and which period of ownership, called the epoch, the record covers.' },
   { title: 'Issue the name VC', from: 'names', to: 'agent', packet: 'Name Registered', naming: true,
@@ -123,11 +134,18 @@ function Model({ kind }: { kind: Site }): ReactNode {
       <path d="M-18 -11V10L-5 17V-4Z" fill="#0f3740" stroke={sea} />
       <g transform="translate(53 9) scale(.9) translate(-720 -118)"><Person gx={0} gy={0} name="Maya" color="#58dec9" /></g>
     </>;
-    case 'mailbox': return <>
-      <Building tone="amber" roof="slab" h={32}/>
-      <Letter color={sites[kind][3]}/>
-      {Array.from({ length: 6 }, (_, i) =>
-        <circle key={i} cx={-28+i*6} cy={-14+i*3} r="2" fill="#fff4d2"/>)}
+    case 'check': return <>
+      <Building tone="amber" roof="slab" h={35}/>
+      <g transform="translate(-36 -74) skewY(12)">
+        <rect width="74" height="28" rx="5" fill="#16293e" stroke={brass} strokeWidth="2"/>
+        {Array.from({ length: 6 }, (_, i) =>
+          <circle key={i} cx={12+i*10} cy="14" r="3" fill="#fff4d2"/>)}
+      </g>
+    </>;
+    case 'inbox': return <>
+      <Building tone="teal" roof="slab" h={32}/>
+      <Letter color={sea}/>
+      <path d="M-42 -30L-12 -15V-8L-42 -23Z" fill="#0e3847" stroke={sea}/>
     </>;
     case 'agent': return <>
       <g transform="translate(0 -7) scale(1.52) translate(-720 -118)"><Agent gx={0} gy={0} name="Maya’s agent" color={sea}/></g>
@@ -214,6 +232,7 @@ function Plot({ site, active, x, y }: { site: Site; active: boolean; x: number; 
       <Tree gx={0} gy={0} s={1.22}/><Tree gx={.5} gy={.12} s={.8}/>
     </g>
     <Model kind={site}/>
+    {site === 'inbox' && <text y="95" textAnchor="middle" fontFamily={FONT} fontSize="15" fill="#badad9">Any email provider</text>}
     <text y="78" textAnchor="middle" fontFamily={FONT} fontSize="19" fontWeight="680" fill={active ? tint : '#d1dff2'}>{name}</text>
   </g>;
 }
@@ -268,7 +287,7 @@ export function CredentialJourney({ index, moving = false, closeUp = false }: { 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" style={{width:'100%',height:'auto',display:'block',fontFamily:FONT}}>
       <title>{step ? `${vcLabel(step.from)} to ${vcLabel(step.to)}. ${step.packet}. ${step.detail}` :
-        'AP1 Connect issues Estate Member and Email Verified. The federation observer confirms publication of public status. AP Commons naming issues Name Registered separately. The personal agent verifies and stores each credential.'}</title>
+        'AP1 sends a code to Maya’s chosen email provider. Maya reads her inbox and types the code into Home. AP1 Connect issues Estate Member and Email Verified. The federation observer confirms publication of public status. AP Commons naming issues Name Registered separately. The personal agent verifies and stores each credential.'}</title>
       <defs>
         <radialGradient id="vc-sky"><stop stopColor="#152e49"/><stop offset="1" stopColor="#081629"/></radialGradient>
         <radialGradient id="vc-light"><stop stopColor={hue} stopOpacity=".28"/><stop offset="1" stopColor={hue} stopOpacity="0"/></radialGradient>

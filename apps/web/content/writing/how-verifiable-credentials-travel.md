@@ -1,10 +1,10 @@
 # How verifiable credentials travel
 
-Maya signs in to AP1 Home with her email address and a six-digit code. When she opens Credentials, she sees three cards. Which ones can she expect to be ready?
+Maya signs in to AP1 Home with an address she already uses. She opens her usual inbox and types a six-digit code into Home. When she opens Credentials, she sees three cards. Which ones can she expect to be ready?
 
 **Home automatically requests Estate Member and Email Verified together.** AP1’s Connect service can issue both, and each can finish at a different time. **Name Registered** has a separate issuer, AP Commons naming. That card needs a .me registration.
 
-A verifiable credential (VC) is a signed statement that someone else can check. Press Play to follow Maya’s first sign-in through the two estate credentials. Stop after step 11 to see where that journey ends. Steps 12–15 follow the separate request for a name she owns.
+A verifiable credential (VC) is a signed statement that someone else can check. Press Play to follow Maya’s first 14 steps from sign-in to saving the two estate credentials in her vault. The last four follow the separate request for a name she owns.
 
 ```story
 scene: credentials
@@ -14,9 +14,14 @@ scene: credentials
 
 ## How one sign-in starts two credentials
 
-AP1’s mailbox service sends a code to the address Maya entered. Home passes her answer back to that service. The service checks the digits against the challenge for that specific address.
+**Maya can use any email provider that can receive the code.** Her inbox might be with Gmail, Outlook or her employer. AP1 runs the email verification service. Her provider hosts the inbox.
 
-On a first visit, the check can succeed before Maya has a personal Smart Agent. The service keeps a single-use confirmation until AP1 can bind the result to her agent. The signed receipt identifies the agent, the time of the check and a private commitment to the address. Home keeps it on the server.
+1. Maya enters her address in Home. Home passes it to AP1’s verification service.
+2. The service generates a six-digit code and sends it to that address. Maya’s provider delivers the message.
+3. Maya reads the email and types the code into Home. AP1 never needs to read her inbox.
+4. Home passes her answer to the verification service, which checks the code against that specific address and its time limit.
+
+On a first visit, the check can succeed before Maya has a personal Smart Agent. Home keeps a single-use confirmation until AP1’s verification service can bind the result to her agent. The signed receipt identifies the agent, the time of the check and a private commitment to the address. Home keeps it on the server.
 
 **The session and receipt answer different questions.** The session identifies who is signed in to Home. The receipt proves a recent mailbox check. A later sign-in with a passkey can establish control of the agent without saying anything new about the mailbox.
 
