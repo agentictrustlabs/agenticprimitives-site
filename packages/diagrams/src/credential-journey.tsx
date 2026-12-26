@@ -1,92 +1,80 @@
-// Each site occupies its own isometric plot. Coordinates are the centre of the ground tile.
-// The full map and the small-screen close-up share the same art and the same directed exchanges.
+// One isometric town for issuance and another for the example exchange. The article, mobile
+// close-ups and both printable maps use the same sites, routes and scenes.
 import type { ReactNode } from 'react';
 import { Box, Tree, PAL, shade, type IsoTone } from './iso-town';
 import { Agent, Person } from './member-message';
 import { FONT, MONO } from './primitives';
+import { vcLabel, type VcSite, type VcStep, type VcScene } from './credential-flow';
 
-const sea = '#57dfc5', brass = '#ffd179', blue = '#8abbff', violet = '#c3adff';
-const sites = {
-  home:    [120, 141, 'AP1 Home', sea],
-  check:   [360, 141, 'AP1 email check', brass],
-  inbox:   [600, 141, 'Maya’s inbox', sea],
-  town:    [840, 141, 'Town chain', blue],
-  registry:[1080, 141, 'Commons registry', violet],
-  agent:   [150, 349, 'Personal agent', sea],
-  issuer:  [450, 349, 'AP1 Connect', brass],
-  keys:    [750, 349, 'Signing service', brass],
-  names:   [1050, 349, 'Commons naming', violet],
-  vault:   [150, 557, 'Personal vault', sea],
-  status:  [450, 557, 'Public status', brass],
-  watch:   [750, 557, 'Federation observer', blue],
-} as const;
-type Site = keyof typeof sites;
-type Transfer = {
-  title: string; from: Site; to: Site; packet: string; detail: string;
-  via?: string;
-  naming?: boolean;
-  // Each distinct exchange appears once on the full map, even when the player traces both directions.
-  map?: { label: string; x: number; y: number; both?: boolean };
+const sea = '#57dfc5', brass = '#ffd179', blue = '#93c6ff', violet = '#ccb7ff', rose = '#ffa9a0';
+type Place = [number, number, string, string?];
+export const vcPlaces: Record<VcScene, Partial<Record<VcSite, Place>>> = {
+  issue: {
+    inbox: [470,128,sea,'Any email provider'], check: [730,128,brass],
+    home: [322,250,sea], email: [600,250,brass,'AP1 Connect'], keys: [872,250,brass,'AP1 Connect'],
+    vault: [108,378,sea], agent: [340,378,sea], member: [600,378,brass,'AP1 Connect'], town: [858,378,blue], records: [1092,378,brass,'AP1 Connect'],
+    name: [322,506,violet,'AP Commons naming'], local: [600,506,sea,'Personal agent'], watch: [872,506,blue],
+    registry: [470,634,violet], status: [730,634,brass],
+  },
+  verify: {
+    vault: [470,128,sea], maya: [730,128,sea],
+    agent: [322,250,sea], app: [600,250,rose,'Example requester'], policy: [872,250,rose,'App decision'],
+    vp: [322,378,violet,'Holder proof'], vc: [600,378,brass,'Issuer signature'], trust: [872,378,blue,'Issuer authority'],
+    memberCheck: [322,506,brass,'Estate Member'], emailCheck: [600,506,brass,'Email Verified'], nameCheck: [872,506,violet,'Name Registered'],
+    status: [470,634,blue], registry: [730,634,violet],
+  },
 };
-export const VC_STEPS: readonly Transfer[] = [
-  { title: 'Enter an address', from: 'home', to: 'check', packet: 'Maya’s email address',
-    map: { label: 'Check', x: 240, y: 108, both: true },
-    detail: 'Maya enters an address she already uses. Home asks AP1’s email verification service to send a code to that address. Her inbox can be with any email provider.' },
-  { title: 'Send the code', from: 'check', to: 'inbox', packet: 'Six-digit code by email',
-    map: { label: 'Code', x: 480, y: 108 },
-    detail: 'AP1 generates a six-digit code and sends it by email. Maya’s provider delivers the message to her usual inbox. The provider has no role in issuing the credential.' },
-  { title: 'Enter the code', from: 'inbox', to: 'home', packet: 'Maya types the six digits',
-    via: 'M 550 80 C 474 6 248 6 174 80',
-    map: { label: 'Maya types the code', x: 362, y: 25 },
-    detail: 'Maya reads the message and types the code into AP1 Home herself. Home does not need access to her inbox.' },
-  { title: 'Check the code', from: 'home', to: 'check', packet: 'Address and code',
-    detail: 'Home passes Maya’s answer to the estate’s verification service. The service checks that the code matches the address she entered and that the code is still valid.' },
-  { title: 'Bind the receipt', from: 'check', to: 'home', packet: 'Private receipt',
-    detail: 'AP1 binds the check to Maya’s Smart Agent, creating the agent first if necessary. Home keeps the signed receipt on the server. It can start one email issuance within five minutes.' },
-  { title: 'Ask for both VCs', from: 'home', to: 'agent', packet: 'One request for two credentials',
-    via: 'M 194 160 C 269 207 211 249 190 303',
-    map: { label: 'Request', x: 161, y: 249 },
-    detail: 'Once vault access is ready, Home automatically asks for Estate Member and Email Verified together. Opening Credentials can pick up that same request. Maya’s agent checks what it already holds.' },
-  { title: 'Check the receipt', from: 'agent', to: 'issuer', packet: 'Evidence for each missing VC',
-    detail: 'The agent asks AP1 Connect for each credential it needs. For Email Verified, Connect checks the receipt’s signature, time, estate and holder. The VC says Maya controls a mailbox and omits the address.' },
-  { title: 'Check agent control', from: 'town', to: 'issuer', packet: 'Evidence for Estate Member',
-    via: 'M 775 162 C 731 182 734 237 669 260 S 571 289 526 317',
-    map: { label: 'Control', x: 649, y: 295 },
-    detail: 'For Estate Member, Connect checks the town chain to confirm that Maya’s sign-in credential controls her agent. Membership can succeed even if the mailbox receipt is missing.' },
-  { title: 'Sign each VC', from: 'issuer', to: 'keys', packet: 'One approved document at a time',
-    map: { label: 'Sign', x: 600, y: 318, both: true },
-    detail: 'Connect reserves status entries in its issuer vault. An approver checks the evidence and authorizes that exact document. The signing service uses Connect’s key to sign each VC separately.' },
-  { title: 'Witness publication', from: 'status', to: 'watch', packet: 'Scheduled status lists',
-    map: { label: 'Witness', x: 600, y: 528 },
-    detail: 'On a separate schedule, the federation observer checks AP1’s published lists against the record on the town chain. It sees public data only. The same observation can cover many people.' },
-  { title: 'Confirm coverage', from: 'watch', to: 'issuer', packet: 'Signed confirmation',
-    via: 'M 685 531 C 614 495 590 412 526 378',
-    map: { label: 'Confirm', x: 662, y: 450 },
-    detail: 'AP1 checks that a recent observation covers the status entries it reserved. It can use a publication that predates Maya’s sign-in. If the confirmation is stale, the signed credential waits.' },
-  { title: 'Deliver each VC', from: 'issuer', to: 'agent', packet: 'Signed estate credentials',
-    map: { label: 'Two VCs', x: 300, y: 318, both: true },
-    detail: 'Connect returns each credential as soon as it is ready. Estate Member and Email Verified may arrive at different times. Home checks again while a credential is being issued.' },
-  { title: 'Verify each VC', from: 'status', to: 'agent', packet: 'Suspension and revocation lists',
-    via: 'M 385 531 C 314 495 318 395 251 362',
-    map: { label: 'Verify', x: 363, y: 450 },
-    detail: 'Maya’s agent checks the signature, holder, claim, validity dates and both status lists. It also checks that AP1 authorizes Connect to issue this specific type of credential.' },
-  { title: 'Save in the vault', from: 'agent', to: 'vault', packet: 'Separate encrypted records',
-    map: { label: 'Save', x: 238, y: 460 },
-    detail: 'The agent saves each verified VC in Maya’s personal vault. Home shows Issued when the agent holds the credential and its current check succeeds. Both estate credentials can be complete here.' },
-  { title: 'Request a name VC', from: 'agent', to: 'names', packet: 'Registration evidence and holder proof', naming: true,
-    via: 'M 243 323 Q 253 246 294 246 H 873 Q 913 246 918 281 Q 925 336 955 336',
-    detail: 'This separate path starts when Maya claims a .me name or selects one she owns. Her agent finds the registration and sends the naming service proof linking her agent to that request.' },
-  { title: 'Confirm ownership', from: 'registry', to: 'names', packet: 'Current owner and registration epoch', naming: true,
-    via: 'M 1150 165 C 1203 209 1186 279 1120 319',
-    map: { label: 'Owner', x: 1111, y: 248 },
-    detail: 'AP Commons naming matches the original town action to the finalized registration. It checks who owns the name now and which period of ownership, called the epoch, the record covers.' },
-  { title: 'Issue the name VC', from: 'names', to: 'agent', packet: 'Name Registered', naming: true,
-    via: 'M 955 336 Q 925 336 918 281 Q 913 246 873 246 H 294 Q 253 246 243 323',
-    map: { label: 'Name Registered', x: 458, y: 246, both: true },
-    detail: 'When the evidence matches, AP Commons naming offers a signed VC containing the name and epoch. Maya’s agent retrieves it. If the issuer cannot confirm the registration, Maya may own the name without holding the VC.' },
-  { title: 'Save the name VC', from: 'agent', to: 'vault', packet: 'Third encrypted record', naming: true,
-    detail: 'Maya’s agent verifies the naming issuer, signature, holder, status and ownership before saving Name Registered. Later checks compare the credential with current ownership, so a transfer can change the result.' },
-];
+
+type PathSpec = [VcSite, VcSite, string, string, number, number];
+// Each signpost belongs to one two-way street. The active step sets the direction.
+const streets: Record<VcScene, PathSpec[]> = {
+  issue: [
+    ['home','check','M 394 228 Q 418 209 510 209 Q 563 209 568 163 Q 581 133 650 136','',0,0],
+    ['check','inbox','M 651 123 H 551','Code',600,100],
+    ['inbox','home','M 404 148 Q 358 165 333 195','Type',340,159],
+    ['home','agent','M 261 267 Q 221 314 272 352','Ask',236,306],
+    ['agent','email','M 403 354 L 527 279','Receipt',458,300],
+    ['agent','member','M 411 377 H 517','Member VC',463,356],
+    ['town','member','M 781 375 H 680','Control',731,352],
+    ['member','keys','M 672 352 Q 749 311 803 274','',0,0],
+    ['email','keys','M 678 247 H 792','Sign',735,225],
+    ['email','records','M 667 268 Q 690 312 742 312 H 972 Q 996 312 1028 351','',0,0],
+    ['member','records','M 668 400 Q 724 429 771 429 H 917 Q 974 429 1024 402','',0,0],
+    ['status','watch','M 798 607 Q 856 593 893 536','Witness',888,594],
+    ['watch','records','M 941 494 Q 1028 450 1045 411','Confirm',1010,460],
+    ['agent','local','M 401 404 L 530 481','Verify',454,460],
+    ['status','local','M 783 592 Q 794 543 678 511','',0,0],
+    ['agent','vault','M 265 377 H 184','Save',224,354],
+    ['agent','name','M 274 404 Q 227 445 255 482','Name VC',200,442],
+    ['registry','name','M 407 613 Q 223 588 249 530','Owner',356,607],
+  ],
+  verify: [
+    ['agent','app','M 400 250 H 520','Request',460,226],
+    ['maya','agent','M 656 145 Q 564 145 547 189 Q 530 204 477 204 Q 416 204 396 226','',0,0],
+    ['vault','agent','M 406 148 Q 367 165 342 197','Select',346,157],
+    ['app','vp','M 529 272 L 394 351','VP',453,300],
+    ['vp','vc','M 399 378 H 522','Inner VC',459,355],
+    ['app','vc','M 532 266 C 494 289 498 325 532 353','File',530,313],
+    ['trust','vc','M 792 378 H 680','Trust',734,357],
+    ['vc','memberCheck','M 530 405 L 393 477','',0,0],
+    ['vc','emailCheck','M 530 402 Q 464 442 531 480','',0,0],
+    ['vc','nameCheck','M 671 404 L 798 479','',0,0],
+    ['registry','nameCheck','M 797 614 Q 982 588 948 531','Owner',903,592],
+    ['status','memberCheck','M 404 611 Q 217 590 244 531','Lists',337,597],
+    ['status','emailCheck','M 534 614 Q 504 576 530 532','',0,0],
+    ['status','nameCheck','M 550 627 Q 610 574 719 574 Q 757 574 789 531','',0,0],
+    ['policy','app','M 792 247 H 680','Decision',735,221],
+    ['nameCheck','policy','M 940 486 Q 1041 395 956 270','Result',1081,365],
+    ['emailCheck','policy','M 665 484 Q 724 440 795 440 H 957 Q 1035 440 1035 373 Q 1035 292 956 269','',0,0],
+    ['memberCheck','policy','M 394 484 Q 451 440 521 440 H 957 Q 1035 440 1035 373 Q 1035 292 956 269','',0,0],
+  ],
+};
+
+function pathFor(scene: VcScene, { from, to }: VcStep) {
+  const street = streets[scene].find(([a,b]) => (from===a && to===b) || (from===b && to===a));
+  if (street) return { d: street[2], reverse: from === street[1] };
+  throw new Error('Missing route from '+from+' to '+to);
+}
 
 function Building({ tone, w = 1.9, d = 1.5, h = 48, roof = 'flat', windows = true }: {
   tone: IsoTone; w?: number; d?: number; h?: number; roof?: 'flat'|'gable'|'slab'|'dome'; windows?: boolean;
@@ -127,7 +115,13 @@ function Seal({ x, y }: { x: number; y: number }) {
   </g>;
 }
 
-function Model({ kind }: { kind: Site }): ReactNode {
+function Badge() {
+  return <g transform="skewY(16)"><rect x="-34" y="-23" width="68" height="46" rx="6" stroke="#fff0c8" strokeWidth="3" fill="#1a2a42"/>
+    <circle cx="-16" cy="-6" r="7" fill={brass}/><path d="M-26 13Q-16 -7 -6 13Z" fill={brass}/>
+    <path d="M1 -9H25M1 0H25M1 9H16" stroke="white" strokeWidth="3"/></g>;
+}
+
+function Model({ kind }: { kind: VcSite }): ReactNode {
   switch (kind) {
     case 'home': return <>
       <Building tone="teal" roof="gable" h={41} />
@@ -155,11 +149,19 @@ function Model({ kind }: { kind: Site }): ReactNode {
       </g>)}
     </>;
     case 'vault': return <Safe tone="teal"/>;
-    case 'issuer': return <>
+    case 'member': return <>
       <g transform="translate(7 -5)"><Building tone="amber" roof="dome" h={44}/></g>
-      <g transform="translate(-47 12) scale(.54)"><Safe tone="amber"/></g>
+      <g transform="translate(-42 1) scale(.52)"><Badge/></g>
       <Seal x={20} y={-59} />
     </>;
+    case 'email': return <>
+      <Building tone="amber" roof="gable" h={43}/>
+      <Letter color={brass}/>
+      <g transform="translate(28 -9) scale(.65)"><Seal x={0} y={0}/></g>
+    </>;
+    case 'records': return <Safe tone="amber"/>;
+    case 'maya': return <g transform="scale(1.55) translate(-720 -118)"><Person gx={0} gy={0} name="Maya" color={sea}/></g>;
+    case 'trust':
     case 'town': return <>
       <Building tone="navy" h={48} roof="gable" windows={false} />
       {Array.from({ length: 5 }, (_, i) => <g key={i} transform={`translate(${-46+i*12} ${-47+i*6}) skewY(26.56)`}>
@@ -178,7 +180,7 @@ function Model({ kind }: { kind: Site }): ReactNode {
         <circle r="11"/><path d="M11 0H50M36 0V9M48 0V12"/>
       </g>
     </>;
-    case 'names': return <>
+    case 'name': return <>
       <Building tone="violet" roof="slab" h={44} />
       <g transform="translate(-33 -82) skewY(14)">
         <rect width="66" height="36" rx="6" fill="#372568" stroke={violet} strokeWidth="2"/>
@@ -202,6 +204,30 @@ function Model({ kind }: { kind: Site }): ReactNode {
         <rect x="2" y="-10" width="12" height="20" rx="4" fill="#76a9ed"/>
       </g>
     </>;
+    case 'app': return <>
+      <Building tone="rose" roof="slab" h={58} />
+      <g transform="translate(-32 -80) skewY(13)">
+        <rect width="64" height="37" rx="5" fill="#351d37" stroke={rose} strokeWidth="3"/>
+        <path d="M8 9H56M9 18H24V29H9ZM31 19H53M31 26H45" stroke={rose} strokeWidth="3" fill="none"/>
+      </g>
+    </>;
+    case 'policy': return <>
+      <Building tone="rose" roof="gable" h={36} />
+      <g transform="translate(0 -52)"><path d="M-32 15V-22H32V15" stroke={rose} strokeWidth="6" fill="none"/>
+        <rect x="-32" y="-27" width="64" height="35" rx="7" fill="#14243a" stroke="#f0cfeb" strokeWidth="2"/>
+        <circle cx="-14" cy="-9" r="9" fill={sea}/><circle cx="14" cy="-9" r="9" fill={rose}/>
+      </g>
+    </>;
+    case 'memberCheck': case 'emailCheck': case 'nameCheck': case 'local': case 'vc': case 'vp': {
+      const tone = kind === 'local' ? 'teal' : kind === 'vp' || kind === 'nameCheck' ? 'violet' : 'amber';
+      return <>
+        <Building tone={tone} h={40} roof={kind==='vp' ? 'dome' : 'slab'} />
+        {kind==='emailCheck' ? <Letter color={brass}/> : kind==='memberCheck' ? <g transform="translate(-14 -53) scale(.86)"><Badge/></g> :
+          <g transform="translate(-32 -76) skewY(14)"><rect width="56" height="38" rx="4" fill="#102039" stroke={shade(PAL[tone],.7)} strokeWidth="2"/>
+          <text x="28" y="26" textAnchor="middle" fill="white" fontSize="21" fontWeight="bold">{kind==='nameCheck'?'.me':kind==='local'?'✓':kind.toUpperCase()}</text></g>}
+        <g transform="translate(32 -17)" stroke="#e8eef7" strokeWidth="5"><circle r="18" fill="#0d243d"/><path d="M13 13L30 30"/><path d="M-9 0L-3 6L9 -7" fill="none" stroke={sea} strokeWidth="3"/></g>
+      </>;
+    }
     case 'registry': return <>
       <Building tone="violet" roof="gable" h={43}/>
       <g transform="translate(26 -53)">
@@ -213,114 +239,155 @@ function Model({ kind }: { kind: Site }): ReactNode {
   }
 }
 
-export function vcLabel(site: Site) {
-  return sites[site][2];
+
+const land = 'M 9 370 L 579 71 Q 600 60 621 71 L 1191 370 L 621 676 Q 600 686 579 676 Z';
+function Landscape() {
+  return <>
+    <defs>
+      <linearGradient id="vc-sky" x2="0" y2="1">
+        <stop stopColor="#060e1c"/><stop offset="1" stopColor="#0c2039"/>
+      </linearGradient>
+      <linearGradient id="vc-earth" x2=".7" y2="1">
+        <stop stopColor="#1c3853"/><stop offset=".55" stopColor="#122b45"/><stop offset="1" stopColor="#172e4e"/>
+      </linearGradient>
+      <pattern id="vc-grid" width="60" height="32" patternUnits="userSpaceOnUse">
+        <path d="M0 16L30 0L60 16L30 32Z" fill="none" stroke="#6e9ec2" strokeOpacity=".18"/>
+      </pattern>
+    </defs>
+    <rect width="1200" height="720" fill="url(#vc-sky)"/>
+    {Array.from({length:65},(_,i)=><circle key={i} cx={i*179%1200} cy={i*89%330} r={.65+i%2*.45} fill="white" opacity=".23"/>)}
+    <path d={land} transform="translate(0 16)" fill="#040c19" stroke="#38506b"/>
+    <path d={land} transform="translate(0 9)" fill="#132941" stroke="#32526b"/>
+    <path d={land} fill="url(#vc-earth)" stroke="#426483" strokeWidth="1.5"/>
+    <path d={land} fill="url(#vc-grid)"/>
+    {[[155,395],[270,279],[948,270],[1056,416],[372,546],[828,541],[562,627],[827,198],[360,204],[242,449],[963,458],[454,234]].map(([x,y],i)=>
+      <g key={i} transform={`translate(${x} ${y}) translate(-720 -118)`}>
+        <Tree gx={0} gy={0} s={1.2}/><Tree gx={.4} gy={.12} s={.86}/>
+      </g>)}
+  </>;
 }
 
-// A plinth with two lit faces, garden, and a clearly legible horizontal nameplate.
-function Plot({ site, active, x, y }: { site: Site; active: boolean; x: number; y: number }) {
-  const [, , name, tint] = sites[site];
-  return <g transform={`translate(${x} ${y})`}>
-    <ellipse rx="95" ry="44" cy="15" fill="#040b18" opacity=".72"/>
-    {active && <ellipse rx="135" ry="78" cy="-8" fill="url(#vc-light)"/>}
-    <path d="M-94 0L0 44L94 0V12L0 56L-94 12Z" fill={shade(tint,-.76)} stroke="#132638"/>
-    <path d="M0 44L94 0V12L0 56Z" fill="#091728" opacity=".55"/>
-    <path d="M-94 0L0 -44L94 0L0 44Z" fill={shade(tint,-.79)} stroke={tint} strokeOpacity={active ? 1 : .55} strokeWidth={active ? 2.5 : 1}/>
-    <path d="M-81 0L0 -38L81 0L0 38Z" stroke={tint} strokeDasharray="2 6" fill="none" opacity=".42"/>
-    <path d="M-87 9L-60 22M60 22L87 9" stroke={tint} strokeWidth="3" strokeLinecap="round" opacity={active ? 1 : .52}/>
-    <g transform={`translate(${site === 'home' || site === 'registry' ? -67 : 65} 3) scale(.96) translate(-720 -118)`}>
-      <Tree gx={0} gy={0} s={1.22}/><Tree gx={.5} gy={.12} s={.8}/>
+function Plot({site,scene,active,picked,x,y,closeUp,onInspect}: {
+  site: VcSite; scene: VcScene; active: boolean; picked: boolean; x: number; y: number;
+  closeUp: boolean; onInspect?: (site: VcSite)=>void;
+}) {
+  const [,,tint,sub] = vcPlaces[scene][site]!;
+  const label = vcLabel(site);
+  const w = Math.max(90,label.length*9.5 + 24);
+  return <g transform={`translate(${x} ${y})`} className="vc-place"
+    {...(onInspect && { role: 'button', tabIndex: 0, 'aria-label': 'Inspect '+label, 'aria-pressed': picked, 'data-site': site,
+      onClick: () => onInspect(site), onKeyDown: (e: React.KeyboardEvent) => {
+        if(e.key==='Enter' || e.key===' ') { e.preventDefault(); e.stopPropagation(); onInspect(site); }
+      } })}>
+    <rect x="-99" y={closeUp?-107:-77} width="198" height={closeUp?205:138} rx="18" fill="transparent"/>
+    <g transform={closeUp?undefined:'scale(1 .87)'}>
+    <g className="vc-lift">
+      {active && onInspect && <ellipse className="vc-pulse" rx="84" ry="37" stroke={tint} strokeWidth="2" fill="none"/>}
+      <ellipse rx="82" ry="27" cy="6" fill="#040d1c" opacity=".57"/>
+      <path d="M-84 0L0 -39L84 0L0 39Z" stroke={tint} strokeOpacity={active?1:.5} fill={shade(tint,-.78)}/>
+      <path d="M-84 0L0 39L84 0V6L0 46L-84 6Z" fill={shade(tint,-.67)} stroke="#071429"/>
+      <path d="M0 39L84 0V6L0 46Z" fill="#081628" opacity=".6"/>
+      {active && <ellipse rx="96" ry="49" fill={tint} opacity={picked ? .21 : .10}/>}
+      <g className={site==='maya'||site==='agent'||site==='home'?'vc-avatar':undefined} transform={closeUp?'translate(0 -5) scale(1.05)':'translate(0 -3) scale(.77)'}><Model kind={site}/></g>
+      <g transform={`translate(0 ${closeUp?62:31})`}>
+        <rect x={-w/2} y="-14" width={w} height="28" rx="11" fill={picked?tint:'#081426'} stroke={active?tint:'#536f89'} strokeWidth={active?1.8:1}/>
+        <text y="6" textAnchor="middle" fontSize="17" fontWeight="680" fill={picked?'#061428':active?tint:'#eef6ff'}>{label}</text>
+        {sub && <text y="32" textAnchor="middle" fontSize="14.5" fontWeight="560" fill={tint} stroke="#081628" strokeWidth="5" paintOrder="stroke">{sub}</text>}
+      </g>
     </g>
-    <Model kind={site}/>
-    {site === 'inbox' && <text y="95" textAnchor="middle" fontFamily={FONT} fontSize="15" fill="#badad9">Any email provider</text>}
-    <text y="78" textAnchor="middle" fontFamily={FONT} fontSize="19" fontWeight="680" fill={active ? tint : '#d1dff2'}>{name}</text>
+    </g>
+    <g className="vc-plus" transform="translate(73 -43)" pointerEvents="none">
+      <circle r="12" fill="#0a1b32" stroke={tint} strokeWidth="2"/>
+      <path d="M-5 0H5M0 -5V5" stroke={tint} strokeWidth="2"/>
+    </g>
+    <rect className="vc-outline" x="-100" y={closeUp?-103:-76} width="200" height={closeUp?206:137} rx="19" stroke={tint} strokeDasharray="4 5" strokeWidth="2" fill="none"/>
   </g>;
 }
 
-function way(a: Site, b: Site) {
-  const [x,y] = sites[a], [u,v] = sites[b];
-  const h = Math.sign(u-x);
-  if (y === v) return `M ${x+h*94} ${y} H ${u-h*103}`;
-  if (x === u) return `M ${x+65} ${y+22} C ${x+160} ${y+68} ${x+160} ${v-76} ${x+76} ${v-29}`;
-  return `M ${x+h*65} ${y+21} C ${x+h*138} ${y+57} ${u-h*136} ${v-66} ${u-h*76} ${v-32}`;
-}
-
-const routes = VC_STEPS.map(s => s.via ?? way(s.from, s.to));
-const exchanges = VC_STEPS.flatMap((step, index) => step.map ? [{ ...step.map, d: routes[index]!, naming: step.naming }] : []);
-
-function Route({ d, hue, moving, both, tip = 'vc-tip' }: { d: string; hue: string; moving: boolean; both?: boolean; tip?: string }) {
-  const arrow = `url(#${tip})`;
-  return <g>
-    <path d={d} fill="none" stroke={hue} strokeWidth="13" strokeOpacity=".13"/>
-    <path d={d} fill="none" stroke={hue} strokeWidth="3.5" markerStart={both ? arrow : undefined} markerEnd={arrow}/>
-    {moving && <g className="vc-traveller" style={{offsetPath: `path('${d}')`}}>
-      <circle r="15" fill={hue} opacity=".32"/>
-      <rect x="-9" y="-7" width="18" height="14" rx="3" fill="#132235" stroke={hue} strokeWidth="2"/>
-      <path d="M-5 -2H5M-5 2H1" stroke="#fff" strokeWidth="1.7"/>
+function Route({d,reverse=false,color,animated=false,moving=false,both=false}:{
+  d:string; reverse?: boolean; color:string; animated?: boolean; moving?: boolean; both?: boolean;
+}) {
+  const tip = 'url(#vc-tip-'+color.slice(1)+')';
+  return <g pointerEvents="none">
+    <path d={d} stroke={color} strokeOpacity=".17" strokeWidth="12" fill="none"/>
+    <path d={d} stroke={color} strokeWidth="3" fill="none" markerStart={reverse||both?tip:undefined} markerEnd={!reverse||both?tip:undefined}/>
+    {animated && <path d={d} stroke="#fff" strokeOpacity=".65" strokeWidth="2" fill="none" strokeDasharray="5 21"
+      className="vc-current" style={{animationDirection:reverse?'reverse':'normal',animationPlayState:moving?'running':'paused'}}/>}
+    {animated && <g key={d+reverse} className="vc-traveller" style={{
+      offsetPath:`path('${d}')`, offsetRotate:'0deg', animationDirection:reverse?'reverse':'normal',animationPlayState:moving?'running':'paused',
+    }}>
+      <circle r="19" fill={color} opacity=".25"/>
+      <rect x="-13" y="-10" width="26" height="20" rx="4" fill="#0a1931" stroke={color} strokeWidth="2"/>
+      <path d="M-7 -4H6M-7 1H1M-7 5H-1" stroke="#fcf8ee" strokeWidth="1.7"/>
+      <circle cx="7" cy="4" r="3.5" fill={color}/>
     </g>}
   </g>;
 }
 
-function IssuerKey() {
-  return <g transform="translate(925 463)">
-    <rect width="249" height="184" rx="15" fill="#0b1c31" stroke="#3a5675"/>
-    <g fontFamily={MONO} fontSize="15" fontWeight="600" letterSpacing="1.2">
-      <text x="22" y="31" fill={brass}>AP1 CONNECT</text>
-      <text x="22" y="133" fill={violet}>COMMONS NAMING</text>
+const tones = [brass,sea,blue,violet,rose];
+export function CredentialJourney({ scene='issue', step, trace, moving=false, closeUp=false, picked, onInspect }: {
+  scene?: VcScene; step?: VcStep; trace?: readonly VcStep[]; moving?: boolean; closeUp?: boolean; picked?: VcSite; onInspect?: (site: VcSite)=>void;
+}) {
+  const places = vcPlaces[scene];
+  const labels = Object.keys(places) as VcSite[];
+  const visible = closeUp && step ? [step.from,step.to] : labels;
+  const hue = step?.result==='stop' ? rose : step?.kind==='name' || step?.to==='vp' ? violet : step?.to==='vault' || step?.result==='pass' ? sea : brass;
+  const active = (s: VcSite) => picked ? picked===s : !step || s===step.from || s===step.to;
+  const path = step && (closeUp ? {d:'M 215 119 H 316',reverse:false} : pathFor(scene,step));
+  const traced = trace?.map(s=>pathFor(scene,s).d);
+  const title = scene==='issue' ? 'Issuance and storage' : 'Third-party verification · example';
+  return <svg viewBox={closeUp?'0 0 540 230':'0 0 1200 828'} xmlns="http://www.w3.org/2000/svg"
+    role={onInspect?'group':'img'} aria-label={title} style={{width:'100%',height:'auto',display:'block',fontFamily:FONT}}>
+    <title>{step ? `${vcLabel(step.from)} to ${vcLabel(step.to)}. ${step.packet}. ${step.detail}` : title}</title>
+    <defs>
+      {tones.map(c=><marker key={c} id={'vc-tip-'+c.slice(1)} markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto-start-reverse">
+        <path d="M0 0L5 2.5L0 5L1.5 2.5Z" fill={c}/>
+      </marker>)}
+    </defs>
+    <style>{`
+      @keyframes vc-run {from{offset-distance:0%} to{offset-distance:100%}}
+      @keyframes vc-flow {to{stroke-dashoffset:-52}}
+      .vc-current{animation:vc-flow 1s linear infinite}
+      .vc-traveller{animation:vc-run 2.35s ease-in-out -.97s infinite}
+      .vc-place[role=button]{cursor:pointer;outline:none}
+      .vc-lift{transition:transform .2s ease,filter .2s ease}
+      .vc-avatar rect[rx="5"],.vc-avatar text{display:none}
+      @keyframes vc-ripple {from{opacity:.9;transform:scale(.88)} to{opacity:0;transform:scale(1.28)}}
+      .vc-pulse{animation:vc-ripple 2.35s ease-out infinite;animation-play-state:${moving?'running':'paused'}}
+      .vc-plus,.vc-outline{opacity:0}
+      .vc-place[role=button]:is(:hover,:focus-visible) .vc-plus{opacity:1}
+      .vc-place:focus-visible .vc-outline{opacity:1}
+      .vc-place:is(:hover,:focus-visible,[aria-pressed=true]) .vc-lift{transform:translateY(-5px);filter:drop-shadow(0 0 9px #80d3ee5e)}
+      @media(prefers-reduced-motion:reduce){.vc-pulse,.vc-current{animation:none}.vc-lift{transition:none}.vc-traveller{animation:none;offset-distance:50%}}
+    `}</style>
+    <g transform={closeUp?undefined:'scale(1 1.15)'}>
+    {closeUp ? <rect width="540" height="230" fill="#10263e"/> : <>
+      <Landscape/>
+      <g fontFamily={MONO} letterSpacing="1.4" fontSize="14" fill="#aac3dc">
+        <text x="24" y="32">{scene==='issue'?'AP1 HOME':'THIRD-PARTY EXAMPLE'}</text>
+        <text x="1176" y="32" textAnchor="end">{step?'SELECT A BUILDING':'CREDENTIAL MAP'}</text>
+      </g>
+      <text x="24" y="62" fontSize="23" fontWeight="680" fill="#f1f7ff">{picked?vcLabel(picked):step?.title??(scene==='issue'?'Issuance & storage':'Request & verification')}</text>
+      {step && !picked && <g key={step.packet}>
+        <text x="24" y="90" fill={hue} fontSize="17" fontWeight="600">{step.packet}</text>
+      </g>}
+      {streets[scene].map(([a,b,d,label,x,y])=>{
+        const color = a==='name'||b==='name'||b==='nameCheck'||a==='vp'||b==='vp' ? violet : brass;
+        return <g key={a+b}>
+          <path d={d} fill="none" stroke="#071427" strokeWidth="10"/>
+          <path d={d} fill="none" stroke={!picked && traced?.includes(d)?'#7ac4ce':traced?'#395574':'#587fa0'} strokeWidth="2" strokeDasharray="5 5"/>
+          {!step && <>
+            <Route d={d} color={color} both={['Request','Member VC','Receipt','Name VC','Sign'].includes(label) || b==='keys' || (a==='home' && b==='check') || (a==='maya' && b==='agent')}/>
+            <text x={x} y={y+5} stroke="#081629" strokeWidth="7" strokeLinejoin="round" paintOrder="stroke" fill={color} fontSize="14" fontWeight="650" textAnchor="middle">{label}</text>
+          </>}
+        </g>;
+      })}
+    </>}
+    {picked && !closeUp && streets[scene].filter(([a,b])=>a===picked||b===picked).map(([a,b,d])=>
+      <path key={a+b} d={d} stroke={sea} strokeWidth="3" strokeDasharray="5 5" fill="none"/>)}
+    {visible.map((site,i)=><Plot key={site} site={site} scene={scene} active={active(site)} picked={picked===site} closeUp={closeUp} onInspect={onInspect}
+      x={closeUp?(i?420:120):places[site]![0]} y={closeUp?119:places[site]![1]}/>)}
+    {path && !picked && <Route {...path} animated color={hue} moving={moving}/>}
     </g>
-    <path d="M22 103H226" stroke="#3a5675"/>
-    <g fontSize="18" fontWeight="600" fill="#e1eefa">
-      <text x="22" y="59">Estate Member</text>
-      <text x="22" y="85">Email Verified</text>
-      <text x="22" y="161">Name Registered</text>
-    </g>
-  </g>;
-}
-
-export function CredentialJourney({ index, moving = false, closeUp = false }: { index: number; moving?: boolean; closeUp?: boolean }) {
-  const step = VC_STEPS[index];
-  const hue = step?.naming ? violet : brass;
-  const width = closeUp ? 540 : 1200, height = closeUp ? 230 : 666;
-  const active = (site: Site) => !step || site === step.from || site === step.to;
-  const path = closeUp ? 'M 214 126 H 316' : routes[index];
-  const visibleSites: Site[] = closeUp && step ? [step.from, step.to] : Object.keys(sites) as Site[];
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" style={{width:'100%',height:'auto',display:'block',fontFamily:FONT}}>
-      <title>{step ? `${vcLabel(step.from)} to ${vcLabel(step.to)}. ${step.packet}. ${step.detail}` :
-        'AP1 sends a code to Maya’s chosen email provider. Maya reads her inbox and types the code into Home. AP1 Connect issues Estate Member and Email Verified. The federation observer confirms publication of public status. AP Commons naming issues Name Registered separately. The personal agent verifies and stores each credential.'}</title>
-      <defs>
-        <radialGradient id="vc-sky"><stop stopColor="#152e49"/><stop offset="1" stopColor="#081629"/></radialGradient>
-        <radialGradient id="vc-light"><stop stopColor={hue} stopOpacity=".28"/><stop offset="1" stopColor={hue} stopOpacity="0"/></radialGradient>
-        <pattern id="vc-grid" width="64" height="32" patternUnits="userSpaceOnUse">
-          <path d="M0 16L32 0L64 16L32 32Z" fill="none" stroke="#6d95af" strokeOpacity=".1"/>
-          <circle cx="32" r="1.2" fill="#91b8dc" opacity=".19"/>
-        </pattern>
-        <marker id="vc-tip" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto-start-reverse">
-          <path d="M0 0L5 2.5L0 5L1.5 2.5Z" fill={hue}/>
-        </marker>
-        <marker id="vc-name-tip" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto-start-reverse">
-          <path d="M0 0L5 2.5L0 5L1.5 2.5Z" fill={violet}/>
-        </marker>
-      </defs>
-      <style>{`@keyframes vc-run {from{offset-distance:0%} to{offset-distance:100%}} .vc-traveller{animation:vc-run 2.35s ease-in-out infinite} @media(prefers-reduced-motion:reduce){.vc-traveller{display:none}}`}</style>
-      <rect width={width} height={height} fill="url(#vc-sky)"/>
-      <rect width={width} height={height} fill="url(#vc-grid)"/>
-      {!closeUp && <>
-        <IssuerKey/>
-        {exchanges.map(({ d, x, y, label, both, naming }) => {
-          const color = naming ? violet : brass;
-          return step ? <g key={label}>
-            <path d={d} fill="none" stroke="#091328" strokeWidth="11"/>
-            <path d={d} fill="none" stroke="#507090" strokeOpacity=".53" strokeWidth="2" strokeDasharray="6 6"/>
-          </g> : <g key={label}>
-            <Route d={d} hue={color} moving={false} both={!!both} tip={naming ? 'vc-name-tip' : 'vc-tip'}/>
-            <text x={x} y={y+5} stroke="#081629" strokeWidth="9" strokeLinejoin="round" paintOrder="stroke" fill={color} fontSize="16" fontWeight="600" textAnchor="middle">{label}</text>
-          </g>;
-        })}
-      </>}
-      {visibleSites.map((s,i) => <Plot key={s} site={s} active={active(s)} x={closeUp ? (i ? 420 : 120) : sites[s][0]} y={closeUp ? 126 : sites[s][1]}/>)}
-      {path && <Route key={index} d={path} hue={hue} moving={moving}/>}
-      {!closeUp && <text x="23" y="28" fill="#b4c9df" fontFamily={MONO} fontSize="14" letterSpacing="1.8">{step ? step.title.toUpperCase() : 'AP1  /  CREDENTIAL MAP'}</text>}
-    </svg>
-  );
+  </svg>;
 }
