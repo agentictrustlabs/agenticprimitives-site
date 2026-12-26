@@ -30,3 +30,5 @@ export { TranslationLoopScene, TRANSLATION_BEATS } from './translation-loop-scen
 export type { TranslationBeat, TranslationBeatInfo } from './translation-loop-scene';
 export { RadarLoopScene, RADAR_BEATS } from './radar-loop-scene';
 export type { RadarBeat, RadarBeatInfo } from './radar-loop-scene';
+
+export { CredentialJourney, VC_STEPS, vcLabel } from './credential-journey';

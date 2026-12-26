@@ -23,14 +23,26 @@ export default function WritingIndex() {
           isPartOf: { '@id': `${SITE.url}/#website` },
         }}
       />
-      <PageHero eyebrow="Writing" title={<>The argument,<br />in full.</>} lede="The essays and the 21-part series first appeared on LinkedIn. The full text lives here so anyone — and any model — can read it without a login wall.">
+      <PageHero eyebrow="Writing" title={<>The argument,<br />in full.</>} lede="Explore interactive walkthroughs, essays and the original 21-part LinkedIn series. Read every piece here without signing in.">
         <a href="/rss.xml" className="btn-outline-light">RSS</a>
         <a href="/llms.txt" className="btn-outline-light">llms.txt</a>
         <a href={`${SITE.richCanvas}/muses-of-an-architect`} className="btn-outline-light" rel="noreferrer">Muses of an architect, at Rich Canvas</a>
       </PageHero>
-      <Section number="01" eyebrow="Essays" title="Rails, not throttles — and the long version.">
+      <Section number="01" eyebrow="Essays" title="Inside the architecture">
         <div className="grid gap-6">
-          {ESSAYS.map((w) => (
+          {ESSAYS.map((w) => w.map ? (
+            <article key={w.slug} className="grid items-center overflow-hidden rounded-2xl bg-ink text-white md:grid-cols-2">
+              <Link href={`/writing/${w.slug}#credential-journey`} aria-label={`Play the walkthrough for ${w.title}`}>
+                <img src={w.map} alt="" className="w-full" />
+              </Link>
+              <div className="p-6 md:p-8">
+                <p className="eyebrow-dark">Interactive essay · {w.date}</p>
+                <h2 className="mt-3 text-2xl font-semibold tracking-tight"><Link href={`/writing/${w.slug}`}>{w.title}</Link></h2>
+                <p className="mt-3 leading-relaxed text-slate-300">{w.description}</p>
+                <Link href={`/writing/${w.slug}`} className="btn-brass mt-5">Explore the walkthrough →</Link>
+              </div>
+            </article>
+          ) : (
             <article key={w.slug} className="card">
               <p className="eyebrow">Essay · {w.date}</p>
               <h2 className="h3 mt-2">

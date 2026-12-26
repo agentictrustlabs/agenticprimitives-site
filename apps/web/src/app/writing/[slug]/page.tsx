@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: w.description,
     path: `/writing/${w.slug}`,
     type: 'article',
-    image: w.cover ?? '/og.png',
+    image: w.map ?? w.cover ?? '/og.png',
     published: w.date,
   });
 }
@@ -53,7 +53,7 @@ export default async function Essay({ params }: { params: Promise<{ slug: string
           author: { '@type': 'Person', name: SITE.author, url: SITE.authorUrl, sameAs: [SITE.richCanvas, 'https://www.linkedin.com/in/richardpedersen1'] },
           publisher: { '@type': 'Organization', name: SITE.org, url: SITE.url },
           mainEntityOfPage: url,
-          image: `${SITE.url}${w.cover ?? '/og.png'}`,
+          image: `${SITE.url}${w.map ?? w.cover ?? '/og.png'}`,
           url,
           ...(w.linkedin ? { sameAs: w.linkedin } : {}),
         }}

@@ -21,7 +21,7 @@ export function Nav() {
           <Logo className="h-7 w-7" />
           <span className="hidden whitespace-nowrap text-[12px] font-semibold tracking-[0.2em] sm:inline">AGENTIC PRIMITIVES</span><span className="whitespace-nowrap text-[12px] font-semibold tracking-[0.2em] sm:hidden">AP</span>
         </Link>
-        <nav className="hidden items-center gap-0.5 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 min-[1152px]:flex" aria-label="Primary">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="rounded-md px-2.5 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white">
               {l.label}
@@ -35,7 +35,7 @@ export function Nav() {
           </Link>
         </div>
       </div>
-      <nav className="container-x flex gap-1 overflow-x-auto pb-2 md:hidden" aria-label="Primary (mobile)">
+      <nav className="container-x flex gap-1 overflow-x-auto pb-2 min-[1152px]:hidden" aria-label="Primary (mobile)">
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/5">
             {l.label}

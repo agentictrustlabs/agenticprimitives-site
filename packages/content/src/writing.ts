@@ -13,6 +13,8 @@ export interface Writing {
   week?: string;
   file: string;
   cover?: string;
+  /** A map in the index and social preview. The article contains the interactive version. */
+  map?: string;
   linkedin?: string;
   /** Kept on the site and in the sitemap, reachable by its link, but not listed on /writing. */
   unlisted?: boolean;
@@ -20,6 +22,16 @@ export interface Writing {
 
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
+  {
+    slug: 'how-verifiable-credentials-travel',
+    title: 'How verifiable credentials travel',
+    description:
+      'One email code starts two credentials. Follow them from AP1 Home to a personal vault, see who signs a .me name, then try four ways a library can check a membership claim.',
+    kind: 'essay',
+    date: '2026-12-26',
+    file: 'how-verifiable-credentials-travel.md',
+    map: '/writing/credential-journey.png',
+  },
   {
     slug: 'creating-a-workspace',
     title: 'How a workspace gets its agent and authorizes its A2A endpoint',
