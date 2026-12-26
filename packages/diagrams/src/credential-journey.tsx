@@ -8,9 +8,9 @@ import { FONT, MONO } from './primitives';
 const sea = '#57dfc5', brass = '#ffd179', blue = '#8abbff', violet = '#c3adff';
 const sites = {
   home:    [150, 141, 'AP1 Home', sea],
-  mailbox: [450, 141, 'Mailbox check', brass],
-  town:    [750, 141, 'Town chain & trust', blue],
-  mail:    [1050, 141, 'Federation email', violet],
+  mailbox: [450, 141, 'AP1 mailbox', brass],
+  town:    [750, 141, 'Town chain', blue],
+  registry:[1050, 141, 'Commons registry', violet],
   agent:   [150, 349, 'Personal agent', sea],
   issuer:  [450, 349, 'AP1 Connect', brass],
   keys:    [750, 349, 'Signing service', brass],
@@ -18,52 +18,63 @@ const sites = {
   vault:   [150, 557, 'Personal vault', sea],
   status:  [450, 557, 'Public status', brass],
   watch:   [750, 557, 'Federation observer', blue],
-  reader:  [1050, 557, 'Outside verifier', violet],
 } as const;
 type Site = keyof typeof sites;
 type Transfer = {
   title: string; from: Site; to: Site; packet: string; detail: string;
-  // Optional bends in the alley between buildings. The short route is automatic.
   via?: string;
-  example?: boolean;
+  naming?: boolean;
+  // Each distinct exchange appears once on the full map, even when the player traces both directions.
+  map?: { label: string; x: number; y: number; both?: boolean };
 };
 export const VC_STEPS: readonly Transfer[] = [
   { title: 'Check the code', from: 'home', to: 'mailbox', packet: 'Six-digit code',
-    detail: 'Maya types the code sent to her inbox. Home passes her answer to the estate service that sent it. Only that service knows the answer it expects.' },
+    map: { label: 'Code', x: 300, y: 114, both: true },
+    detail: 'Maya enters the six digits sent to her inbox. Home passes her answer to AP1’s mailbox service, which sent the code and checks it against the address she used.' },
   { title: 'Bind the receipt', from: 'mailbox', to: 'home', packet: 'Private receipt',
-    detail: 'AP1 binds the successful check to Maya’s agent, creating the agent first if necessary. Home keeps the signed receipt on the server. It can start one issuance within five minutes.' },
-  { title: 'Start both requests', from: 'agent', to: 'issuer', packet: 'Two requested types',
-    detail: 'After sign-in, Home asks Maya’s agent to collect Estate Member and Email Verified. The agent checks its vault first. The same request can resume when she opens Credentials.' },
-  { title: 'Check agent control', from: 'town', to: 'issuer', packet: 'Finalized custody evidence',
-    detail: 'AP1 checks the town chain to see whether Maya’s sign-in credential controls her Smart Agent. This is the evidence for Estate Member. The email credential has its own rule.' },
-  { title: 'Check mailbox evidence', from: 'home', to: 'issuer', packet: 'Receipt via the agent',
-    detail: 'The issuer checks the signed mailbox receipt against the agent and estate. The email VC will say a mailbox was verified. The address and its private commitment stay out of the VC.' },
-  { title: 'Sign each credential', from: 'issuer', to: 'keys', packet: 'One approved document',
-    detail: 'For each claim, Connect reserves a status entry in its issuer vault. The approver binds permission to that exact document. The key service signs with the estate’s issuing key after the checks pass.' },
-  { title: 'Witness public status', from: 'status', to: 'watch', packet: 'Scheduled publication',
-    detail: 'On a separate clock, the federation observer checks AP1’s public status lists and their finalized commitment. A fresh confirmation can cover many people. The observer sees no sign-in code or address.' },
-  { title: 'Deliver the two VCs', from: 'issuer', to: 'agent', packet: 'Signed member and email VCs',
-    detail: 'Each credential can travel as soon as its reserved slot is covered by a confirmed publication. If confirmation is stale, the credential waits. The two can arrive at different times.' },
-  { title: 'Save verified copies', from: 'agent', to: 'vault', packet: 'Two encrypted records',
-    detail: 'Maya’s agent checks the issuer, signature, holder, type, time limits and status before saving each VC. Home shows Issued when it holds a copy and the current check succeeds.' },
-  { title: 'Register a name', from: 'names', to: 'agent', packet: 'Name and registration epoch',
-    via: 'M 955 336 Q 925 336 918 281 Q 913 246 873 246 H 277 Q 245 246 232 316',
-    detail: 'After Maya chooses a .me name, Commons links the original town action to the registration and checks the owner. It issues Name Registered separately. Her agent verifies and saves it.' },
-  { title: 'Optional second check', from: 'mail', to: 'agent', packet: 'Independent email VC',
-    via: 'M 962 151 Q 929 151 917 206 Q 909 246 870 246 H 281 Q 242 246 231 315',
-    detail: 'Only if Maya wants independent evidence does she ask the federation email service for a separate code. It issues its own short-lived credential. AP1’s original email VC stays in her vault.' },
-  { title: 'Request a proof', from: 'reader', to: 'agent', packet: 'Membership request and challenge', example: true,
-    via: 'M 962 544 Q 930 544 922 485 Q 915 453 882 453 H 276 Q 243 453 230 378',
-    detail: 'Imagine a research library asking whether Maya belongs to AP1. It names the claim, the intended recipient and a fresh challenge. Maya decides whether to respond.' },
-  { title: 'Present one claim', from: 'agent', to: 'reader', packet: 'Membership and holder proof', example: true,
-    via: 'M 230 378 Q 243 453 276 453 H 882 Q 915 453 922 485 Q 930 544 962 544',
-    detail: 'With Maya’s approval, her agent presents membership and proves control for this request. Her name and email credentials stay in the vault. A copied credential alone would not answer the challenge.' },
-  { title: 'Check issuer authority', from: 'town', to: 'reader', packet: 'Accreditation path', example: true,
-    via: 'M 838 147 Q 900 153 900 209 V 491 Q 900 530 964 547',
-    detail: 'The library checks the signature and holder proof. It chooses a trust root and checks the path through town and estate to Connect for this exact type. A root it does not trust cannot establish membership for its policy.' },
-  { title: 'Decide what to accept', from: 'status', to: 'reader', packet: 'Suspension and revocation lists', example: true,
-    via: 'M 539 544 Q 579 539 590 482 Q 599 453 625 453 H 879 Q 915 453 922 485 Q 930 544 962 544',
-    detail: 'The library checks expiry, suspension and revocation. If it cannot establish current status, it waits. Valid membership can support a decision. The library still applies its own access rules.' },
+    detail: 'AP1 binds the check to Maya’s Smart Agent, creating the agent first if necessary. Home keeps the signed receipt on the server. It can start one email issuance within five minutes.' },
+  { title: 'Ask for both VCs', from: 'home', to: 'agent', packet: 'One request for two credentials',
+    via: 'M 232 162 C 291 207 224 249 190 303',
+    map: { label: 'Request', x: 297, y: 205 },
+    detail: 'Once vault access is ready, Home automatically asks for Estate Member and Email Verified together. Opening Credentials can pick up that same request. Maya’s agent checks what it already holds.' },
+  { title: 'Check the receipt', from: 'agent', to: 'issuer', packet: 'Evidence for each missing VC',
+    detail: 'The agent asks AP1 Connect for each credential it needs. For Email Verified, Connect checks the receipt’s signature, time, estate and holder. The VC says Maya controls a mailbox and omits the address.' },
+  { title: 'Check agent control', from: 'town', to: 'issuer', packet: 'Evidence for Estate Member',
+    map: { label: 'Control', x: 579, y: 203 },
+    detail: 'For Estate Member, Connect checks the town chain to confirm that Maya’s sign-in credential controls her agent. Membership can succeed even if the mailbox receipt is missing.' },
+  { title: 'Sign each VC', from: 'issuer', to: 'keys', packet: 'One approved document at a time',
+    map: { label: 'Sign', x: 600, y: 318, both: true },
+    detail: 'Connect reserves status entries in its issuer vault. An approver checks the evidence and authorizes that exact document. The signing service uses Connect’s key to sign each VC separately.' },
+  { title: 'Witness publication', from: 'status', to: 'watch', packet: 'Scheduled status lists',
+    map: { label: 'Witness', x: 600, y: 528 },
+    detail: 'On a separate schedule, the federation observer checks AP1’s published lists against the record on the town chain. It sees public data only. The same observation can cover many people.' },
+  { title: 'Confirm coverage', from: 'watch', to: 'issuer', packet: 'Signed confirmation',
+    via: 'M 685 531 C 614 495 590 412 526 378',
+    map: { label: 'Confirm', x: 662, y: 450 },
+    detail: 'AP1 checks that a recent observation covers the status entries it reserved. It can use a publication that predates Maya’s sign-in. If the confirmation is stale, the signed credential waits.' },
+  { title: 'Deliver each VC', from: 'issuer', to: 'agent', packet: 'Signed estate credentials',
+    map: { label: 'Two VCs', x: 300, y: 318, both: true },
+    detail: 'Connect returns each credential as soon as it is ready. Estate Member and Email Verified may arrive at different times. Home checks again while a credential is being issued.' },
+  { title: 'Verify each VC', from: 'status', to: 'agent', packet: 'Suspension and revocation lists',
+    via: 'M 385 531 C 314 495 318 395 251 362',
+    map: { label: 'Verify', x: 363, y: 450 },
+    detail: 'Maya’s agent checks the signature, holder, claim, validity dates and both status lists. It also checks that AP1 authorizes Connect to issue this specific type of credential.' },
+  { title: 'Save in the vault', from: 'agent', to: 'vault', packet: 'Separate encrypted records',
+    map: { label: 'Save', x: 238, y: 460 },
+    detail: 'The agent saves each verified VC in Maya’s personal vault. Home shows Issued when the agent holds the credential and its current check succeeds. Both estate credentials can be complete here.' },
+  { title: 'Request a name VC', from: 'agent', to: 'names', packet: 'Registration evidence and holder proof', naming: true,
+    via: 'M 243 323 Q 253 246 294 246 H 873 Q 913 246 918 281 Q 925 336 955 336',
+    detail: 'This separate path starts when Maya claims a .me name or selects one she owns. Her agent finds the registration and sends the naming service proof linking her agent to that request.' },
+  { title: 'Confirm ownership', from: 'registry', to: 'names', packet: 'Current owner and registration epoch', naming: true,
+    via: 'M 1115 163 C 1205 209 1190 279 1120 319',
+    map: { label: 'Owner', x: 1111, y: 248 },
+    detail: 'AP Commons naming matches the original town action to the finalized registration. It checks who owns the name now and which period of ownership, called the epoch, the record covers.' },
+  { title: 'Issue the name VC', from: 'names', to: 'agent', packet: 'Name Registered', naming: true,
+    via: 'M 955 336 Q 925 336 918 281 Q 913 246 873 246 H 294 Q 253 246 243 323',
+    map: { label: 'Name Registered', x: 458, y: 246, both: true },
+    detail: 'When the evidence matches, AP Commons naming offers a signed VC containing the name and epoch. Maya’s agent retrieves it. If the issuer cannot confirm the registration, Maya may own the name without holding the VC.' },
+  { title: 'Save the name VC', from: 'agent', to: 'vault', packet: 'Third encrypted record', naming: true,
+    detail: 'Maya’s agent verifies the naming issuer, signature, holder, status and ownership before saving Name Registered. Later checks compare the credential with current ownership, so a transfer can change the result.' },
 ];
 
 function Building({ tone, w = 1.9, d = 1.5, h = 48, roof = 'flat', windows = true }: {
@@ -112,10 +123,10 @@ function Model({ kind }: { kind: Site }): ReactNode {
       <path d="M-18 -11V10L-5 17V-4Z" fill="#0f3740" stroke={sea} />
       <g transform="translate(53 9) scale(.9) translate(-720 -118)"><Person gx={0} gy={0} name="Maya" color="#58dec9" /></g>
     </>;
-    case 'mailbox': case 'mail': return <>
-      <Building tone={kind === 'mailbox' ? 'amber' : 'violet'} roof="slab" h={32}/>
+    case 'mailbox': return <>
+      <Building tone="amber" roof="slab" h={32}/>
       <Letter color={sites[kind][3]}/>
-      {Array.from({ length: kind === 'mailbox' ? 6 : 8 }, (_, i) =>
+      {Array.from({ length: 6 }, (_, i) =>
         <circle key={i} cx={-28+i*6} cy={-14+i*3} r="2" fill="#fff4d2"/>)}
     </>;
     case 'agent': return <>
@@ -173,9 +184,9 @@ function Model({ kind }: { kind: Site }): ReactNode {
         <rect x="2" y="-10" width="12" height="20" rx="4" fill="#76a9ed"/>
       </g>
     </>;
-    case 'reader': return <>
+    case 'registry': return <>
       <Building tone="violet" roof="gable" h={43}/>
-      <g transform="translate(26 -45)">
+      <g transform="translate(26 -53)">
         <circle r="22" fill="#182646" stroke="#e4dcff" strokeWidth="5"/>
         <path d="M17 15L36 35" stroke="#daceff" strokeWidth="8" strokeLinecap="round"/>
         <path d="M-10 -6H10M-10 1H10M-10 8H0" stroke={violet} strokeWidth="3"/>
@@ -199,7 +210,7 @@ function Plot({ site, active, x, y }: { site: Site; active: boolean; x: number; 
     <path d="M-94 0L0 -44L94 0L0 44Z" fill={shade(tint,-.79)} stroke={tint} strokeOpacity={active ? 1 : .55} strokeWidth={active ? 2.5 : 1}/>
     <path d="M-81 0L0 -38L81 0L0 38Z" stroke={tint} strokeDasharray="2 6" fill="none" opacity=".42"/>
     <path d="M-87 9L-60 22M60 22L87 9" stroke={tint} strokeWidth="3" strokeLinecap="round" opacity={active ? 1 : .52}/>
-    <g transform={`translate(${site === 'home' || site === 'reader' ? -67 : 65} 3) scale(.96) translate(-720 -118)`}>
+    <g transform={`translate(${site === 'home' || site === 'registry' ? -67 : 65} 3) scale(.96) translate(-720 -118)`}>
       <Tree gx={0} gy={0} s={1.22}/><Tree gx={.5} gy={.12} s={.8}/>
     </g>
     <Model kind={site}/>
@@ -216,12 +227,13 @@ function way(a: Site, b: Site) {
 }
 
 const routes = VC_STEPS.map(s => s.via ?? way(s.from, s.to));
-const roads = [way('home','agent'),way('issuer','status'),way('town','keys'),way('keys','watch'),
-  ...routes.filter((_,i) => ![1,7,11,13].includes(i))];
-function Route({ d, hue, moving, both }: { d: string; hue: string; moving: boolean; both?: boolean }) {
+const exchanges = VC_STEPS.flatMap((step, index) => step.map ? [{ ...step.map, d: routes[index]!, naming: step.naming }] : []);
+
+function Route({ d, hue, moving, both, tip = 'vc-tip' }: { d: string; hue: string; moving: boolean; both?: boolean; tip?: string }) {
+  const arrow = `url(#${tip})`;
   return <g>
     <path d={d} fill="none" stroke={hue} strokeWidth="13" strokeOpacity=".13"/>
-    <path d={d} fill="none" stroke={hue} strokeWidth="3.5" markerStart={both ? 'url(#vc-tip)' : undefined} markerEnd="url(#vc-tip)"/>
+    <path d={d} fill="none" stroke={hue} strokeWidth="3.5" markerStart={both ? arrow : undefined} markerEnd={arrow}/>
     {moving && <g className="vc-traveller" style={{offsetPath: `path('${d}')`}}>
       <circle r="15" fill={hue} opacity=".32"/>
       <rect x="-9" y="-7" width="18" height="14" rx="3" fill="#132235" stroke={hue} strokeWidth="2"/>
@@ -230,20 +242,25 @@ function Route({ d, hue, moving, both }: { d: string; hue: string; moving: boole
   </g>;
 }
 
-// In the print view, label each route directly so the graphic also reads without the player.
-const printRoutes = [
-  [0, 300, 114, 'Code', true],
-  [2, 300, 318, 'Two VCs', true],
-  [5, 600, 318, 'Sign', true],
-  [6, 600, 532, 'Witness', false],
-  [8, 329, 490, 'Store', false],
-  [9, 490, 246, 'Name credential', false],
-  [12, 519, 453, 'Membership proof', false],
-] as const;
+function IssuerKey() {
+  return <g transform="translate(925 463)">
+    <rect width="249" height="184" rx="15" fill="#0b1c31" stroke="#3a5675"/>
+    <g fontFamily={MONO} fontSize="15" fontWeight="600" letterSpacing="1.2">
+      <text x="22" y="31" fill={brass}>AP1 CONNECT</text>
+      <text x="22" y="133" fill={violet}>COMMONS NAMING</text>
+    </g>
+    <path d="M22 103H226" stroke="#3a5675"/>
+    <g fontSize="18" fontWeight="600" fill="#e1eefa">
+      <text x="22" y="59">Estate Member</text>
+      <text x="22" y="85">Email Verified</text>
+      <text x="22" y="161">Name Registered</text>
+    </g>
+  </g>;
+}
 
 export function CredentialJourney({ index, moving = false, closeUp = false }: { index: number; moving?: boolean; closeUp?: boolean }) {
   const step = VC_STEPS[index];
-  const hue = step?.example ? violet : brass;
+  const hue = step?.naming ? violet : brass;
   const width = closeUp ? 540 : 1200, height = closeUp ? 230 : 666;
   const active = (site: Site) => !step || site === step.from || site === step.to;
   const path = closeUp ? 'M 214 126 H 316' : routes[index];
@@ -251,7 +268,7 @@ export function CredentialJourney({ index, moving = false, closeUp = false }: { 
   return (
     <svg viewBox={`0 0 ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" role="img" style={{width:'100%',height:'auto',display:'block',fontFamily:FONT}}>
       <title>{step ? `${vcLabel(step.from)} to ${vcLabel(step.to)}. ${step.packet}. ${step.detail}` :
-        'The AP1 credential map. From Home and the mailbox check to the personal agent, Connect issuer, signing service, public status and personal vault. Commons and an outside verifier use separate routes.'}</title>
+        'AP1 Connect issues Estate Member and Email Verified. The federation observer confirms publication of public status. AP Commons naming issues Name Registered separately. The personal agent verifies and stores each credential.'}</title>
       <defs>
         <radialGradient id="vc-sky"><stop stopColor="#152e49"/><stop offset="1" stopColor="#081629"/></radialGradient>
         <radialGradient id="vc-light"><stop stopColor={hue} stopOpacity=".28"/><stop offset="1" stopColor={hue} stopOpacity="0"/></radialGradient>
@@ -262,19 +279,25 @@ export function CredentialJourney({ index, moving = false, closeUp = false }: { 
         <marker id="vc-tip" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto-start-reverse">
           <path d="M0 0L5 2.5L0 5L1.5 2.5Z" fill={hue}/>
         </marker>
+        <marker id="vc-name-tip" markerWidth="5" markerHeight="5" refX="3.5" refY="2.5" orient="auto-start-reverse">
+          <path d="M0 0L5 2.5L0 5L1.5 2.5Z" fill={violet}/>
+        </marker>
       </defs>
       <style>{`@keyframes vc-run {from{offset-distance:0%} to{offset-distance:100%}} .vc-traveller{animation:vc-run 2.35s ease-in-out infinite} @media(prefers-reduced-motion:reduce){.vc-traveller{display:none}}`}</style>
       <rect width={width} height={height} fill="url(#vc-sky)"/>
       <rect width={width} height={height} fill="url(#vc-grid)"/>
       {!closeUp && <>
-        {roads.map((d,i) => <g key={i}>
-          <path d={d} fill="none" stroke="#091328" strokeWidth="11"/>
-          <path d={d} fill="none" stroke="#507090" strokeOpacity={step ? .53 : .88} strokeWidth="2" strokeDasharray="6 6"/>
-        </g>)}
-        {!step && printRoutes.map(([i,x,y,label,both]) => <g key={i}>
-          <Route d={routes[i]!} hue={brass} moving={false} both={both}/>
-          <text x={x} y={y+5} stroke="#081629" strokeWidth="9" strokeLinejoin="round" paintOrder="stroke" fill={brass} fontSize="16" fontWeight="600" textAnchor="middle">{label}</text>
-        </g>)}
+        <IssuerKey/>
+        {exchanges.map(({ d, x, y, label, both, naming }) => {
+          const color = naming ? violet : brass;
+          return step ? <g key={label}>
+            <path d={d} fill="none" stroke="#091328" strokeWidth="11"/>
+            <path d={d} fill="none" stroke="#507090" strokeOpacity=".53" strokeWidth="2" strokeDasharray="6 6"/>
+          </g> : <g key={label}>
+            <Route d={d} hue={color} moving={false} both={!!both} tip={naming ? 'vc-name-tip' : 'vc-tip'}/>
+            <text x={x} y={y+5} stroke="#081629" strokeWidth="9" strokeLinejoin="round" paintOrder="stroke" fill={color} fontSize="16" fontWeight="600" textAnchor="middle">{label}</text>
+          </g>;
+        })}
       </>}
       {visibleSites.map((s,i) => <Plot key={s} site={s} active={active(s)} x={closeUp ? (i ? 420 : 120) : sites[s][0]} y={closeUp ? 126 : sites[s][1]}/>)}
       {path && <Route key={index} d={path} hue={hue} moving={moving}/>}

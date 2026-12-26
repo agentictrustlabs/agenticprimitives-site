@@ -26,7 +26,7 @@ const AUTHORED: readonly Writing[] = [
     slug: 'how-verifiable-credentials-travel',
     title: 'How verifiable credentials travel',
     description:
-      'One email code starts two credentials. Follow them from AP1 Home to a personal vault, see who signs a .me name, then try four ways a library can check a membership claim.',
+      'Follow one email sign-in through AP1 Home. See how the estate issues Estate Member and Email Verified, how AP Commons confirms a .me name, and what the personal agent checks before saving each credential.',
     kind: 'essay',
     date: '2026-12-26',
     file: 'how-verifiable-credentials-travel.md',

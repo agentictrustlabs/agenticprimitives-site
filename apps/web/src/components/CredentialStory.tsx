@@ -8,12 +8,19 @@ const LAST = VC_STEPS.length - 1;
 const number = (n: number) => String(n).padStart(2, '0');
 const controls = 'inline-flex h-11 items-center justify-center gap-1.5 rounded-lg border border-white/20 px-3 text-sm font-semibold hover:bg-white/10 disabled:opacity-40';
 
-// Explicit cases keep the illustrative verifier separate from any application or live wallet.
+// Compare Home's three cards under different conditions, independently of the playback position.
+const cards = ['Estate Member', 'Email Verified', 'Name Registered'] as const;
 const cases = [
-  ['Current', 'Membership verified', 'The holder answered the challenge. The issuer is trusted and the VC is current. The library can now apply its access policy.'],
-  ['Copied file', 'Holder unconfirmed', 'The issuer signature checks out, but the presenter has not answered the library’s challenge with the holder’s key.'],
-  ['Revoked', 'Membership refused', 'The signature still checks out. A current revocation entry ends reliance on the credential.'],
-  ['Status offline', 'Decision deferred', 'The library has no sufficiently fresh status information. It cannot treat yesterday’s check as a current result.'],
+  { label: 'All current', states: ['Issued', 'Issued', 'Issued'],
+    detail: 'Maya’s agent holds all three credentials. Each passed its latest check.' },
+  { label: 'No fresh receipt', states: ['Issued', 'Needs action', 'Issued'],
+    detail: 'Maya’s first mailbox receipt expired before issuance started. She can choose Verify my email. Her membership and name checks still pass.' },
+  { label: 'Waiting for status', states: ['Being issued…', 'Being issued…', 'Issued'],
+    detail: 'AP1 signed both credentials and needs fresh confirmation of its public status lists before delivery. Home checks again automatically. The name has its own issuer.' },
+  { label: 'Name unconfirmed', states: ['Issued', 'Issued', 'Needs action'],
+    detail: 'Maya owns the name, but the naming issuer could not confirm the registration evidence. She can check the existing name again without buying it twice.' },
+  { label: 'Membership revoked', states: ['Revoked', 'Issued', 'Issued'],
+    detail: 'Maya’s vault still holds the signed membership credential. AP1’s revocation list makes it unusable. The other two credentials have their own status entries.' },
 ] as const;
 
 export function CredentialStory() {
@@ -24,6 +31,7 @@ export function CredentialStory() {
   const [scenario, setScenario] = useState(0);
   const player = useRef<HTMLDivElement>(null);
   const step = VC_STEPS[index]!;
+  const outcome = cases[scenario]!;
   const active = playing && visible;
   const ms = Math.max(8500, step.detail.split(' ').length * 330);
   const select = (n: number) => { setPlaying(false); setIndex(n); };
@@ -68,7 +76,7 @@ export function CredentialStory() {
           e.preventDefault();
         }}>
         <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-          <span className="font-mono text-xs tracking-wider text-brass">{step.example ? 'EXAMPLE EXCHANGE' : 'AP1 HOME'} &nbsp; / &nbsp; {number(index+1)} OF {VC_STEPS.length}</span>
+          <span className="font-mono text-xs tracking-wider text-brass">{step.naming ? '.ME NAME' : 'AP1 HOME'} &nbsp; / &nbsp; {number(index+1)} OF {VC_STEPS.length}</span>
           <a className="inline-flex items-center gap-2 py-1 text-sm text-slate-200 hover:text-white" href="/writing/credential-journey.png" target="_blank" rel="noreferrer"><Maximize2 size={15}/>Full map</a>
         </div>
         <CredentialJourney index={index} moving={active} closeUp={small}/>
@@ -94,19 +102,26 @@ export function CredentialStory() {
         {VC_STEPS.map((s,i) => <li key={s.title}>
           <button type="button" onClick={() => { select(i); showMap(); }} aria-current={index === i ? 'step' : undefined}
             className={`flex h-full min-h-11 w-full items-baseline gap-2 rounded-md border px-2.5 py-2.5 text-left text-[13px] font-semibold hover:bg-white/10 ${index === i ? 'border-brass bg-white/10 text-white' : 'border-white/10 text-slate-300'}`}>
-            <span className={`font-mono text-[11px] ${s.example ? 'text-violet-300' : 'text-brass'}`}>{number(i+1)}</span>{s.title}
+            <span className={`font-mono text-[11px] ${s.naming ? 'text-violet-300' : 'text-brass'}`}>{number(i+1)}</span>{s.title}
           </button>
         </li>)}
       </ol>
-      <figcaption className="border-t border-white/15 bg-ink-2 px-4 py-5 sm:px-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <strong className="mr-2 text-base">Try the library’s check</strong>
-          <div role="group" aria-label="Illustrative verification outcomes" className="flex flex-wrap gap-2">
-            {cases.map(([label], i) => <button key={label} type="button" aria-pressed={scenario === i} onClick={() => {select(LAST);setScenario(i);}}
-              className={`${controls} ${scenario === i ? 'border-teal-300 bg-teal-300/10 text-teal-200' : 'text-slate-200'}`}>{label}</button>)}
-          </div>
+      <figcaption id="credential-outcomes" className="scroll-mt-28 border-t border-white/15 bg-ink-2 px-4 py-5 sm:px-6">
+        <strong className="text-base">What would Home show?</strong>
+        <div className="mt-1 text-[15px] leading-relaxed text-slate-300">Assume Maya has requested all three credentials. Change one condition to compare her cards.</div>
+        <div role="group" aria-label="Compare credential checks" className="mt-3 flex flex-wrap gap-2">
+          {cases.map(({ label }, i) => <button key={label} type="button" aria-pressed={scenario === i} onClick={() => { setPlaying(false); setScenario(i); }}
+            className={`${controls} ${scenario === i ? 'border-teal-300 bg-teal-300/10 text-teal-200' : 'text-slate-200'}`}>{label}</button>)}
         </div>
-        <div className="mt-3 text-[15px] leading-relaxed text-slate-200" aria-live="polite"><strong className="text-white">{cases[scenario]![1]}. </strong>{cases[scenario]![2]}</div>
+        <div aria-live="polite" aria-atomic="true">
+          <div className="mt-4 grid gap-2 sm:grid-cols-3">
+            {outcome.states.map((state, i) => <div key={cards[i]} className="rounded-lg border border-white/15 bg-ink px-4 py-3">
+              <div className="text-sm font-medium text-slate-200">{cards[i]}</div>
+              <div className={`mt-1 font-semibold ${state === 'Issued' ? 'text-teal-300' : state === 'Revoked' ? 'text-red-300' : 'text-brass'}`}>{state}</div>
+            </div>)}
+          </div>
+          <div className="mt-3 text-[15px] leading-relaxed text-slate-200">{outcome.detail}</div>
+        </div>
       </figcaption>
     </figure>
   );
