@@ -5,9 +5,15 @@ import { CheckCircle2, LockKeyhole } from 'lucide-react';
 import s from './TrustDecision.module.css';
 
 const presentations = {
-  account: ['Named account VP', 'Meridian’s account, its journal appointment and a fresh account signature.'],
+  account: [
+    'Proof of appointment (VP)',
+    'Meridian’s identity, the journal’s appointment and a response signed for this request.',
+  ],
   sd: ['SD-JWT disclosure', 'The signed training level of 3. The issuer’s signature can link repeated visits.'],
-  bbs: ['BBS derived proof', 'The disclosed training level of 3 in a fresh proof. The account stays hidden.'],
+  bbs: [
+    'BBS derived proof',
+    'The disclosed training level of 3 in a fresh proof. The reviewer’s identity stays hidden.',
+  ],
   anon: ['AnonCreds', 'A proof that training is at least level 2, bound to the holder’s secret.'],
   open: ['OpenAC', 'A proof that the training rule passed, bound to this request and a compatible device key.'],
 } as const;
@@ -44,10 +50,10 @@ export function TrustDecision() {
         return 'This disclosure reveals the exact level. The screening policy allows only the threshold result.';
     } else {
       if (proof !== 'account')
-        return 'Training evidence alone cannot identify the appointed account. Request the named account VP.';
-      if (!running) return 'No active workload can exercise the grant. The appointment can still be valid.';
+        return 'Training evidence alone cannot identify the appointed reviewer. Request proof of appointment (VP).';
+      if (!running) return 'Citation checking is paused. The appointment can still be valid.';
       if (!grant)
-        return 'The appointment checks out. The owner must also authorize this workload to read manuscript 17.';
+        return 'The appointment checks out. The owner must also authorize this checker to read manuscript 17.';
     }
     return null;
   }
@@ -107,11 +113,11 @@ export function TrustDecision() {
           <>
             <label>
               <input type="checkbox" checked={running} onChange={(e) => setRunning(e.target.checked)} />
-              Workload active
+              Citation checker connected
             </label>
             <label>
               <input type="checkbox" checked={grant} onChange={(e) => setGrant(e.target.checked)} />
-              Owner grants this workload one read
+              Owner grants this checker one read
             </label>
           </>
         )}
@@ -133,7 +139,7 @@ export function TrustDecision() {
       </div>
       <figcaption>
         Illustrative policy only. It assumes compatible proof software, valid cryptography and a separate source of
-        status evidence. No wallet is contacted.
+        status evidence. No personal records are accessed.
       </figcaption>
     </figure>
   );

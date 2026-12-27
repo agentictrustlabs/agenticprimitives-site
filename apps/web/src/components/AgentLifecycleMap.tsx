@@ -7,7 +7,7 @@ const actors = {
   registry: 'Registry',
   issuer: 'Journal',
   verifier: 'Verifier',
-  service: 'Workload',
+  service: 'Citation checker',
 };
 export type Actor = keyof typeof actors;
 export function actorName(key: Actor, invited: boolean) {
@@ -309,7 +309,7 @@ export function AgentLifecycleMap({
   const locations = small ? portrait : positions;
   const live = phase === 4;
   const states = {
-    agent: 'Same account',
+    agent: 'Vault available',
     profile: phase >= 3 ? 'Editor authorized' : phase ? 'Declared' : 'Draft',
     registry: invited
       ? live
@@ -324,7 +324,7 @@ export function AgentLifecycleMap({
         : 'Unlisted',
     issuer: phase >= 2 ? 'VC issued' : 'Issuer',
     verifier: phase >= 2 ? 'VP checked' : 'Requester',
-    service: live ? 'A2A live' : phase === 5 ? 'Paused' : 'No endpoint',
+    service: live ? 'Connected' : phase === 5 ? 'Paused' : 'Not connected',
   };
   const drawings = {
     agent: <Vault />,

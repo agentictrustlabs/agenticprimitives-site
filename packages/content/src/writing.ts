@@ -28,7 +28,7 @@ const AUTHORED: readonly Writing[] = [
     slug: 'the-agent-before-the-workload',
     title: 'The agent before the workload',
     description:
-      'Give an agent an identity, credentials and delegated authority before it has a server. Then see what AIMS, a web DID and a live A2A endpoint add.',
+      'An agent can hold credentials in its vault and delegate authority before you connect a new service. See what changes when you add one.',
     kind: 'essay',
     date: '2026-12-27',
     file: 'the-agent-before-the-workload.md',

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { StudyCompare, StudyMatch, StudyPlayer, type StudyData } from '@/components/InterfaceStudy';
 import { Mermaid } from '@/components/Mermaid';
 import { TownStory } from '@/components/TownStory';
+import { PersonVault } from '@/components/PersonVault';
 import { TrustDecision } from '@/components/TrustDecision';
 import { AgentLifecycle } from '@/components/AgentLifecycle';
 import { CredentialStory } from '@/components/CredentialStory';
@@ -42,12 +43,24 @@ function inline(text: string): ReactNode[] {
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 
 export function Markdown({ source, stackTables = false }: { source: string; stackTables?: boolean }) {
-  const blocks = source.replace(/\r\n/g, '\n').split(/\n{2,}/);
+  // Keep a summary and its Markdown body together. Only render the two known elements, never raw HTML.
+  const blocks = source.replace(/\r\n/g, '\n')
+    .split(/(^<details>\n[\s\S]*?^<\/details>$)/m)
+    .flatMap((section, index) => index % 2 ? [section] : section.split(/\n{2,}/));
   return (
     <div className="prose-ap max-w-none">
       {blocks.map((raw, i) => {
         const b = raw.trim();
         if (!b) return null;
+        const details = b.match(/^<details>\n<summary>(.+)<\/summary>\n([\s\S]+)\n<\/details>$/);
+        if (details) {
+          return (
+            <details key={i} className="my-6 rounded-xl border border-line bg-cream px-5">
+              <summary className="cursor-pointer py-4 font-semibold text-navy">{details[1]}</summary>
+              <Markdown source={details[2]!.trim()} stackTables={stackTables} />
+            </details>
+          );
+        }
         if (b === '---') return <hr key={i} className="my-10 border-line" />;
         // A Markdown image linked to its own local asset opens at full resolution.
         const expandable = b.match(/^\[!\[([^\]]*)\]\((\/(?!\/)[^)]+)\)\]\(\2\)$/);
@@ -97,6 +110,7 @@ export function Markdown({ source, stackTables = false }: { source: string; stac
             // The player is drawn on the dark panel the example pages use, and breaks out of the prose column so the
             // picture can be read.
             const opts = Object.fromEntries(code.split('\n').map((l) => l.split(':').map((x) => x.trim())).filter((kv) => kv[0]).map(([k, ...v]) => [k, v.join(':')]));
+            if (opts.scene === 'person-vault') return <PersonVault key={i} />;
             if (opts.scene === 'agent-trust') return <TrustDecision key={i} />;
             if (opts.scene === 'before-workload') return <AgentLifecycle key={i} />;
             if (opts.scene === 'credentials') return <CredentialStory key={i} />;

@@ -7,42 +7,45 @@ import s from './AgentLifecycle.module.css';
 
 const phases = [
   {
-    name: 'Account',
+    name: 'Identity',
     focus: 'agent',
-    heading: 'Give Meridian a stable identity',
-    caption: 'The steward can use a wallet to act for the account. Meridian has no public endpoint.',
+    heading: 'Meridian already has an identity and a vault',
+    caption:
+      'Maya signs in to Home by email or a supported social account. As Meridian’s custodian, she can manage its profile before anyone connects a citation checker.',
   },
   {
-    name: 'Capabilities',
+    name: 'Profile',
     focus: 'profile',
     heading: 'Publish the intended work',
-    caption: 'Directories can find Meridian by its declared capability. They cannot send it a live task yet.',
+    caption: 'A publisher can find Meridian in a directory. Its listing says citation checking is planned.',
   },
   {
-    name: 'VC and VP',
+    name: 'Proof',
     focus: 'verifier',
     heading: 'Prove an appointment',
-    caption: 'The journal issues a VC. A second journal checks a fresh VP, with no agent servers running.',
+    caption:
+      'The journal issues an appointment credential (VC). Maya approves a fresh presentation (VP) for a second journal. The checker is still disconnected.',
   },
   {
     name: 'Delegate',
     focus: 'profile',
-    heading: 'Authorize an editor before deployment',
+    heading: 'Let Jules update the profile',
     caption:
-      'Meridian lets an editor update the public profile. The grant expires March 31 and excludes manuscript access.',
+      'Maya gives Jules permission to edit the public profile. The permission expires March 31 and excludes manuscript access.',
   },
   {
-    name: 'Go live',
+    name: 'Connect',
     focus: 'service',
-    heading: 'Connect a running service',
+    heading: 'Connect the citation checker',
     caption:
-      'Enroll the workload’s key and publish the A2A card. The service may query the catalog. It still needs a separate grant to read a manuscript.',
+      'Citation checking is now available. Maya lets the new service query the catalog. Reading a manuscript still requires permission from its owner.',
   },
   {
     name: 'Pause',
     focus: 'agent',
-    heading: 'Take the service offline',
-    caption: 'The workload loses its grant. Meridian keeps its account and can still prove a current appointment.',
+    heading: 'Pause citation checking',
+    caption:
+      'The checker loses its permission. Meridian keeps its identity and vault. Maya can still present its appointment, and Jules can still maintain the profile.',
   },
 ] as const;
 
@@ -50,27 +53,27 @@ const invitedStages: Record<number, { heading: string; caption: string }> = {
   0: {
     heading: 'Keep the agent unlisted',
     caption:
-      'Meridian is a label in the editors’ private records. The account needs no public name, directory entry or web DID.',
+      'Maya manages Meridian in Home. Its records stay in its vault and its name stays private. It needs no public directory entry or website.',
   },
   1: {
     heading: 'Invite a second journal',
     caption:
-      'Share a private profile and a recipient-bound discovery grant. There is no service route to return yet.',
+      'Maya shares the profile and gives one publisher permission to look up a future service address. Citation checking is still unavailable.',
   },
   3: {
     heading: 'Delegate one task to an editor',
     caption:
-      'The editor can update the private profile through March 31. The other journal’s invitation gives it no editing rights.',
+      'Jules can update the private profile through March 31. The other journal’s invitation gives it no editing rights.',
   },
   4: {
     heading: 'Resolve a private route',
     caption:
-      'The invited journal proves control of its account and checks the signed service record. It can find the A2A route. It still needs permission to act.',
+      'An invited journal can now find the citation checker using a signed service record. The service checks permission separately for every request.',
   },
   5: {
     heading: 'Withdraw the private route',
     caption:
-      'A cached URL gives no access. The agent keeps its credentials, and an authorized peer can look up a replacement when available.',
+      'A saved address gives no access. Meridian’s vault stays available, and invited partners can look up the replacement when it is ready.',
   },
 };
 
@@ -80,22 +83,22 @@ function detail(key: Actor, step: number, invited: boolean) {
     delegated = step >= 3,
     live = step === 4,
     paused = step === 5;
-  const id = 'did:pkh:eip155:10:0x2222222222222222222222222222222222222222';
   switch (key) {
     case 'agent':
       return {
         title: 'Meridian',
         subtitle: 'Identity and custody',
-        value: id,
+        value: 'Managed by Maya in Home',
         description: paused
-          ? 'The old workload can no longer act. A steward can still present the saved appointment from an authorized wallet.'
-          : 'The journal creates a separate Smart Agent for its reviewer. Custody rules decide who can sign. The vault keeps its records through a change of server.',
-        check: 'Check the full chain and address, then verify control under the account’s current rules.',
+          ? 'Maya can still present Meridian’s appointment. Only the citation checker lost its permission. The shared vault service keeps running.'
+          : 'Maya manages Meridian and her own person agent. Each has its own identity and private vault. The journal’s appointment belongs to Meridian.',
+        check: 'Home checks who signed in, then verifies that this sign-in is authorized to manage Meridian.',
         rows: [
-          ['Account', 'OP Mainnet · 0x22…22'],
-          ['Reviewer VC', appointed ? 'In the vault' : 'None yet'],
+          ['Custodian', 'Maya'],
+          ['Private vault', 'Available'],
+          ['Appointment', appointed ? 'In the vault' : 'None yet'],
           ['Editor grant', delegated ? 'Profile only' : 'None'],
-          ['Workload grant', live ? 'Catalog only' : paused ? 'Withdrawn' : 'None'],
+          ['Checker access', live ? 'Catalog only' : paused ? 'Withdrawn' : 'None'],
         ],
       };
     case 'profile':
@@ -104,7 +107,7 @@ function detail(key: Actor, step: number, invited: boolean) {
         subtitle: 'Owner declaration',
         value: 'journal:checkCitations',
         description: delegated
-          ? 'An editor may change the description from an authorized wallet. The editor cannot transfer custody, read papers or pass the permission to another agent.'
+          ? 'Jules can update the description after signing in. This permission excludes changing who manages Meridian, reading manuscripts or giving another editor access.'
           : listed
             ? 'The approved profile says Meridian can match references against the journal catalog. The profile can travel independently of an A2A card.'
             : 'The editors are drafting the job description. They can define inputs, outputs and scope before choosing any software.',
@@ -128,14 +131,14 @@ function detail(key: Actor, step: number, invited: boolean) {
                 ? 'Private invitation'
                 : 'No public name',
           subtitle: 'Invitation only',
-          value: listed ? 'Second journal · discovery only' : 'Unlisted account',
+          value: listed ? 'Second journal · discovery only' : 'Unlisted agent',
           description: live
             ? 'The resolver selects a signed record for this recipient. The invited journal can refresh it after a move while its discovery grant remains valid.'
             : paused
               ? 'The service has stopped and the old key has lost authority. A remembered address confers no permission.'
               : listed
-                ? 'The invitation identifies Meridian’s account, the recipient and where to check for updates. The profile is shared directly. There is no live A2A address yet.'
-                : 'The account exists without a public name. The editors can give selected partners a private way to locate it later.',
+                ? 'The invitation identifies Meridian and its intended recipient. It tells the recipient where to check for a citation service later.'
+                : 'Meridian exists without a public name. The editors can give selected partners a private way to locate it later.',
           check: live
             ? 'Check the target account, publisher, audience, sequence, expiry and endpoint proof. Check task permission separately.'
             : 'Check the recipient and signed grant before returning any record. Finding a route never grants a task.',
@@ -148,15 +151,15 @@ function detail(key: Actor, step: number, invited: boolean) {
         };
       return {
         title: 'Public listing',
-        subtitle: 'AP name and ERC-8004',
+        subtitle: 'Public discovery',
         value: listed ? 'meridian.svc' : 'No registration yet',
         description: listed
-          ? 'The AP name points to the approved profile. An external adapter can publish its digest in an ERC-8004 registration. Each directory has its own record.'
-          : 'Registration is optional. The account already exists and can hold credentials without a listing.',
-        check: 'Verify the owner, name epoch and current account binding. A registration can change hands.',
+          ? 'The public name points to the approved profile. Another directory can list the same capability. Each directory keeps its own record.'
+          : 'Registration is optional. Meridian can already hold credentials in its vault without a listing.',
+        check: 'Check that Meridian still controls this listing. A registration can change hands.',
         rows: [
-          ['Profile hash', listed ? 'Published' : 'Absent'],
-          ['A2A service', live ? 'Listed' : 'Absent'],
+          ['Profile', listed ? 'Published' : 'Absent'],
+          ['Checker route', live ? 'Listed' : 'Absent'],
           ['Directory', live ? 'Available' : listed ? 'Declared only' : 'Unlisted'],
         ],
       };
@@ -166,11 +169,11 @@ function detail(key: Actor, step: number, invited: boolean) {
         subtitle: 'Credential issuer',
         value: 'ApprovedReviewerCredential',
         description: appointed
-          ? 'The journal’s own account signed an appointment naming Meridian. Meridian holds the original VC. The board keeps the evidence behind its decision.'
-          : 'The board can appoint the account before testing a deployment. Its statement concerns the reviewer’s standing with the journal.',
+          ? 'The journal signed an appointment identifying Meridian. The original credential stays in Meridian’s vault. The board keeps the evidence behind its decision.'
+          : 'The board can appoint Meridian before the citation checker is connected. The appointment confirms Meridian’s role with this journal.',
         check: 'Verify historical issuer authority and current trust, suspension and revocation.',
         rows: [
-          ['Issuer', 'Journal account'],
+          ['Issuer', 'Journal'],
           ['Subject', 'Meridian'],
           ['Appointment', appointed ? 'Current' : 'Pending'],
         ],
@@ -181,30 +184,30 @@ function detail(key: Actor, step: number, invited: boolean) {
         subtitle: 'Presentation verifier',
         value: appointed ? 'VC + fresh VP' : 'Request pending',
         description: appointed
-          ? 'The verifier sends a one-use challenge. Meridian’s wallet signs a presentation for this audience. The verifier checks both proofs using shared chain state.'
+          ? 'Maya reviews who is asking and approves sharing. The publisher checks the journal’s credential and Meridian’s fresh reply. It gets no access to the vault.'
           : 'A second editor wants evidence of Meridian’s appointment. The profile alone can only tell the editor what the owner claims.',
         check:
-          'Match the nonce, audience, expiry and holder. Reject a replay. A valid presentation gives no manuscript access.',
+          'Check who replied, who the reply was intended for and whether it is fresh. Refuse a used reply.',
         rows: [
           ['Appointment', appointed ? 'Verified' : 'No evidence'],
           ['Challenge', appointed ? 'Consumed' : 'Not sent'],
-          ['Agent server', 'Unneeded'],
+          ['Checker required', 'No'],
         ],
       };
     case 'service':
       return {
-        title: live ? 'A2A service' : paused ? 'Service paused' : 'No workload yet',
-        subtitle: 'Optional execution',
+        title: live ? 'Citation checking' : paused ? 'Checker paused' : 'No checker yet',
+        subtitle: 'Execution resource',
         value: live
           ? invited
             ? 'Private A2A · no public DID document'
-            : 'did:web:meridian.example'
-          : 'No active interface',
+            : 'Public A2A · optional web identity'
+          : 'Vault still available',
         description: live
-          ? 'The AIMS model gives the caller a workload identity. A binding connects its key to Meridian. The Agent Card advertises A2A and the framework can reach the catalog via MCP.'
+          ? 'The checker proves it serves Meridian and can query the catalog. An Agent Card tells partners how to reach the service. The vault runs separately.'
           : paused
             ? 'The old route is withdrawn and its delegate has lost access. A replacement must pass testing and receive its own grant.'
-            : 'There is no process listening for tasks. The future service can use an approved subset of the profile once its tools and permissions are tested.',
+            : 'Meridian’s identity and vault already work. A future citation checker will need its own permission to reach the catalog.',
         check: live
           ? 'Check the account binding, signed card and live route. Enforce the actual grant at the document service.'
           : 'A missing route prevents dispatch. It says nothing about ownership or credential validity.',
@@ -284,7 +287,7 @@ export function AgentLifecycle() {
       <div className={s.top}>
         <span className={s.eyebrow}>
           <i />
-          {phase < 4 ? 'Before deployment' : phase === 4 ? 'Workload live' : 'Workload offline'}
+          {phase < 4 ? 'Agent active' : phase === 4 ? 'Checker connected' : 'Checker paused'}
         </span>
         <div className={s.transport}>
           <button
@@ -356,7 +359,7 @@ export function AgentLifecycle() {
         <div className={s.diagram} ref={map}>
           <AgentLifecycleMap invited={invited} phase={phase} focus={focus} inspect={inspect} small={small} />
           <div className={s.legend}>
-            <span>Account</span>
+            <span>Identity</span>
             <span>Discovery</span>
             <span>Evidence</span>
             <span>Execution</span>
@@ -406,8 +409,8 @@ export function AgentLifecycle() {
         )}
       </div>
       <figcaption>
-        Illustrative account and discovery records. Select a building to inspect it. The account-only proof flow is
-        a proposal.
+        Select a building to inspect it. Meridian and its vault stay active at every step. The credential exchange
+        without a web issuer is a proposal.
       </figcaption>
     </figure>
   );
