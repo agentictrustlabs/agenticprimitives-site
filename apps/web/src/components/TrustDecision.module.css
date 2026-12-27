@@ -1,0 +1,132 @@
+.figure {
+  background: #0c1b30;
+  color: #f4f9ff;
+  margin: 28px 0;
+  scroll-margin-top: 110px;
+  padding: clamp(16px, 3vw, 26px);
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.caption {
+  color: #86ded2;
+  font-weight: 650;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.125em;
+}
+.modes,
+.controls,
+.checks {
+  display: grid;
+  gap: 9px 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.modes {
+  margin: 14px 0 18px;
+  background: #060f1c;
+  padding: 5px;
+  gap: 4px;
+  border-radius: 12px;
+}
+.modes button {
+  color: #c6d6e8;
+  font-weight: 600;
+  padding: 10px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.modes button:hover {
+  background: #163149;
+}
+.modes button[aria-pressed='true'] {
+  background: #f4c778;
+  color: #122338;
+}
+.figure :is(button, select, input):focus-visible {
+  outline: 3px solid #84f4df;
+  outline-offset: 1px;
+}
+.controls label {
+  color: #bccde1;
+  font-size: 14px;
+}
+.controls select {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #47617f;
+  border-radius: 8px;
+  color: white;
+  background: #132a44;
+  font-size: 16px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+.checks {
+  margin: 18px 0;
+  font-size: 14px;
+}
+.checks label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+}
+.checks input {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #8be0d5;
+}
+.disclosure {
+  border-top: 1px solid #28415f;
+  padding: 15px 0;
+  color: #d1deed;
+}
+.disclosure b {
+  display: block;
+  color: white;
+  margin-bottom: 3px;
+}
+.result {
+  display: flex;
+  gap: 13px;
+  background: #123938;
+  color: #b4f4e6;
+  border: 1px solid #287c75;
+  border-radius: 12px;
+  padding: 15px;
+}
+.result svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.result strong {
+  display: block;
+  font-size: 19px;
+  color: inherit;
+  margin-bottom: 3px;
+}
+.result[data-blocked='true'] {
+  color: #ffdbad;
+  border-color: #9b7042;
+  background: #3b2a23;
+}
+.figure figcaption {
+  font-size: 13px;
+  color: #b7cbe1;
+  margin-top: 14px;
+}
+@media (max-width: 620px) {
+  .modes {
+    font-size: 14px;
+  }
+  .controls,
+  .checks {
+    grid-template-columns: 1fr;
+  }
+  .checks label {
+    min-height: 28px;
+  }
+}

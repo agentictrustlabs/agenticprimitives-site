@@ -15,6 +15,8 @@ export interface Writing {
   cover?: string;
   /** A map in the index and social preview. The article contains the interactive version. */
   map?: string;
+  mapAnchor?: string;
+  stackTables?: boolean;
   linkedin?: string;
   /** Kept on the site and in the sitemap, reachable by its link, but not listed on /writing. */
   unlisted?: boolean;
@@ -22,6 +24,18 @@ export interface Writing {
 
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
+  {
+    slug: 'the-agent-before-the-workload',
+    title: 'The agent before the workload',
+    description:
+      'Give an agent an identity, credentials and delegated authority before it has a server. Then see what AIMS, a web DID and a live A2A endpoint add.',
+    kind: 'essay',
+    date: '2026-12-27',
+    file: 'the-agent-before-the-workload.md',
+    map: '/writing/agent-before-workload.png',
+    mapAnchor: 'agent-lifecycle',
+    stackTables: true,
+  },
   {
     slug: 'how-verifiable-credentials-travel',
     title: 'How verifiable credentials travel',

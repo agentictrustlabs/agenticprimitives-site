@@ -82,7 +82,7 @@ export default async function Essay({ params }: { params: Promise<{ slug: string
           <img src={w.cover} alt="" className="w-full rounded-2xl border border-line" />
         )}
         <div className={w.cover ? 'mt-10' : ''}>
-          <Markdown source={body} />
+          <Markdown source={body} stackTables={w.stackTables} />
         </div>
         {KIT_MAP[w.slug] && (
           <aside className="mt-12 rounded-xl border border-line bg-cream p-6" aria-label="In the kit">

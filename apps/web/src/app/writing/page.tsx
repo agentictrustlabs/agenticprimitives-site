@@ -32,7 +32,7 @@ export default function WritingIndex() {
         <div className="grid gap-6">
           {ESSAYS.map((w) => w.map ? (
             <article key={w.slug} className="grid items-center overflow-hidden rounded-2xl bg-ink text-white md:grid-cols-2">
-              <Link href={`/writing/${w.slug}#credential-journey`} aria-label={`Play the walkthrough for ${w.title}`}>
+              <Link href={`/writing/${w.slug}#${w.mapAnchor ?? 'credential-journey'}`} aria-label={`Play the walkthrough for ${w.title}`}>
                 <img src={w.map} alt="" className="w-full" />
               </Link>
               <div className="p-6 md:p-8">

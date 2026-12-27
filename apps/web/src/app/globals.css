@@ -131,3 +131,19 @@ body { @apply bg-paper text-ink antialiased; font-feature-settings: 'cv11', 'ss0
 
 /* Numbered marker */
 .num-mark { @apply font-mono text-[11px] font-semibold tracking-[0.18em] text-slate-400; }
+
+/* Keep the column labels alongside each value in long comparisons on phones. */
+@media (max-width: 680px) {
+  .prose-ap table[data-stack] {
+    display: block;
+    overflow-wrap: anywhere;
+    thead { @apply sr-only; }
+    tbody, tr, td { display: block; }
+    tr { padding-bottom: 8px; }
+    td:first-child { @apply bg-cream font-semibold text-navy; }
+    td:not(:first-child)::before {
+      content: attr(data-label);
+      @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+    }
+  }
+}

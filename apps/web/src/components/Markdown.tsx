@@ -4,6 +4,8 @@ import type { ReactNode } from 'react';
 import { StudyCompare, StudyMatch, StudyPlayer, type StudyData } from '@/components/InterfaceStudy';
 import { Mermaid } from '@/components/Mermaid';
 import { TownStory } from '@/components/TownStory';
+import { TrustDecision } from '@/components/TrustDecision';
+import { AgentLifecycle } from '@/components/AgentLifecycle';
 import { CredentialStory } from '@/components/CredentialStory';
 import { CredentialTiming } from '@/components/CredentialTiming';
 
@@ -39,7 +41,7 @@ function inline(text: string): ReactNode[] {
 
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 
-export function Markdown({ source }: { source: string }) {
+export function Markdown({ source, stackTables = false }: { source: string; stackTables?: boolean }) {
   const blocks = source.replace(/\r\n/g, '\n').split(/\n{2,}/);
   return (
     <div className="prose-ap max-w-none">
@@ -95,6 +97,8 @@ export function Markdown({ source }: { source: string }) {
             // The player is drawn on the dark panel the example pages use, and breaks out of the prose column so the
             // picture can be read.
             const opts = Object.fromEntries(code.split('\n').map((l) => l.split(':').map((x) => x.trim())).filter((kv) => kv[0]).map(([k, ...v]) => [k, v.join(':')]));
+            if (opts.scene === 'agent-trust') return <TrustDecision key={i} />;
+            if (opts.scene === 'before-workload') return <AgentLifecycle key={i} />;
             if (opts.scene === 'credentials') return <CredentialStory key={i} />;
             if (opts.scene === 'credential-timing') return <CredentialTiming key={i} />;
             const scene = (opts.scene ?? 'street') as 'street' | 'day' | 'message' | 'scripture' | 'translation' | 'radar';
@@ -125,7 +129,7 @@ export function Markdown({ source }: { source: string }) {
           const hasHead = head.some((c) => c);
           return (
             <div key={i} className="my-6 overflow-x-auto rounded-lg border border-line">
-              <table className="w-full border-collapse text-left text-[14px] leading-relaxed text-slate-700">
+              <table data-stack={stackTables && hasHead || undefined} className="w-full border-collapse text-left text-[14px] leading-relaxed text-slate-700">
                 {hasHead && (
                   <thead className="bg-cream">
                     <tr>{head.map((c, j) => <th key={j} className="border-b border-line px-3 py-2 align-top text-xs font-semibold uppercase tracking-wider text-slate-500">{inline(c)}</th>)}</tr>
@@ -134,7 +138,7 @@ export function Markdown({ source }: { source: string }) {
                 <tbody>
                   {body.map((r, j) => (
                     <tr key={j} className="border-b border-line last:border-b-0 align-top">
-                      {r.map((c, k) => <td key={k} className={`px-3 py-2 ${k === 0 && !hasHead ? 'whitespace-nowrap font-semibold text-navy' : ''}`}>{inline(c)}</td>)}
+                      {r.map((c, k) => <td key={k} data-label={stackTables ? head[k] : undefined} className={`px-3 py-2 ${k === 0 && !hasHead ? 'whitespace-nowrap font-semibold text-navy' : ''}`}>{inline(c)}</td>)}
                     </tr>
                   ))}
                 </tbody>
