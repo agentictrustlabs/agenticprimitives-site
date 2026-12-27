@@ -1,5 +1,4 @@
-// One isometric town for issuance and another for the example exchange. The article, mobile
-// close-ups and both printable maps use the same sites, routes and scenes.
+// The walkthrough, mobile close-ups and printable maps share the same sites and routes.
 import type { ReactNode } from 'react';
 import { Box, Tree, PAL, shade, type IsoTone } from './iso-town';
 import { Agent, Person } from './member-message';
@@ -16,9 +15,16 @@ export const vcPlaces: Record<VcScene, Partial<Record<VcSite, Place>>> = {
     name: [322,506,violet,'AP Commons naming'], local: [600,506,sea,'Personal agent'], watch: [872,506,blue],
     registry: [470,634,violet], status: [730,634,brass],
   },
+  claim: {
+    home: [470,128,sea], ticket: [730,128,brass,'AP1'],
+    vault: [322,250,sea], agent: [600,250,sea], pay: [872,250,brass,'Estate pays'],
+    local: [322,378,sea,'Personal agent'], name: [600,378,violet,'AP Commons naming'], town: [872,378,blue],
+    status: [322,506,violet,'AP Commons naming'], relay: [872,506,blue],
+    registry: [600,596,violet,'AP Commons'],
+  },
   verify: {
     vault: [470,128,sea], maya: [730,128,sea],
-    agent: [322,250,sea], app: [600,250,rose,'Example requester'], policy: [872,250,rose,'App decision'],
+    agent: [322,250,sea], app: [600,250,rose,'Requester'], policy: [872,250,rose,'App decision'],
     vp: [322,378,violet,'Holder proof'], vc: [600,378,brass,'Issuer signature'], trust: [872,378,blue,'Issuer authority'],
     memberCheck: [322,506,brass,'Estate Member'], emailCheck: [600,506,brass,'Email Verified'], nameCheck: [872,506,violet,'Name Registered'],
     status: [470,634,blue], registry: [730,634,violet],
@@ -47,6 +53,19 @@ const streets: Record<VcScene, PathSpec[]> = {
     ['agent','vault','M 265 377 H 184','Save',224,354],
     ['agent','name','M 274 404 Q 227 445 255 482','Name VC',200,442],
     ['registry','name','M 407 613 Q 223 588 249 530','Owner',356,607],
+  ],
+  claim: [
+    ['home','ticket','M 549 123 H 650','Preview',600,100],
+    ['ticket','agent','M 661 149 Q 625 173 612 199','Ticket',594,167],
+    ['agent','pay','M 679 248 H 790','Payment',734,225],
+    ['agent','town','M 668 274 L 801 351','Declare + pay',788,310],
+    ['town','relay','M 938 397 Q 991 440 937 486','Message',1014,440],
+    ['relay','registry','M 798 527 Q 741 568 679 582','Claim',724,528],
+    ['registry','name','M 539 568 C 418 504 451 435 535 400','Ownership',447,489],
+    ['agent','name','M 665 273 C 712 293 714 331 665 357','Name VC',645,311],
+    ['agent','local','M 532 274 L 393 351','Verify',441,295],
+    ['status','local','M 249 483 Q 203 435 250 399','Lists',194,436],
+    ['agent','vault','M 521 247 H 401','Save',461,224],
   ],
   verify: [
     ['agent','app','M 400 250 H 520','Request',460,226],
@@ -211,6 +230,26 @@ function Model({ kind }: { kind: VcSite }): ReactNode {
         <path d="M8 9H56M9 18H24V29H9ZM31 19H53M31 26H45" stroke={rose} strokeWidth="3" fill="none"/>
       </g>
     </>;
+    case 'ticket':
+    case 'pay': return <>
+      <Building tone="amber" roof={kind==='ticket'?'gable':'dome'} h={44}/>
+      {kind==='ticket' ? <g transform="translate(-2 -54) skewY(12)">
+        <rect x="-32" y="-24" width="64" height="36" rx="7" fill="#412c12" stroke={brass} strokeWidth="3"/>
+        <text x="0" y="1" fill="white" fontSize="21" fontWeight="bold" textAnchor="middle">.me</text>
+      </g> : <g transform="translate(0 -59) skewY(-14)">
+        <circle r="23" fill="#996019" stroke={brass} strokeWidth="4"/>
+        <path d="M-10 12L0 -13L10 12M-6 3H6" fill="none" stroke="white" strokeWidth="4"/>
+      </g>}
+      <g transform="translate(29 -12) scale(.55)"><Seal x={0} y={0}/></g>
+    </>;
+    case 'relay': return <>
+      <Building tone="navy" h={16} roof="slab" windows={false}/>
+      <g transform="skewY(-14)" stroke={blue} strokeWidth="6" fill="none">
+        <path d="M-34 -33V-78M34 -21V-66M-50 -26L-34 -74Q0 -10 34 -62L50 -14"/>
+        <path d="M-51 -26L51 -14" stroke="#dae8fa" strokeWidth="9"/>
+        <path d="M-19 -26V-48M0 -22V-39M19 -19V-41" strokeWidth="3"/>
+      </g>
+    </>;
     case 'policy': return <>
       <Building tone="rose" roof="gable" h={36} />
       <g transform="translate(0 -52)"><path d="M-32 15V-22H32V15" stroke={rose} strokeWidth="6" fill="none"/>
@@ -335,7 +374,7 @@ export function CredentialJourney({ scene='issue', step, trace, moving=false, cl
   const active = (s: VcSite) => picked ? picked===s : !step || s===step.from || s===step.to;
   const path = step && (closeUp ? {d:'M 215 119 H 316',reverse:false} : pathFor(scene,step));
   const traced = trace?.map(s=>pathFor(scene,s).d);
-  const title = scene==='issue' ? 'Issuance and storage' : 'Third-party verification · example';
+  const title = scene==='issue' ? 'Issuance and storage' : scene==='claim' ? 'Name registration and issuance' : 'Third-party verification';
   return <svg viewBox={closeUp?'0 0 540 230':'0 0 1200 828'} xmlns="http://www.w3.org/2000/svg"
     role={onInspect?'group':'img'} aria-label={title} style={{width:'100%',height:'auto',display:'block',fontFamily:FONT}}>
     <title>{step ? `${vcLabel(step.from)} to ${vcLabel(step.to)}. ${step.packet}. ${step.detail}` : title}</title>
@@ -364,10 +403,10 @@ export function CredentialJourney({ scene='issue', step, trace, moving=false, cl
     {closeUp ? <rect width="540" height="230" fill="#10263e"/> : <>
       <Landscape/>
       <g fontFamily={MONO} letterSpacing="1.4" fontSize="14" fill="#aac3dc">
-        <text x="24" y="32">{scene==='issue'?'AP1 HOME':'THIRD-PARTY EXAMPLE'}</text>
+        <text x="24" y="32">{scene==='issue'?'AP1 HOME':scene==='claim'?'AP COMMONS':'THIRD-PARTY VERIFICATION'}</text>
         <text x="1176" y="32" textAnchor="end">{step?'SELECT A BUILDING':'CREDENTIAL MAP'}</text>
       </g>
-      <text x="24" y="62" fontSize="23" fontWeight="680" fill="#f1f7ff">{picked?vcLabel(picked):step?.title??(scene==='issue'?'Issuance & storage':'Request & verification')}</text>
+      <text x="24" y="62" fontSize="23" fontWeight="680" fill="#f1f7ff">{picked?vcLabel(picked):step?.title??(scene==='issue'?'Issuance & storage':scene==='claim'?'Claim & issue':'Request & verification')}</text>
       {step && !picked && <g key={step.packet}>
         <text x="24" y="90" fill={hue} fontSize="17" fontWeight="600">{step.packet}</text>
       </g>}
@@ -377,7 +416,7 @@ export function CredentialJourney({ scene='issue', step, trace, moving=false, cl
           <path d={d} fill="none" stroke="#071427" strokeWidth="10"/>
           <path d={d} fill="none" stroke={!picked && traced?.includes(d)?'#7ac4ce':traced?'#395574':'#587fa0'} strokeWidth="2" strokeDasharray="5 5"/>
           {!step && <>
-            <Route d={d} color={color} both={['Request','Member VC','Receipt','Name VC','Sign'].includes(label) || b==='keys' || (a==='home' && b==='check') || (a==='maya' && b==='agent')}/>
+            <Route d={d} color={color} both={['Request','Member VC','Receipt','Name VC','Sign','Payment'].includes(label) || b==='keys' || (a==='home' && b==='check') || (a==='maya' && b==='agent')}/>
             <text x={x} y={y+5} stroke="#081629" strokeWidth="7" strokeLinejoin="round" paintOrder="stroke" fill={color} fontSize="14" fontWeight="650" textAnchor="middle">{label}</text>
           </>}
         </g>;

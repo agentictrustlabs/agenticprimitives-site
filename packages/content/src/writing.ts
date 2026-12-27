@@ -26,7 +26,7 @@ const AUTHORED: readonly Writing[] = [
     slug: 'how-verifiable-credentials-travel',
     title: 'How verifiable credentials travel',
     description:
-      'Explore the three issuer roles behind AP1 Home. Trace a credential into a personal vault, then try a third-party request for a signed credential or a holder’s presentation.',
+      'Trace the three issuer roles behind AP1 Home, compare measured times for all three credentials and see how Credential Check verifies two presentations in one exchange.',
     kind: 'essay',
     date: '2026-12-26',
     file: 'how-verifiable-credentials-travel.md',

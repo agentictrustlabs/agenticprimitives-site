@@ -25,14 +25,18 @@ const cases = [
     detail: 'AP1 signed both credentials and needs fresh confirmation of its public status lists before delivery. Home checks again automatically. The name has its own issuer.' },
   { label: 'Name unconfirmed', states: ['Issued', 'Issued', 'Needs action'],
     detail: 'Maya owns the name, but the naming issuer could not confirm the registration evidence. She can check the existing name again without buying it twice.' },
+  { label: 'Name status unavailable', states: ['Issued', 'Issued', 'Could not be checked'],
+    detail: 'Maya has a signed name credential. Without fresh naming status, her agent cannot confirm that it is usable. A verifier requiring both Member and Name cannot approve the pair.' },
   { label: 'Membership revoked', states: ['Revoked', 'Issued', 'Issued'],
     detail: 'Maya’s vault still holds the signed membership credential. AP1’s revocation list makes it unusable. The other two credentials have their own status entries.' },
 ] as const;
 
+type Focus = VcType | 'all' | 'pair';
+type View = 'issue' | 'verify';
 type Inspector = VcSite | 'list' | null;
 export function CredentialStory() {
-  const [scene,setScene] = useState<VcScene>('issue');
-  const [focus,setFocus] = useState<VcType|'all'>('all');
+  const [view,setView] = useState<View>('issue');
+  const [focus,setFocus] = useState<Focus>('all');
   const [format,setFormat] = useState<VcFormat>('VP');
   const [test,setTest] = useState<VcTest>('Current');
   const [index,setIndex] = useState(0);
@@ -49,10 +53,12 @@ export function CredentialStory() {
   const closeButton = useRef<HTMLButtonElement>(null);
   const trigger = useRef<Element|null>(null);
   const touched = useRef(false);
-  const issue = scene==='issue';
+  const issue = view==='issue';
   const kind = focus==='all'?'member':focus;
-  const steps = useMemo(()=>issue ? issuanceSteps(focus) : verificationSteps(kind,format,test),[issue,focus,kind,format,test]);
+  const label = kind==='pair' ? 'Member + name' : vcTypes[kind].label;
+  const steps = useMemo(()=>issue ? issuanceSteps(focus==='pair'?'all':focus) : verificationSteps(kind,format,test),[issue,focus,kind,format,test]);
   const step = steps[index]!;
+  const scene: VcScene = issue && step.kind==='name' ? 'claim' : view;
   const last = steps.length-1;
   const next = steps[index+1];
   const active = playing && visible && !inspect;
@@ -84,10 +90,11 @@ export function CredentialStory() {
     setPlaying(false);
     setIndex(i);
   };
-  const start = (view: VcScene, type: VcType|'all') => {
+  const start = (nextView: View, type: Focus) => {
     select(0);
-    setScene(view);
-    setFocus(view==='verify' && type==='all'?'member':type);
+    setView(nextView);
+    if (type==='pair') setFormat('VP');
+    setFocus(type);
     setTest('Current');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
     if(inspect) requestAnimationFrame(()=>player.current?.focus({preventScroll:true}));
@@ -100,10 +107,11 @@ export function CredentialStory() {
   };
 
   useEffect(()=>{
-    if (new URLSearchParams(window.location.search).get('view') === 'verify') {
-      setScene('verify');
-      setFocus('member');
-    }
+    const initial = new URLSearchParams(window.location.search).get('view');
+    if (initial === 'verify') {
+      setView('verify');
+      setFocus('pair');
+    } else if (initial === 'claim') setFocus('name');
     const narrow = window.matchMedia('(max-width: 760px)');
     const overlay = window.matchMedia('(max-width: 1050px)');
     const resize = () => {setSmall(narrow.matches);setModal(overlay.matches);};
@@ -185,16 +193,17 @@ export function CredentialStory() {
     }}>
     <div className={styles.head}>
       <div role="group" aria-label="Choose flow" className={styles.switcher}>
-        <button type="button" aria-pressed={issue} onClick={()=>start('issue','all')}>Issue &amp; store</button>
-        <button type="button" aria-pressed={!issue} onClick={()=>start('verify',kind)}>Request &amp; verify</button>
+        <button type="button" aria-pressed={scene==='issue'} onClick={()=>start('issue','all')}>Issue &amp; store</button>
+        <button type="button" aria-pressed={scene==='claim'} onClick={()=>start('issue','name')}>Claim a name</button>
+        <button type="button" aria-pressed={!issue} onClick={()=>start('verify','pair')}>Request &amp; verify</button>
       </div>
-      <select className={styles.select} aria-label="Credential" value={focus} onChange={e=>start(scene,e.target.value as VcType|'all')}>
-        {issue && <option value="all">All credentials</option>}
+      <select className={styles.select} aria-label="Credential" value={focus} onChange={e=>start(view,e.target.value as Focus)}>
+        {issue ? <option value="all">All credentials</option> : <option value="pair">Member + name</option>}
         {types.map(k=><option key={k} value={k}>{vcTypes[k].label}</option>)}
       </select>
       {!issue && <>
         <div role="group" aria-label="Request format" className={styles.switcher}>
-          {(['VC','VP'] as const).map(f=><button key={f} type="button" aria-pressed={format===f} onClick={()=>{setFormat(f);start('verify',kind);}}>{f==='VC'?'VC file':'VP proof'}</button>)}
+          {(['VC','VP'] as const).map(f=><button key={f} type="button" aria-pressed={format===f} onClick={()=>{setFormat(f);start('verify',f==='VC'&&kind==='pair'?'member':kind);}}>{f==='VC'?'VC file':'VP proof'}</button>)}
         </div>
         <select className={styles.select} aria-label="Verification scenario" value={test} onChange={e=>{
           const condition = e.target.value as VcTest;
@@ -211,7 +220,9 @@ export function CredentialStory() {
         </button>}
       </div>
     </div>
-    {!issue && <div className={styles.notice}><strong>Example exchange</strong> · {format==='VP'?'The holder responds to a fresh challenge.':'The holder shares a signed file.'} {format==='VC'&&kind==='member'?'Home provides the membership download.':'This simulates a third-party integration.'}</div>}
+    {!issue && <div className={styles.notice}>{kind==='pair'
+      ? <><strong>Credential Check</strong> · A simulation of AP1’s two-credential request. One response carries two presentations.</>
+      : <><strong>Single-credential example</strong> · {format==='VC'&&kind==='member'?'Home supports the membership download.':'This illustrates another verifier’s policy.'} Choose Member + name for the AP1 exchange.</>}</div>}
     <div className={styles.stage}>
       <div className="min-w-0" ref={player} tabIndex={0} role="group" aria-label="Use arrow keys to step and space to play or pause">
         <div ref={map} className={small && overview ? styles.pan : undefined}>
@@ -234,7 +245,7 @@ export function CredentialStory() {
         </div>
       </div>
       {(!inspect || modal) && <div className={styles.caption} aria-live="polite" aria-atomic="true" data-result={step.result}>
-        <div className={styles.eyebrow}>{issue ? (step.kind ? vcTypes[step.kind].label : 'AP1 Home') : format+' · '+vcTypes[kind].label} &nbsp; / &nbsp; {number(index+1)} of {steps.length}</div>
+        <div className={styles.eyebrow}>{issue ? (step.kind ? vcTypes[step.kind].label : 'AP1 Home') : format+' · '+label} &nbsp; / &nbsp; {number(index+1)} of {steps.length}</div>
         <div className={styles.narrative} key={scene+step.title}>
           <h3>{step.title}</h3>
           <div className={styles.exchange}>
@@ -268,7 +279,7 @@ export function CredentialStory() {
       <button type="button" className={styles.smallButton} onClick={()=>select(index===last?0:last)}>
         {index===last?'Back to the request':'See the result'} <ArrowRight size={15}/>
       </button>
-      <span className="ml-3 text-slate-300">{test} · {format} · {vcTypes[kind].label}</span>
+      <span className="ml-3 text-slate-300">{test} · {format} · {label}</span>
     </div>}
   </figure>;
 }
