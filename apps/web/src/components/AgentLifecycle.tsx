@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw, X } from 'lucide-react';
-import { actorName, AgentLifecycleMap, type Actor } from './AgentLifecycleMap';
+import { actorName, AgentLifecycleMap, matcherState, type Actor } from './AgentLifecycleMap';
 import s from './AgentLifecycle.module.css';
 
 const phases = [
@@ -25,7 +25,7 @@ const phases = [
     focus: 'verifier',
     heading: 'Prove who approved the service',
     caption:
-      'Procurement issues an Approved Invoice Processor credential (VC). Maya approves a fresh presentation (VP) for the accounts payable portal. The matcher is still disconnected.',
+      'Procurement signs an approval for this service. Maya shares a fresh proof with accounts payable, which can check it before Northstar picks a matcher.',
   },
   {
     name: 'Delegate',
@@ -47,6 +47,13 @@ const phases = [
     heading: 'Pause invoice matching',
     caption:
       'The matcher loses access. The service keeps its identity and vault. Maya can still present its credential, and Jules can still edit the profile until March 31.',
+  },
+  {
+    name: 'Replace',
+    focus: 'service',
+    heading: 'New software, same invoice service',
+    caption:
+      'Northstar tests the replacement, grants it a fresh lookup of order 42 and updates the listing. Procurement’s approval stays with the agent. The new matcher still needs permission to read invoice 17.',
   },
 ] as const;
 
@@ -74,32 +81,38 @@ const invitedStages: Record<number, { heading: string; caption: string }> = {
   5: {
     heading: 'Withdraw the private route',
     caption:
-      'The old address no longer works. The agent keeps its identity and vault. The invited team can look up a replacement once it is ready.',
+      'Northstar withdraws the route and revokes the old matcher’s access. A saved address gives no permission to read invoices. The invitation still lets the team look up a replacement.',
+  },
+  6: {
+    heading: 'Same invitation, new matcher',
+    caption:
+      'Accounts payable uses its existing invitation to find the replacement. Northstar has tested the new program and authorized a fresh lookup of order 42. Reading invoice 17 still needs the owner’s permission.',
   },
 };
 
 function detail(key: Actor, step: number, invited: boolean) {
   const listed = step >= 1,
     approved = step >= 2,
-    delegated = step >= 3,
-    live = step === 4,
-    paused = step === 5;
+    delegated = step >= 3;
+  const { live, paused, replacement } = matcherState(step);
   switch (key) {
     case 'agent':
       return {
         title: 'Invoice Processing Service',
         subtitle: 'Service agent',
         value: 'Managed by Maya in Home',
-        description: paused
-          ? 'The matcher has stopped. The shared vault service still runs, so Maya can present the saved approval to accounts payable.'
-          : 'Northstar’s organization agent, Maya’s person agent and the invoice service each have their own identity. The service holds its credentials in its own vault.',
+        description: replacement
+          ? 'The service keeps its approval and decision history. Maya can share a new proof of that same approval. The previous program’s access remains withdrawn.'
+          : paused
+            ? 'The matcher has stopped. The shared vault service still runs, so Maya can present the saved approval to accounts payable.'
+            : 'Northstar’s organization agent, Maya’s person agent and the invoice service each have their own identity. The service holds its credentials in its own vault.',
         check: 'Home verifies Maya’s sign-in and checks that she can manage this service as its custodian.',
         rows: [
           ['Custodian', 'Maya'],
           ['Private vault', 'Available'],
           ['Approval', approved ? 'In the vault' : 'None yet'],
           ['Jules’s access', delegated ? 'Profile only' : 'None'],
-          ['Matcher access', live ? 'Order 42 only' : paused ? 'Withdrawn' : 'None'],
+          ['Matcher access', replacement ? 'New · order 42 only' : live ? 'Order 42 only' : paused ? 'Withdrawn' : 'None'],
         ],
       };
     case 'profile':
@@ -146,7 +159,7 @@ function detail(key: Actor, step: number, invited: boolean) {
           rows: [
             ['Public listing', 'None'],
             ['Lookup rights', listed ? 'Accounts payable' : 'None'],
-            ['Service route', live ? 'Privately resolved' : paused ? 'Withdrawn' : 'None yet'],
+            ['Service route', replacement ? 'New private route' : live ? 'Privately resolved' : paused ? 'Withdrawn' : 'None yet'],
             ['Invoice access', 'None'],
           ],
         };
@@ -161,7 +174,7 @@ function detail(key: Actor, step: number, invited: boolean) {
           'Verify that Northstar’s invoice service still controls this listing. A registration can change hands.',
         rows: [
           ['Profile', listed ? 'Published' : 'Absent'],
-          ['Matcher route', live ? 'Listed' : 'Absent'],
+          ['Matcher route', replacement ? 'Updated' : live ? 'Listed' : 'Absent'],
           ['Directory', live ? 'Available' : listed ? 'Declared only' : 'Unlisted'],
         ],
       };
@@ -185,7 +198,7 @@ function detail(key: Actor, step: number, invited: boolean) {
       return {
         title: 'Accounts payable portal',
         subtitle: 'Presentation verifier',
-        value: approved ? 'VC + fresh VP' : 'Request pending',
+        value: approved ? 'Approval and fresh proof' : 'Request pending',
         description: approved
           ? 'Maya approves sharing. The portal checks procurement’s credential and the service agent’s fresh reply. The portal gets no access to the vault.'
           : 'The portal asks whether procurement approved this agent to process invoices. A profile describes what the service offers but cannot establish approval.',
@@ -199,23 +212,26 @@ function detail(key: Actor, step: number, invited: boolean) {
       };
     case 'service':
       return {
-        title: live ? 'Invoice matcher' : paused ? 'Matcher paused' : 'No matcher yet',
+        title: replacement ? 'Replacement matcher' : live ? 'Invoice matcher' : paused ? 'Matcher paused' : 'No matcher yet',
         subtitle: 'Matching software',
         value: live
           ? invited
             ? 'Private A2A · no public DID document'
             : 'Public A2A · optional web identity'
           : 'Vault still available',
-        description: live
-          ? 'Purchase order 42 lists 10 chairs. If the owner allows one read of invoice 17, the matcher can flag that the supplier billed for 12. It cannot pay the invoice.'
-          : paused
-            ? 'The old matcher has lost access. A replacement must prove it serves the same agent and obtain its own permissions.'
-            : 'The service agent’s identity and vault already work. The matcher will need permission to compare invoices with orders.',
+        description: replacement
+          ? 'The new program caught the two extra chairs in a sample test. It can look up order 42 under its own grant. It cannot reuse an earlier invoice permission.'
+          : live
+            ? 'Purchase order 42 lists 10 chairs. If the owner allows one read of invoice 17, the matcher can flag that the supplier billed for 12. It cannot pay the invoice.'
+            : paused
+              ? 'The old matcher has lost access. A replacement must prove it serves the same agent and obtain its own permissions.'
+              : 'The service agent’s identity and vault already work. The matcher will need permission to compare invoices with orders.',
         check: live
           ? 'Verify that the software represents the service agent. Enforce the order and invoice permissions separately.'
           : 'Stopping the matcher leaves the agent’s credentials and vault available.',
         rows: [
-          ['Order 42', live ? 'Read allowed' : paused ? 'Withdrawn' : 'No access'],
+          ...(replacement ? [['Old matcher', 'Access withdrawn']] : []),
+          ['Order 42', replacement ? 'New grant' : live ? 'Read allowed' : paused ? 'Withdrawn' : 'No access'],
           ['Invoice 17', live ? 'Grant needed' : 'No access'],
           ['Payment', 'Never authorized'],
           ['Agent Card', live ? (invited ? 'Shared privately' : 'Published') : paused ? 'Withdrawn' : 'Absent'],
@@ -236,6 +252,7 @@ export function AgentLifecycle() {
   const map = useRef<HTMLDivElement>(null);
   const current = (invited && invitedStages[phase]) || phases[phase]!;
   const item = detail(focus, phase, invited);
+  const { live, paused, replacement } = matcherState(phase);
 
   function select(n: number) {
     setDialog(false);
@@ -291,7 +308,12 @@ export function AgentLifecycle() {
       <div className={s.top}>
         <span className={s.eyebrow}>
           <i />
-          {phase < 4 ? 'Agent active' : phase === 4 ? 'Matcher connected' : 'Matcher paused'}
+          <span>
+            Agent active
+            <span className={s.matcherStatus}>
+              {replacement ? 'New matcher' : live ? 'Matcher connected' : paused ? 'Matcher paused' : 'No matcher yet'}
+            </span>
+          </span>
         </span>
         <div className={s.transport}>
           <button
@@ -413,8 +435,8 @@ export function AgentLifecycle() {
         )}
       </div>
       <figcaption>
-        Select a building to inspect it. The invoice service agent and its vault stay active at every step. The
-        credential exchange without a web issuer is a proposal.
+        Select a building to inspect it. In this simulation, the invoice service keeps its identity and vault
+        through all seven stages. Each matcher needs a separate grant.
       </figcaption>
     </figure>
   );

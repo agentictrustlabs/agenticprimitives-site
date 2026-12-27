@@ -1,73 +1,24 @@
-# The agent before the workload
+# One agent, even as the software changes
 
-**Northstar ordered 10 office chairs. Its warehouse received 10. The supplier billed for 12.** Which service should catch the difference? Who gave it permission to read the invoice?
+**Northstar ordered 10 office chairs. Its warehouse received 10. The supplier billed for 12.** Who catches the extra two before the bill gets paid?
 
-Northstar, a fictional company, creates an **Invoice Processing Service**. This **service agent** has one job. It compares invoices with purchase orders and flags differences for a person to review. It has no authority to pay suppliers.
+At Northstar, a fictional company, that job belongs to its **Invoice Processing Service**. Procurement can approve the service today, even if the company takes another month to choose the software that will compare invoices with purchase orders.
 
-Maya manages the service for Northstar. She signs in to AP1 Home using email or a supported social account. As the service’s **custodian**, she can describe its job, show accounts payable that procurement approved it and let a colleague update its profile. She can do all of that before Northstar chooses the software that will compare the numbers.
+Maya is the service’s **custodian**. She signs in with email or a supported social account, describes the job and invites accounts payable to check procurement’s approval. When Northstar picks a program, Maya connects it to the service. If the company changes vendors, she can withdraw the old program’s access and authorize its replacement.
 
-**“Go live” applies to a specific capability.** Invoice matching goes live when Northstar connects and authorizes the matching software. The service agent already has an identity, a vault and a record of who may act for it.
+## One seamless agent lifecycle
 
-[Follow a credential into the vault](#how-ap1-saves-a-credential-today) · [Explore the interactive model](#agent-lifecycle) · [Compare private discovery](#who-else-supports-discovery-by-invitation) · [Compare invoice matching](#how-existing-products-handle-that-mismatch) · [Compare identity providers](#who-else-connects-web2-and-web3-identity) · [Try a trust decision](#agent-trust)
+A **service agent** represents Northstar’s Invoice Processing Service. The **workload** is the software that does the matching. Agentic Primitives (AP) is designed so the agent keeps its private vault, relationships, current approvals and decision history through each change of software. Each program needs its own permission to act.
 
-## How AP1 saves a credential today
-
-Start with Maya’s own **person agent**. When she signs in to AP1 Home with a code sent to her inbox, her agent can receive an **Email Verified** credential. A social sign-in alone does not establish that recent mailbox check.
-
-This part of the example follows the current AP1 Home flow. Maya’s email credential belongs in her personal vault. The invoice service has a separate vault for its own credentials.
-
-```story
-scene: person-vault
-```
-
-There are three separate questions here.
-
-| Question | How AP1 answers it |
-| --- | --- |
-| Who holds the credential? | Maya’s person agent. The signed credential resides in that agent’s private vault. |
-| What software saves it? | Home reaches AP1’s shared agent runtime. It verifies the credential and accesses the vault under a grant limited to the permitted records and operations. |
-| Must Maya publish a personal web identity? | No. Home already knows where to send the request. AP1 Connect uses its own web identity as issuer. Maya’s agent can hold the credential without publishing one. |
-
-**An A2A endpoint is an address for sending requests.** A web DID (`did:web`) identifies a party through a web domain. An Agent Card describes a service, what it offers and where to reach it. Maya can use AP1’s shared service without publishing a personal web DID, Agent Card or A2A endpoint.
-
-<details>
-<summary>Which parts of AP1 use A2A and MCP?</summary>
-
-For Estate Member and Email Verified, Home sends a request to `/connect/estate-credentials`. Home forwards it to `/session/estate-membership` on the same shared runtime that serves Home’s `/a2a/` routes. The runtime handles the request for the signed-in person’s agent. It uses a scoped grant to reach the vault through the Model Context Protocol (MCP).
-
-These are AP1 session routes. Their location alone does not make every call a standard Agent2Agent (A2A) protocol message. The vault operation needs an authorized route and running infrastructure. It does not look up a personal DID document or Agent Card to locate the vault.
-
-Today the issuer has a `did:web` identity. The person’s agent can use an account-based identifier for the holder proof. If the shared runtime is unavailable, Home cannot fetch the stored copy through this path. The credential can remain in the vault.
-
-</details>
-
-## What changes when you connect a resource?
-
-Think of what Northstar keeps when it changes software vendors. The company still needs its invoice service, its procurement approval and a record of who manages it. Northstar can replace the program that reads two documents and compares them.
-
-| Part of the example | What it does |
-| --- | --- |
-| Northstar · organization agent | Represents the company that owns the service. Procurement approves the service on the company’s behalf. |
-| Maya · person agent | Represents the person authorized to manage the service. Her sign-in lets Home check her permissions. |
-| Invoice Processing Service · service agent | Holds the service’s identity, profile, credentials and delegations. |
-| Accounts payable portal · application | Asks for proof of approval and sends requests to the service. |
-| Invoice matcher · workload | Runs the comparison. It must have permission to read the records it needs. |
-
-A **resource** is something the agent can use under permission. A vault stores its credentials. A purchasing system supplies purchase order 42. A document service controls access to invoice 17. Shared software already handles the vault. The invoice matcher can be connected later.
-
-**Other products also separate identity from running software.** [Microsoft Azure](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) lets a team create a user-assigned managed identity separately and attach it to one or more resources. [Google Cloud IAM](https://docs.cloud.google.com/iam/docs/service-account-overview) lets a team create a service account, grant it permissions and [attach it to a resource](https://docs.cloud.google.com/iam/docs/attach-service-accounts) that runs the application.
-
-**What AP brings together** is the identity of the service, its private records, verifiable approvals, delegation and discovery. They share one foundation, the AP substrate. When Northstar replaces the matcher, the new program must prove which agent it serves and obtain permission for its work. Northstar can keep the service’s existing identity and valid approvals.
-
-The model illustrates this design, including a proposed credential exchange without a web issuer. [How verifiable credentials travel](/writing/how-verifiable-credentials-travel) describes today’s AP1 Home exchange.
-
-Choose **Public listing** or **Invitation only**. Select a component, then connect and pause the invoice matcher. Watch what happens to the service’s vault and to the software’s access.
+**Try the handover.** Choose **Public listing** or **Invitation only**. Select **Proof** to see what accounts payable can verify before a matcher exists. Then try **Connect**, **Pause** and **Replace**. Select the invoice service and the matcher at each step to compare their permissions.
 
 ```story
 scene: before-workload
 ```
 
-[Agent identity](#what-exists-on-the-first-day) · [Private discovery](#how-do-you-find-an-agent-with-no-name) · [Public capabilities](#how-do-you-advertise-a-capability-before-it-can-run) · [VC and VP](#a-credential-exchange-with-no-web-did) · [Delegation](#who-can-act-before-the-matcher-is-connected) · [AIMS and web protocols](#what-the-workload-adds) · [Competitors](#who-else-connects-web2-and-web3-identity) · [Privacy](#how-little-can-the-verifier-learn) · [Trust decision](#how-the-evidence-becomes-an-agentic-trust-context)
+Northstar illustrates the design. [AP1 Home today](#how-ap1-saves-a-credential-today) shows the working sign-in and vault flow. The option for every party to exchange proof without a website is still a proposal.
+
+[Private discovery](#how-do-you-find-an-agent-with-no-name) · [Credentials and presentations](#how-the-service-proves-its-approval) · [Delegation](#who-can-act-before-the-matcher-is-connected) · [Running software](#what-the-workload-adds) · [Compare products](#how-other-products-support-the-agent-lifecycle) · [Try a trust decision](#agent-trust)
 
 ## What exists on the first day
 
@@ -80,9 +31,9 @@ scene: before-workload
 If Maya goes on leave, Northstar can appoint another custodian through its custody process. The replacement signs in with their own credentials. The service keeps its identity, vault and valid approvals. That continuity is what we mean by **persistent agent identity**.
 
 <details>
-<summary>How AP keeps the agent’s identity separate from sign-in</summary>
+<summary>Implementation note · How the agent keeps its identity when custodians change</summary>
 
-AP gives each Smart Agent an [ERC-4337 smart account](https://eips.ethereum.org/EIPS/eip-4337). For an enrolled email or social sign-in, a shared custody service manages a signing key. Home checks that the agent’s account recognizes the key before accepting a custodian action. Maya can approve a change without handling keys, entering an account address or choosing a network.
+AP uses Web3 infrastructure to give each agent an [ERC-4337 smart account](https://eips.ethereum.org/EIPS/eip-4337). For an enrolled email or social sign-in, a shared custody service manages a signing key. Home checks that the agent’s account recognizes the key before accepting a custodian action. Maya can approve a change without handling keys, entering an account address or choosing a network.
 
 The agent’s permanent reference combines a network and an account address. [CAIP-10](https://chainagnostic.org/CAIPs/caip-10) identifies that pair. The [did:pkh method](https://github.com/w3c-ccg/did-pkh/blob/main/did-pkh-method-draft.md) expresses it as a decentralized identifier (DID) for a credential. These two illustrative strings refer to the same agent on OP Mainnet.
 
@@ -92,6 +43,49 @@ did:pkh:eip155:10:0x2222222222222222222222222222222222222222
 ```
 
 The account defines who can authorize an action and how custody can change. The identifier stays the same through an authorized handover. In the proposed exchange, each party uses `did:pkh` without a separate controller registry. Other systems may use `did:ethr` and record controller or delegate changes in an [Ethereum registry](https://eips.ethereum.org/EIPS/eip-1056).
+
+</details>
+
+## What changes when you connect a resource?
+
+A **resource** is something the agent can use with permission. Shared services already handle sign-in, requests and vault access. The new resource is a program that can match invoices. When Northstar says matching has gone live, it means that specific capability is available.
+
+| Part of the example | What it does |
+| --- | --- |
+| Northstar · organization agent | Represents the company that owns the service. Procurement approves the service on the company’s behalf. |
+| Maya · person agent | Represents the person authorized to manage the service. Her sign-in lets Home check her permissions. |
+| Invoice Processing Service · service agent | Holds the service’s identity, profile, credentials and delegations. |
+| Accounts payable portal · application | Asks for proof of approval and sends requests to the service. |
+| Invoice matcher · workload | Runs the comparison. It must have permission to read the records it needs. |
+
+## How AP1 saves a credential today
+
+Maya’s **person agent** shows how a vault works before there is any invoice software. When she signs in to AP1 Home with a code sent to her inbox, her agent can receive an **Email Verified** credential. A social sign-in alone does not establish that recent mailbox check.
+
+This part of the example follows the current AP1 Home flow. Maya’s email credential belongs in her personal vault. The invoice service has a separate vault for its own credentials.
+
+```story
+scene: person-vault
+```
+
+| Question | How AP1 answers it |
+| --- | --- |
+| Who holds the credential? | Maya’s person agent. The signed credential resides in that agent’s private vault. |
+| What software saves it? | Home reaches AP1’s shared agent runtime. It verifies the credential and accesses the vault under a grant limited to the permitted records and operations. |
+| Must Maya publish a personal web identity? | No. Home already knows where to send the request. AP1 Connect uses its own web identity as issuer. Maya’s agent can hold the credential without publishing one. |
+
+This route requires AP1’s shared services. Maya can use it without running her own server. [How verifiable credentials travel](/writing/how-verifiable-credentials-travel) follows the credential from issuer to verifier.
+
+<details>
+<summary>Which parts of AP1 use A2A and MCP?</summary>
+
+**An A2A endpoint is an address for sending requests.** A web DID (`did:web`) identifies a party through a web domain. An Agent Card describes a service, what it offers and where to reach it. Maya can use AP1’s shared service without publishing a personal web DID, Agent Card or A2A endpoint.
+
+For Estate Member and Email Verified, Home sends a request to `/connect/estate-credentials`. Home forwards it to `/session/estate-membership` on the same shared runtime that serves Home’s `/a2a/` routes. The runtime handles the request for the signed-in person’s agent. It uses a scoped grant to reach the vault through the Model Context Protocol (MCP).
+
+These are AP1 session routes. Their location alone does not make every call a standard Agent2Agent (A2A) protocol message. The vault operation needs an authorized route and running infrastructure. It does not look up a personal DID document or Agent Card to locate the vault.
+
+Today the issuer has a `did:web` identity. The person’s agent can use an account-based identifier for the holder proof. If the shared runtime is unavailable, Home cannot fetch the stored copy through this path. The credential can remain in the vault.
 
 </details>
 
@@ -136,26 +130,15 @@ A stable capability identifier helps other teams find the same kind of work. Her
 
 AP can publish capability IDs in `atl:capabilities`. For a registered name such as `invoices.svc`, the fields `metadataUri` and `metadataHash` locate and authenticate a copy of the approved profile. Verify the owner, registration period and matching content hash. Leave the endpoint and Agent Card fields absent until the matcher can accept requests.
 
-The [ERC-8004 proposal](https://eips.ethereum.org/EIPS/eip-8004) also supports a registration file with no A2A or MCP service. An external registry adapter could publish a reference to the approved profile and its digest. We would mark the listing inactive until launch. Showing a planned capability separately from an available service is our proposed directory policy.
+The [ERC-8004 proposal](https://eips.ethereum.org/EIPS/eip-8004) also supports a registration file with no A2A or MCP service. An external registry adapter could publish a reference to the approved profile and its digest. We would mark invoice matching as planned until it can accept requests. Showing a planned capability separately from an available service is our proposed directory policy.
 
 A registration can change hands. Check the registry, registration ID, current owner and signed link to the invoice service. The name alone cannot establish procurement approval.
 
 </details>
 
-## How can accounts payable check the service?
+## How the service proves its approval
 
-| Question | Evidence | What it establishes |
-| --- | --- | --- |
-| What does the service offer? | Approved profile | Northstar intends it to match invoices with purchase orders. |
-| Who approved it? | A credential issued by procurement | This agent is an approved invoice processor. |
-| Can this software do the job? | A test with sample documents | The connected version detects a known quantity difference. |
-| May it read invoice 17? | An active grant from the invoice owner | The designated matcher may read this specific invoice under the grant’s terms. |
-
-A software change calls for another test. The service’s approval can remain valid if it covers the agent independently of the software.
-
-## A credential exchange with no web DID
-
-The accounts payable portal asks, “Has procurement approved this service?” Maya can answer before a matcher is installed. In the proposed exchange the participants can verify the proof without publishing an agent website.
+The accounts payable portal asks, “Has procurement approved this service?” Maya can answer before a matcher is installed. In this proposed exchange, the participants can verify the proof without publishing an agent website.
 
 1. **Procurement issues a credential.** Its signed statement identifies Northstar’s Invoice Processing Service as an approved processor. This verifiable credential (VC) stays in the service agent’s vault.
 2. **The portal requests proof.** It specifies the fact it needs, the intended recipient, a deadline and a one-time challenge.
@@ -183,13 +166,21 @@ The strict acceptance test goes beyond ordinary Home sign-in. Remove all agent-s
 
 ## Who can act before the matcher is connected?
 
-Maya lets her colleague Jules edit the service profile through March 31. That limited permission is a **delegation**. It excludes reading invoices, paying suppliers and passing the permission to someone else. Each time Jules submits an edit, the profile service checks who is asking and whether the grant still covers the change.
+Maya lets her colleague Jules edit the service profile through March 31. This **delegation** names who may act for the service. Its **caveats** limit what Jules can do and for how long. Jules can edit the description, cannot read invoices or pay suppliers, and cannot pass the permission on.
 
-The procurement credential answers who approved the service. The delegation answers who can edit its profile. Neither lets the matching software read an invoice.
+### Can one agent delegate to another?
+
+Suppose Northstar wants a separate audit agent to review the discrepancy. The invoice service can involve that agent only if Northstar has allowed it to delegate the review. In that case it can give the audit agent a narrower task.
+
+> Read the discrepancy report for invoice 17 once, before 5 p.m. today. Report the result to accounts payable. No payment or further delegation is permitted.
+
+The report owner must also allow that agent to read the report. That permission is its **entitlement**. The document service checks both the delegation and the entitlement, enforces the deadline and records the read so the grant cannot be used twice. Without the owner’s permission, it refuses the request.
+
+An audit agent has its own identity and receives a limited assignment. Replacing the software that serves the original agent is a different decision.
 
 ## What the workload adds
 
-Northstar connects the invoice matcher. Maya authorizes it to look up purchase order 42. The invoice owner separately grants it one read of invoice 17. Now the service can answer a question that its identity and credentials alone could never answer.
+Northstar connects the invoice matcher. The program identifies itself and Maya authorizes it to act for the invoice service. The purchasing system permits it to look up purchase order 42. The invoice owner separately grants it one read of invoice 17. Now the service can answer a question that its identity and credentials alone could never answer.
 
 | Record | Quantity |
 | --- | --- |
@@ -199,6 +190,17 @@ Northstar connects the invoice matcher. Maya authorizes it to look up purchase o
 
 The matcher compares the invoice with the order and reports **2 extra chairs billed**. Accounts payable can review the difference. The matcher has no permission to pay the supplier.
 
+## How can accounts payable check the service?
+
+| Question | Evidence | What it establishes |
+| --- | --- | --- |
+| What does the service offer? | Approved profile | Northstar intends it to match invoices with purchase orders. |
+| Who approved it? | A credential issued by procurement | This agent is an approved invoice processor. |
+| Can this software do the job? | A test with sample documents | The connected version detects a known quantity difference. |
+| May it read invoice 17? | An active grant from the invoice owner | The designated matcher may read this specific invoice under the grant’s terms. |
+
+A software change calls for another test. The service’s approval can remain valid if it covers the agent independently of the software.
+
 ### How existing products handle that mismatch
 
 [Oracle Fusion Cloud Payables](https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/invoice-tolerances.html) can put an invoice on hold when the quantity billed exceeds the quantity ordered by more than the configured tolerance. With zero extra units allowed, 12 billed against 10 ordered would trigger a hold.
@@ -207,13 +209,18 @@ The matcher compares the invoice with the order and reports **2 extra chairs bil
 
 Northstar could use an existing matching product. AP’s role in this design is to establish which service Northstar approved, what software is acting for it and which records it may use. The examples describe documented product behavior. We have not tested an AP integration with either product.
 
-The IETF’s [AI Identity Management System (AIMS) draft](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01) addresses how the running software identifies itself and what it may do. The Agent2Agent (A2A) protocol describes how a client finds a service and exchanges messages with it. AP ties those interactions back to the service agent’s persistent identity.
+### How a partner reaches the service
 
-### Bind the running software to the account
+Northstar can give a partner a private address or publish an **Agent Card** describing the operations currently available and where to send requests. The partner can use the **Agent2Agent (A2A)** protocol to send a task. A partner that requires a web identity can check one for the service. Northstar can update the address when the software moves.
+
+The running program also needs to prove which service it represents. The IETF’s [AI Identity Management System (AIMS) draft](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01) describes how software identifies itself and uses credentials. Procurement’s approval of the service and the program’s permission to act for it can expire independently.
+
+<details>
+<summary>Technical walkthrough · Workload identity, web DIDs, Agent Cards and A2A requests</summary>
+
+### Identify the running software
 
 The [AIMS draft on identifiers and credentials](https://datatracker.ietf.org/doc/html/draft-ietf-wimse-aims-01#section-6) assigns each participating agent one workload identifier within a trust domain. This is a WIMSE identifier. A SPIFFE ID is one possible form. The workload proves possession of its own key using an expiring credential. The account binding lets the receiver check which Smart Agent that key represents. The key can rotate while the accountable identity stays the same.
-
-These checks answer two separate questions. The workload credential authenticates the caller. The Approved Invoice Processor credential establishes what procurement approved. Either can expire while the other remains valid.
 
 ### Discover the running service
 
@@ -236,9 +243,12 @@ The [A2A Agent Card](https://a2a-protocol.org/latest/specification/) describes t
 3. **Delegate and enforce.** Maya authorizes the enrolled matcher to act for the invoice service. An authorization server can issue a short-lived OAuth token restricted to the purchase order lookup. [OAuth token exchange](https://www.rfc-editor.org/rfc/rfc8693.html) can carry the distinction between the party represented and the caller acting for it. Each downstream service must enforce its own audience, action and resource limits.
 4. **Use the tool.** The agent framework can reach a purchasing tool through the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/specification/latest). The document service checks the invoice owner’s separate grant, records the read and consumes that permission.
 
-This is one integration design. AIMS does not require a blockchain, a web DID, an Agent Card or these particular credential protocols. For the AP implementation and its remaining checks, see [How Agentic Primitives extends the AIMS workload model](/writing/aims-line-by-line) and [Who can read this paper?](/writing/aims-workbench-paper-access).
+These protocols are choices for this example. For the AP implementation and its remaining checks, see [How Agentic Primitives extends the AIMS workload model](/writing/aims-line-by-line) and [Who can read this paper?](/writing/aims-workbench-paper-access).
 
-### Which identifier does the partner require?
+</details>
+
+<details>
+<summary>Credential options · Which identifier does the partner require?</summary>
 
 | Exchange | Issuer of the VC | Subject and holder | What the verifier needs |
 | --- | --- | --- | --- |
@@ -250,39 +260,46 @@ A partner requiring a web issuer and one requiring a web subject are asking for 
 
 Publishing an Agent Card does not change which credential Maya has agreed to share. When a partner insists on a web identifier, the app explains why the existing credential cannot meet the request. Maya decides whether to share another credential.
 
+</details>
+
 ## Pause the invoice matcher
 
-Suppose Northstar changes vendors. It stops sending jobs to the old matcher, revokes the program’s permissions and updates the service listing or private route. The shared vault keeps working. Jules can still edit the profile until March 31.
+Northstar stops sending jobs to the old matcher, withdraws its access and removes its address from the listing or private route. Maya can still show procurement’s approval to accounts payable. A colleague with a current grant can still maintain the profile. The shared vault keeps working.
 
-**The invoice service is still approved. Matching is paused.** The replacement must prove it represents the same service, pass the sample test and obtain its own permissions. It cannot reuse the old matcher’s one-time grant. If procurement withdraws approval of the agent itself, that change must reach every credential covering the approval.
+### Replace the software
 
-## Who else supports discovery by invitation?
+The new matcher proves which service it represents and runs a comparison using sample records. Northstar checks that it catches the two extra chairs. Only then does Northstar authorize it for the job and update the service address. The replacement needs a fresh grant even if the old matcher never used its permission.
 
-**Credo and ACA-Py are the closest comparisons for introducing two agents privately.** They implement DIDComm connections. For a team already using A2A, direct exchange of a private Agent Card may be enough. The harder test is what happens six months later when the service moves and one of two partners loses access.
+| What Northstar keeps | What Northstar checks again |
+| --- | --- |
+| The service identity, vault and history | The replacement program’s identity and its authority to represent the service |
+| Procurement’s current approval of the service | Any approval or test that covered a specific software version |
+| Relationships with invited teams | The new address and each team’s current lookup rights |
+| The record of the earlier read | Fresh permission from the owner for another read |
 
-| System | How a partner finds an unlisted agent | What happens when the route changes? |
-| --- | --- | --- |
-| AP private resolution | A signed invitation binds a discovery grant to the recipient. A first service record is optional. | Present the current grant to refresh the signed record. Remove one partner’s lookup rights independently of task rights. AP demonstrates private resolution on testnet. |
-| [Credo](https://credo.js.org/guides/next/protocols/didcomm/connections) | An out-of-band link or QR code starts a DID exchange. A [mediator](https://credo.js.org/guides/protocols/didcomm/mediation) can receive messages for a mobile app with no public address. | The app can reconnect behind the same mediator. A change to the advertised mediator or route needs updated routing information. |
-| [ACA-Py](https://aca-py.org/1.6.2/demo/ReusingAConnection/) | A partner can accept an [Aries invitation](https://identity.foundation/aries-rfcs/latest/features/0434-outofband/) and reuse a connection with a resolvable peer DID. | A [peer DID](https://identity.foundation/peer-did-method-spec/) of type 2 embeds its service information. Changing embedded information changes that DID. Connection reuse alone does not refresh an endpoint. |
-| [A2A private discovery](https://a2a-protocol.org/latest/topics/agent-discovery/) | A partner receives card information directly or through private configuration. No public directory is necessary. | Use a protected location for a current card or redistribute the configuration. The operator chooses how to withdraw a partner’s access. |
-| [Tailscale machine sharing](https://tailscale.com/docs/features/sharing) | An invited user can reach a chosen machine under network access rules. | The network manages reachability. The application still has to identify the agent, verify its approval and authorize the task. |
+If Northstar instead retires the service itself, it withdraws its routes and delegations, asks procurement to revoke the approval and retains the decision records under its retention policy. Stopping a program alone leaves the service in place.
 
-[DIDComm v2](https://identity.foundation/didcomm-messaging/spec/v2.0/) also describes how to tell a peer about a DID rotation. Switching DIDs, keeping a mobile app reachable through a relay and refreshing a service address for one persistent account solve different problems. Ask a supplier to demonstrate the exact transition you need.
+## How other products support the agent lifecycle
 
-A useful test is to invite two regional accounts payable teams. Move the matcher. Let one team look up the new route and withdraw that permission from the other. Give neither team permission to read a test invoice. The first team should find the service and still be refused the invoice. The second should lose lookup access and be refused the invoice even if it remembers the old address.
+Ask a supplier to show what happens when Northstar changes vendors. Can accounts payable still check the original approval while matching is paused? Can it find the replacement privately? Can the old program still open an invoice?
 
-## Who else connects Web2 and Web3 identity?
+Several products document parts of that handover. These examples reflect published documentation as of December 27, 2026. They describe each product’s scope. The complete Northstar sequence remains an interoperability test for AP.
 
-A useful test for any supplier is to bring three artifacts to the demonstration. Bring a web DID and a working Agent Card. Bring a credential issued to a blockchain account. Then bring a fresh presentation made after the original service has shut down. Ask which of the three the product can independently verify.
+| What Northstar needs | How other products approach it |
+| --- | --- |
+| Create an identity before choosing software | [Microsoft Azure](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) lets a team create a user-assigned managed identity independently of a resource. [Google Cloud IAM](https://docs.cloud.google.com/iam/docs/service-account-overview) lets a team grant a service account permissions and later [attach it to a resource](https://docs.cloud.google.com/iam/docs/attach-service-accounts). |
+| Establish who the agent represents | [cheqd Studio](https://docs.cheqd.io/product/studio/agents/register-agent) lets an organization register an agent and issue a credential stating whom it acts for before adding an A2A address. Its [permissions](https://docs.cheqd.io/product/studio/agents/set-permissions) can limit tools and spending. A spending mandate stays with the designated agent. |
+| Show proof while business software changes | [Verana](https://docs.verana.io/docs/understand/identity/vs-agent/) puts identity, credential handling and presentations in a service that runs alongside the business application. That identity service needs to be running to answer requests. |
+| Give another agent a smaller assignment | [Credat](https://docs.credat.io/docs/guides/delegation-chains) lets one agent pass a subset of its permissions to another. The receiving service still [enforces business limits](https://docs.credat.io/docs/guides/constraints). [MetaMask](https://github.com/MetaMask/delegation-framework/blob/main/documents/DelegationManager.md) supports advance grants and checks restrictions when someone exercises an account permission. |
 
-**Veramo and SpruceID SSI are the closest starting points for a team that needs both web and Ethereum DID methods in a credential library.** An agent framework has a different job. It discovers a service, dispatches work and enforces access to tools. For A2A exchanges, Agent Commerce Kit is a useful reference. For a web app with delegated authority, compare Renown. Neither a web API nor an Ethereum integration alone establishes support for both DID methods.
+For Northstar, the value of **one seamless agent lifecycle** is continuity. Accounts payable can ask the same service to prove its approval before, during and after a change of vendors. The invoice owner can withdraw the old program’s access without undoing that relationship.
 
-The comparison below reflects public documentation and the linked implementations as of December 27, 2026. Each row describes the scope supported by the source. A library example establishes less than a production interoperability test.
+<details>
+<summary>Compare credential libraries, agent platforms and verification methods</summary>
 
 ### Credential libraries and identity platforms
 
-| Project | Web and blockchain identity | What the evidence covers |
+| Project | Supported identifiers and formats | What the evidence covers |
 | --- | --- | --- |
 | [Veramo](https://veramo.io/docs/api/) | Providers for `did:web`, `did:pkh` and `did:ethr` | Its [EIP-712 VC and VP implementation](https://github.com/decentralized-identity/veramo/blob/ac953d9a28db1faa57266636de7c4ed891bf1b0b/packages/credential-eip712/src/agent/CredentialProviderEIP712.ts) recovers a signing address. A contract account with its own approval rules needs an additional check. |
 | [SpruceID SSI](https://docs.rs/ssi-dids/latest/ssi_dids/struct.AnyDidMethod.html) | Web, PKH and Ethereum DID methods | [Credential and presentation tests](https://github.com/spruceid/ssi/blob/b97f88d8562c043b9a5e2b6f80aef265f859b119/crates/dids/methods/pkh/src/lib.rs#L838-L977) exercise Ethereum proofs. Check smart account policy and historical state separately. |
@@ -304,7 +321,23 @@ For a more focused comparison of smart account verification, [Atum’s quote ver
 
 Two drafts sharpen the comparison. [ERC-8419](https://eips.ethereum.org/EIPS/eip-8419) distinguishes assertions about identity, controller and software instance and describes a challenge and presentation exchange. [ERC-8434](https://eips.ethereum.org/EIPS/eip-8434) models a dormant address and defines conditions for considering an agent active. Those conditions matter when a directory wants evidence of liveness. The portal can still verify a prior approval while the matcher is paused.
 
-**The AP design brings these features together in one shared substrate.** Northstar can keep a single service identity and vault across changes of software. Its directory entry, approval credential, delegated permissions and record of each decision all refer to the same agent. A new matcher must earn its own access. Demonstrating this sequence across independent implementations remains an interoperability test for AP.
+</details>
+
+## Who else supports discovery by invitation?
+
+Credo and ACA-Py use DIDComm to introduce two agents privately. For a team already using A2A, direct exchange of a private Agent Card may be enough. The harder test is what happens six months later when the service moves and one of two partners loses access.
+
+| System | How a partner finds an unlisted agent | What happens when the route changes? |
+| --- | --- | --- |
+| AP private resolution | A signed invitation binds a discovery grant to the recipient. A first service record is optional. | Present the current grant to refresh the signed record. Remove one partner’s lookup rights independently of task rights. AP demonstrates private resolution on testnet. |
+| [Credo](https://credo.js.org/guides/next/protocols/didcomm/connections) | An out-of-band link or QR code starts a DID exchange. A [mediator](https://credo.js.org/guides/protocols/didcomm/mediation) can receive messages for a mobile app with no public address. | The app can reconnect behind the same mediator. A change to the advertised mediator or route needs updated routing information. |
+| [ACA-Py](https://aca-py.org/1.6.2/demo/ReusingAConnection/) | A partner can accept an [Aries invitation](https://identity.foundation/aries-rfcs/latest/features/0434-outofband/) and reuse a connection with a resolvable peer DID. | A [peer DID](https://identity.foundation/peer-did-method-spec/) of type 2 embeds its service information. Changing embedded information changes that DID. Connection reuse alone does not refresh an endpoint. |
+| [A2A private discovery](https://a2a-protocol.org/latest/topics/agent-discovery/) | A partner receives card information directly or through private configuration. No public directory is necessary. | Use a protected location for a current card or redistribute the configuration. The operator chooses how to withdraw a partner’s access. |
+| [Tailscale machine sharing](https://tailscale.com/docs/features/sharing) | An invited user can reach a chosen machine under network access rules. | The network manages reachability. The application still has to identify the agent, verify its approval and authorize the task. |
+
+[DIDComm v2](https://identity.foundation/didcomm-messaging/spec/v2.0/) also describes how to tell a peer about a DID rotation. Switching DIDs, keeping a mobile app reachable through a relay and refreshing a service address for one persistent account solve different problems. Ask a supplier to demonstrate the exact transition you need.
+
+A useful test is to invite two regional accounts payable teams. Move the matcher. Let one team look up the new route and withdraw that permission from the other. Give neither team permission to read a test invoice. The first team should find the service and still be refused the invoice. The second should lose lookup access and be refused the invoice even if it remembers the old address.
 
 ## How little can the verifier learn?
 
@@ -357,4 +390,4 @@ For a real read, the document service assembles a short-lived trust context.
 
 Record the decision, policy version, evidence references, time and outcome in a receipt. Keep private claims out of the receipt when a proof result suffices. Recheck the relevant facts when the task resumes or the software changes.
 
-The result for Northstar is easy to explain. **The service was allowed to flag two extra chairs. It was never authorized to pay for them.** The record of that decision stays with the service even when Northstar replaces its matching software.
+The result for Northstar is easy to explain. **The service was allowed to flag two extra chairs. It was never authorized to pay for them.** After Northstar replaces the matcher, Maya can still show who approved the service, which program caught the discrepancy and why that program could read the invoice. The new program must make its own request.

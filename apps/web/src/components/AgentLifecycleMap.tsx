@@ -13,6 +13,10 @@ export type Actor = keyof typeof actors;
 export function actorName(key: Actor, invited: boolean) {
   return invited && key === 'registry' ? 'Private resolver' : actors[key];
 }
+export function matcherState(phase: number) {
+  const replacement = phase === 6;
+  return { live: phase === 4 || replacement, paused: phase === 5, replacement };
+}
 type Point = [number, number];
 const names = Object.keys(actors) as Actor[];
 const positions: Record<Actor, Point> = {
@@ -311,14 +315,14 @@ export function AgentLifecycleMap({
   small: boolean;
 }) {
   const locations = small ? portrait : positions;
-  const live = phase === 4;
+  const { live, paused, replacement } = matcherState(phase);
   const states = {
     agent: 'Vault available',
     profile: phase >= 3 ? 'Jules authorized' : phase ? 'Declared' : 'Draft',
     registry: invited
       ? live
         ? 'Route verified'
-        : phase === 5
+        : paused
           ? 'Withdrawn'
           : phase
             ? 'Invited peer'
@@ -326,9 +330,9 @@ export function AgentLifecycleMap({
       : phase
         ? 'Listed'
         : 'Unlisted',
-    issuer: phase >= 2 ? 'VC issued' : 'Issuer',
-    verifier: phase >= 2 ? 'VP checked' : 'Requester',
-    service: live ? 'Connected' : phase === 5 ? 'Paused' : 'Not connected',
+    issuer: phase >= 2 ? 'Approval issued' : 'Issuer',
+    verifier: phase >= 2 ? 'Proof checked' : 'Requester',
+    service: replacement ? 'New matcher' : live ? 'Connected' : paused ? 'Paused' : 'Not connected',
   };
   const drawings = {
     agent: <Vault />,

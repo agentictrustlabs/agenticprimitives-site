@@ -50,7 +50,12 @@
   font-weight: 700;
   color: #85dcd1;
 }
+.matcherStatus {
+  color: #c7d5e7;
+  margin-left: 1rem;
+}
 .eyebrow i {
+  flex-shrink: 0;
   width: 8px;
   height: 8px;
   background: #55e0cd;
@@ -304,7 +309,7 @@
     font-size: 14px;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 820px) {
   .top {
     padding: 12px;
   }
@@ -323,6 +328,9 @@
     grid-column: span 2;
     min-height: 41px;
     gap: 5px;
+  }
+  .stages button:last-child {
+    grid-column: 1 / -1;
   }
   .stages button span {
     font-size: 10px;
@@ -348,6 +356,15 @@
   .panel,
   .dialog {
     padding: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .matcherStatus {
+    display: block;
+    margin-left: 0;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
   }
 }
 @media (max-width: 440px) {

@@ -26,9 +26,9 @@ export interface Writing {
 const AUTHORED: readonly Writing[] = [
   {
     slug: 'the-agent-before-the-workload',
-    title: 'The agent before the workload',
+    title: 'One agent, even as the software changes',
     description:
-      'A company orders 10 chairs and gets billed for 12. Follow its Invoice Processing Service from the first approval to the software that flags the difference.',
+      'Northstar can approve its invoice service before choosing software. Follow one agent through its first credential, a disputed bill and a change of vendors.',
     kind: 'essay',
     date: '2026-12-27',
     file: 'the-agent-before-the-workload.md',
