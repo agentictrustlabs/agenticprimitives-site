@@ -9,115 +9,116 @@ const phases = [
   {
     name: 'Identity',
     focus: 'agent',
-    heading: 'Meridian already has an identity and a vault',
+    heading: 'Northstar’s invoice service has an identity and a vault',
     caption:
-      'Maya signs in to Home by email or a supported social account. As Meridian’s custodian, she can manage its profile before anyone connects a citation checker.',
+      'Northstar creates a service agent for processing invoices. Maya signs in to Home as its custodian. She can manage the service before the company chooses any matching software.',
   },
   {
     name: 'Profile',
     focus: 'profile',
-    heading: 'Publish the intended work',
-    caption: 'A publisher can find Meridian in a directory. Its listing says citation checking is planned.',
+    heading: 'Describe the job',
+    caption:
+      'Maya lists the planned service in a directory. It will compare the quantities and prices on an invoice with the purchase order and flag differences.',
   },
   {
     name: 'Proof',
     focus: 'verifier',
-    heading: 'Prove an appointment',
+    heading: 'Prove who approved the service',
     caption:
-      'The journal issues an appointment credential (VC). Maya approves a fresh presentation (VP) for a second journal. The checker is still disconnected.',
+      'Procurement issues an Approved Invoice Processor credential (VC). Maya approves a fresh presentation (VP) for the accounts payable portal. The matcher is still disconnected.',
   },
   {
     name: 'Delegate',
     focus: 'profile',
     heading: 'Let Jules update the profile',
     caption:
-      'Maya gives Jules permission to edit the public profile. The permission expires March 31 and excludes manuscript access.',
+      'Maya lets Jules edit the public profile through March 31. This gives Jules no permission to read invoices or pay suppliers.',
   },
   {
     name: 'Connect',
     focus: 'service',
-    heading: 'Connect the citation checker',
+    heading: 'Connect the invoice matcher',
     caption:
-      'Citation checking is now available. Maya lets the new service query the catalog. Reading a manuscript still requires permission from its owner.',
+      'Maya lets the software look up purchase order 42. To compare it with invoice 17, the matcher also needs permission from the invoice owner to read it once.',
   },
   {
     name: 'Pause',
     focus: 'agent',
-    heading: 'Pause citation checking',
+    heading: 'Pause invoice matching',
     caption:
-      'The checker loses its permission. Meridian keeps its identity and vault. Maya can still present its appointment, and Jules can still maintain the profile.',
+      'The matcher loses access. The service keeps its identity and vault. Maya can still present its credential, and Jules can still edit the profile until March 31.',
   },
 ] as const;
 
 const invitedStages: Record<number, { heading: string; caption: string }> = {
   0: {
-    heading: 'Keep the agent unlisted',
+    heading: 'Keep the service agent private',
     caption:
-      'Maya manages Meridian in Home. Its records stay in its vault and its name stays private. It needs no public directory entry or website.',
+      'Maya manages Northstar’s Invoice Processing Service in Home. The agent has its own identity and vault without a public name, directory listing or website.',
   },
   1: {
-    heading: 'Invite a second journal',
+    heading: 'Invite accounts payable',
     caption:
-      'Maya shares the profile and gives one publisher permission to look up a future service address. Citation checking is still unavailable.',
+      'Maya shares the profile with Northstar’s accounts payable team and lets them look up the matcher’s address when it becomes available.',
   },
   3: {
-    heading: 'Delegate one task to an editor',
+    heading: 'Let Jules update the private profile',
     caption:
-      'Jules can update the private profile through March 31. The other journal’s invitation gives it no editing rights.',
+      'Maya authorizes Jules to edit the description through March 31. The invitation sent to accounts payable gives that team no editing rights.',
   },
   4: {
-    heading: 'Resolve a private route',
+    heading: 'Find the invoice matcher privately',
     caption:
-      'An invited journal can now find the citation checker using a signed service record. The service checks permission separately for every request.',
+      'Accounts payable can now look up the matcher’s address. The matcher can check purchase order 42. Reading invoice 17 once requires a separate grant from its owner.',
   },
   5: {
     heading: 'Withdraw the private route',
     caption:
-      'A saved address gives no access. Meridian’s vault stays available, and invited partners can look up the replacement when it is ready.',
+      'The old address no longer works. The agent keeps its identity and vault. The invited team can look up a replacement once it is ready.',
   },
 };
 
 function detail(key: Actor, step: number, invited: boolean) {
   const listed = step >= 1,
-    appointed = step >= 2,
+    approved = step >= 2,
     delegated = step >= 3,
     live = step === 4,
     paused = step === 5;
   switch (key) {
     case 'agent':
       return {
-        title: 'Meridian',
-        subtitle: 'Identity and custody',
+        title: 'Invoice Processing Service',
+        subtitle: 'Service agent',
         value: 'Managed by Maya in Home',
         description: paused
-          ? 'Maya can still present Meridian’s appointment. Only the citation checker lost its permission. The shared vault service keeps running.'
-          : 'Maya manages Meridian and her own person agent. Each has its own identity and private vault. The journal’s appointment belongs to Meridian.',
-        check: 'Home checks who signed in, then verifies that this sign-in is authorized to manage Meridian.',
+          ? 'The matcher has stopped. The shared vault service still runs, so Maya can present the saved approval to accounts payable.'
+          : 'Northstar’s organization agent, Maya’s person agent and the invoice service each have their own identity. The service holds its credentials in its own vault.',
+        check: 'Home verifies Maya’s sign-in and checks that she can manage this service as its custodian.',
         rows: [
           ['Custodian', 'Maya'],
           ['Private vault', 'Available'],
-          ['Appointment', appointed ? 'In the vault' : 'None yet'],
-          ['Editor grant', delegated ? 'Profile only' : 'None'],
-          ['Checker access', live ? 'Catalog only' : paused ? 'Withdrawn' : 'None'],
+          ['Approval', approved ? 'In the vault' : 'None yet'],
+          ['Jules’s access', delegated ? 'Profile only' : 'None'],
+          ['Matcher access', live ? 'Order 42 only' : paused ? 'Withdrawn' : 'None'],
         ],
       };
     case 'profile':
       return {
-        title: 'Check citations',
-        subtitle: 'Owner declaration',
-        value: 'journal:checkCitations',
+        title: 'Match invoices to orders',
+        subtitle: 'Service profile',
+        value: 'Flag quantity and price differences',
         description: delegated
-          ? 'Jules can update the description after signing in. This permission excludes changing who manages Meridian, reading manuscripts or giving another editor access.'
+          ? 'Jules may update this description. The grant excludes changing the custodian, reading invoices or passing the permission to someone else.'
           : listed
-            ? 'The approved profile says Meridian can match references against the journal catalog. The profile can travel independently of an A2A card.'
-            : 'The editors are drafting the job description. They can define inputs, outputs and scope before choosing any software.',
+            ? 'The profile describes how the service will compare invoices with purchase orders. It can circulate before the matcher has an address.'
+            : 'Maya can specify what the service should check and what it should report before choosing the software.',
         check: delegated
-          ? 'Check the delegate’s signature, action, scope, expiry and current authority before each edit.'
-          : 'Match the profile digest to the owner’s approved version. A listing alone gives no assurance about accuracy.',
+          ? 'Before accepting an edit, check who submitted it, what Maya allowed and when the permission expires.'
+          : 'Verify that Northstar approved this version. Test the actual matcher separately.',
         rows: [
           ['Profile', listed ? (invited ? 'Private' : 'Public') : 'Draft'],
-          ['Input', 'Reference list'],
-          ['Editor', delegated ? 'Until March 31' : 'No delegate'],
+          ['Inputs', 'Invoice and order'],
+          ['Jules', delegated ? 'Until March 31' : 'No permission'],
         ],
       };
     case 'registry':
@@ -131,90 +132,93 @@ function detail(key: Actor, step: number, invited: boolean) {
                 ? 'Private invitation'
                 : 'No public name',
           subtitle: 'Invitation only',
-          value: listed ? 'Second journal · discovery only' : 'Unlisted agent',
+          value: listed ? 'Accounts payable · discovery only' : 'Unlisted agent',
           description: live
-            ? 'The resolver selects a signed record for this recipient. The invited journal can refresh it after a move while its discovery grant remains valid.'
+            ? 'The resolver returns a signed service record for accounts payable. The team can refresh it after a move while the invitation’s lookup permission remains valid.'
             : paused
-              ? 'The service has stopped and the old key has lost authority. A remembered address confers no permission.'
+              ? 'The matcher has stopped and lost access. A saved address grants no permission to read an invoice.'
               : listed
-                ? 'The invitation identifies Meridian and its intended recipient. It tells the recipient where to check for a citation service later.'
-                : 'Meridian exists without a public name. The editors can give selected partners a private way to locate it later.',
+                ? 'The invitation identifies the service agent and the intended recipient. It tells accounts payable where to check for the matcher’s address later.'
+                : 'The invoice service already exists. Maya can let selected teams find it privately.',
           check: live
-            ? 'Check the target account, publisher, audience, sequence, expiry and endpoint proof. Check task permission separately.'
-            : 'Check the recipient and signed grant before returning any record. Finding a route never grants a task.',
+            ? 'Check the agent, signer, recipient, version, expiry and service address. Check permission to use the service separately.'
+            : 'Verify who received the invitation and whether the lookup permission is still current.',
           rows: [
             ['Public listing', 'None'],
-            ['Discovery grant', listed ? 'Second journal' : 'None'],
+            ['Lookup rights', listed ? 'Accounts payable' : 'None'],
             ['Service route', live ? 'Privately resolved' : paused ? 'Withdrawn' : 'None yet'],
-            ['Manuscript access', 'None'],
+            ['Invoice access', 'None'],
           ],
         };
       return {
         title: 'Public listing',
         subtitle: 'Public discovery',
-        value: listed ? 'meridian.svc' : 'No registration yet',
+        value: listed ? 'invoices.svc' : 'No registration yet',
         description: listed
-          ? 'The public name points to the approved profile. Another directory can list the same capability. Each directory keeps its own record.'
-          : 'Registration is optional. Meridian can already hold credentials in its vault without a listing.',
-        check: 'Check that Meridian still controls this listing. A registration can change hands.',
+          ? 'The name points to the service profile. Other directories can list the same capability. The listing reveals no invoice details.'
+          : 'Registration is optional. The invoice service can already hold credentials in its vault.',
+        check:
+          'Verify that Northstar’s invoice service still controls this listing. A registration can change hands.',
         rows: [
           ['Profile', listed ? 'Published' : 'Absent'],
-          ['Checker route', live ? 'Listed' : 'Absent'],
+          ['Matcher route', live ? 'Listed' : 'Absent'],
           ['Directory', live ? 'Available' : listed ? 'Declared only' : 'Unlisted'],
         ],
       };
     case 'issuer':
       return {
-        title: 'Editorial board',
+        title: 'Northstar procurement',
         subtitle: 'Credential issuer',
-        value: 'ApprovedReviewerCredential',
-        description: appointed
-          ? 'The journal signed an appointment identifying Meridian. The original credential stays in Meridian’s vault. The board keeps the evidence behind its decision.'
-          : 'The board can appoint Meridian before the citation checker is connected. The appointment confirms Meridian’s role with this journal.',
-        check: 'Verify historical issuer authority and current trust, suspension and revocation.',
+        value: 'Approved Invoice Processor',
+        description: approved
+          ? 'Procurement signed a credential identifying the invoice service. The original stays in the service’s vault. Procurement keeps the approval record.'
+          : 'Procurement can approve the service agent before anyone connects a matcher. The credential records which agent the company trusts for this role.',
+        check:
+          'Check the issuer’s authority at issuance and whether the approval is current, suspended or revoked.',
         rows: [
-          ['Issuer', 'Journal'],
-          ['Subject', 'Meridian'],
-          ['Appointment', appointed ? 'Current' : 'Pending'],
+          ['Issuer', 'Procurement'],
+          ['Subject', 'Invoice service'],
+          ['Approval', approved ? 'Current' : 'Pending'],
         ],
       };
     case 'verifier':
       return {
-        title: 'Second journal',
+        title: 'Accounts payable portal',
         subtitle: 'Presentation verifier',
-        value: appointed ? 'VC + fresh VP' : 'Request pending',
-        description: appointed
-          ? 'Maya reviews who is asking and approves sharing. The publisher checks the journal’s credential and Meridian’s fresh reply. It gets no access to the vault.'
-          : 'A second editor wants evidence of Meridian’s appointment. The profile alone can only tell the editor what the owner claims.',
+        value: approved ? 'VC + fresh VP' : 'Request pending',
+        description: approved
+          ? 'Maya approves sharing. The portal checks procurement’s credential and the service agent’s fresh reply. The portal gets no access to the vault.'
+          : 'The portal asks whether procurement approved this agent to process invoices. A profile describes what the service offers but cannot establish approval.',
         check:
-          'Check who replied, who the reply was intended for and whether it is fresh. Refuse a used reply.',
+          'Verify who replied, who the reply was intended for and whether it is fresh. Refuse a reused reply.',
         rows: [
-          ['Appointment', appointed ? 'Verified' : 'No evidence'],
-          ['Challenge', appointed ? 'Consumed' : 'Not sent'],
-          ['Checker required', 'No'],
+          ['Approval', approved ? 'Verified' : 'No evidence'],
+          ['Challenge', approved ? 'Consumed' : 'Not sent'],
+          ['Matcher required', 'No'],
         ],
       };
     case 'service':
       return {
-        title: live ? 'Citation checking' : paused ? 'Checker paused' : 'No checker yet',
-        subtitle: 'Execution resource',
+        title: live ? 'Invoice matcher' : paused ? 'Matcher paused' : 'No matcher yet',
+        subtitle: 'Matching software',
         value: live
           ? invited
             ? 'Private A2A · no public DID document'
             : 'Public A2A · optional web identity'
           : 'Vault still available',
         description: live
-          ? 'The checker proves it serves Meridian and can query the catalog. An Agent Card tells partners how to reach the service. The vault runs separately.'
+          ? 'Purchase order 42 lists 10 chairs. If the owner allows one read of invoice 17, the matcher can flag that the supplier billed for 12. It cannot pay the invoice.'
           : paused
-            ? 'The old route is withdrawn and its delegate has lost access. A replacement must pass testing and receive its own grant.'
-            : 'Meridian’s identity and vault already work. A future citation checker will need its own permission to reach the catalog.',
+            ? 'The old matcher has lost access. A replacement must prove it serves the same agent and obtain its own permissions.'
+            : 'The service agent’s identity and vault already work. The matcher will need permission to compare invoices with orders.',
         check: live
-          ? 'Check the account binding, signed card and live route. Enforce the actual grant at the document service.'
-          : 'A missing route prevents dispatch. It says nothing about ownership or credential validity.',
+          ? 'Verify that the software represents the service agent. Enforce the order and invoice permissions separately.'
+          : 'Stopping the matcher leaves the agent’s credentials and vault available.',
         rows: [
-          ['Workload key', live ? 'Enrolled' : paused ? 'Withdrawn' : 'Unassigned'],
+          ['Order 42', live ? 'Read allowed' : paused ? 'Withdrawn' : 'No access'],
+          ['Invoice 17', live ? 'Grant needed' : 'No access'],
+          ['Payment', 'Never authorized'],
           ['Agent Card', live ? (invited ? 'Shared privately' : 'Published') : paused ? 'Withdrawn' : 'Absent'],
-          ['Send a task', live ? 'With permission' : 'Unavailable'],
         ],
       };
   }
@@ -279,7 +283,7 @@ export function AgentLifecycle() {
     <figure
       id="agent-lifecycle"
       className={s.figure}
-      aria-label="Meridian agent lifecycle simulation"
+      aria-label="Northstar invoice service lifecycle simulation"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && open) dismiss();
       }}
@@ -287,7 +291,7 @@ export function AgentLifecycle() {
       <div className={s.top}>
         <span className={s.eyebrow}>
           <i />
-          {phase < 4 ? 'Agent active' : phase === 4 ? 'Checker connected' : 'Checker paused'}
+          {phase < 4 ? 'Agent active' : phase === 4 ? 'Matcher connected' : 'Matcher paused'}
         </span>
         <div className={s.transport}>
           <button
@@ -409,8 +413,8 @@ export function AgentLifecycle() {
         )}
       </div>
       <figcaption>
-        Select a building to inspect it. Meridian and its vault stay active at every step. The credential exchange
-        without a web issuer is a proposal.
+        Select a building to inspect it. The invoice service agent and its vault stay active at every step. The
+        credential exchange without a web issuer is a proposal.
       </figcaption>
     </figure>
   );

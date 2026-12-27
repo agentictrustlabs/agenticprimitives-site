@@ -2,12 +2,12 @@ import type { ReactNode } from 'react';
 import s from './AgentLifecycle.module.css';
 
 const actors = {
-  agent: 'Smart Agent',
+  agent: 'Invoice service',
   profile: 'Agent profile',
   registry: 'Registry',
-  issuer: 'Journal',
-  verifier: 'Verifier',
-  service: 'Citation checker',
+  issuer: 'Procurement',
+  verifier: 'Accounts payable',
+  service: 'Invoice matcher',
 };
 export type Actor = keyof typeof actors;
 export function actorName(key: Actor, invited: boolean) {
@@ -138,7 +138,7 @@ function Vault() {
     </>
   );
 }
-function Journal() {
+function Procurement() {
   return (
     <>
       <Block w={140} d={60} h={6} y={-12} top="#7999b7" />
@@ -182,10 +182,14 @@ function Profile() {
       <g transform="matrix(1 .42 0 1 -50 -105)">
         <rect x="6" y="-5" width="86" height="65" rx="6" fill="#51a89f" stroke="#99ffe8" />
         <rect width="86" height="65" rx="6" fill="#caf8ed" stroke="#fff" strokeWidth="1.8" />
-        <circle cx="22" cy="24" r="10" fill="#218f83" />
-        <path d="M7 49q15-26 30 0" fill="#218f83" />
-        <path d="M42 20h33M42 31h25M42 42h30" stroke="#33776e" strokeWidth="4" strokeLinecap="round" />
-        <path d="M9 55h65" stroke="#5db8a2" strokeWidth="2" />
+        <path d="M10 11H43M62 11H76" stroke="#218f83" strokeWidth="6" strokeLinecap="round" />
+        <path d="M9 21H77M9 45H77" stroke="#5db8a2" strokeWidth="2" />
+        <path
+          d="M10 28H38M10 37H30M60 28H76M60 37H76M49 54H76"
+          stroke="#33776e"
+          strokeWidth="4"
+          strokeLinecap="round"
+        />
       </g>
     </>
   );
@@ -310,7 +314,7 @@ export function AgentLifecycleMap({
   const live = phase === 4;
   const states = {
     agent: 'Vault available',
-    profile: phase >= 3 ? 'Editor authorized' : phase ? 'Declared' : 'Draft',
+    profile: phase >= 3 ? 'Jules authorized' : phase ? 'Declared' : 'Draft',
     registry: invited
       ? live
         ? 'Route verified'
@@ -328,7 +332,7 @@ export function AgentLifecycleMap({
   };
   const drawings = {
     agent: <Vault />,
-    issuer: <Journal />,
+    issuer: <Procurement />,
     profile: <Profile />,
     registry: invited ? <Invitation /> : <Registry />,
     verifier: <Verifier />,
@@ -338,7 +342,7 @@ export function AgentLifecycleMap({
     <svg
       viewBox={small ? '0 0 500 738' : '0 0 920 535'}
       className={s.map}
-      aria-label="Meridian and its infrastructure. Select any of six components."
+      aria-label="Northstar’s invoice service and its infrastructure. Select any of six components."
       role="group"
     >
       <defs>

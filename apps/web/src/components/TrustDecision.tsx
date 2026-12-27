@@ -6,16 +6,22 @@ import s from './TrustDecision.module.css';
 
 const presentations = {
   account: [
-    'Proof of appointment (VP)',
-    'Meridian’s identity, the journal’s appointment and a response signed for this request.',
+    'Proof of approval (VP)',
+    'The Invoice Processing Service’s identity, its Approved Invoice Processor credential from Northstar’s procurement team and a signed response to this request.',
   ],
-  sd: ['SD-JWT disclosure', 'The signed training level of 3. The issuer’s signature can link repeated visits.'],
-  bbs: [
-    'BBS derived proof',
-    'The disclosed training level of 3 in a fresh proof. The reviewer’s identity stays hidden.',
+  sd: [
+    'SD-JWT disclosure',
+    'The independent assessor’s signed data protection rating of 3. The issuer’s signature can link repeated visits.',
   ],
-  anon: ['AnonCreds', 'A proof that training is at least level 2, bound to the holder’s secret.'],
-  open: ['OpenAC', 'A proof that the training rule passed, bound to this request and a compatible device key.'],
+  bbs: ['BBS derived proof', 'A fresh proof of the exact rating of 3. The service’s identity stays hidden.'],
+  anon: [
+    'AnonCreds',
+    'Proof that the service’s data protection rating is at least 2. Its identity and exact rating stay private.',
+  ],
+  open: [
+    'OpenAC',
+    'Proof that the rating is at least 2, bound to this request and a device key. The service’s identity and exact rating stay private.',
+  ],
 } as const;
 type Proof = keyof typeof presentations;
 
@@ -40,20 +46,20 @@ export function TrustDecision() {
   const [grant, setGrant] = useState(false);
 
   function evaluate() {
-    if (!trusted) return 'The journal does not recognize this issuer for the claim presented.';
+    if (!trusted) return 'Northstar does not recognize this issuer for the claim presented.';
     if (!fresh) return 'The response is expired, reused or intended for another verifier. Request a fresh proof.';
     if (status !== 'current') return states[status][1];
     if (!read) {
       if (proof === 'account')
-        return 'The appointment identifies Meridian and gives no training evidence. Ask for a private qualification proof.';
+        return 'The approval identifies the service. Ask for private proof that the data protection rating is at least 2.';
       if (proof === 'sd' || proof === 'bbs')
-        return 'This disclosure reveals the exact level. The screening policy allows only the threshold result.';
+        return 'This disclosure reveals the exact rating. Screening allows only proof that the rating is at least 2.';
     } else {
       if (proof !== 'account')
-        return 'Training evidence alone cannot identify the appointed reviewer. Request proof of appointment (VP).';
-      if (!running) return 'Citation checking is paused. The appointment can still be valid.';
+        return 'A rating cannot establish which service Northstar approved. Request proof of approval (VP).';
+      if (!running) return 'The invoice matcher is paused. The service can keep its approval.';
       if (!grant)
-        return 'The appointment checks out. The owner must also authorize this checker to read manuscript 17.';
+        return 'The service is approved. The invoice owner must also authorize this matcher to read invoice 17.';
     }
     return null;
   }
@@ -68,14 +74,14 @@ export function TrustDecision() {
       : 'Eligible for the shortlist';
   const ResultIcon = reason ? LockKeyhole : CheckCircle2;
   return (
-    <figure id="agent-trust" className={s.figure} aria-label="Manuscript 17 policy simulator">
-      <div className={s.caption}>Journal policy simulator</div>
+    <figure id="agent-trust" className={s.figure} aria-label="Invoice 17 policy simulator">
+      <div className={s.caption}>Northstar · Accounts payable simulator</div>
       <div className={s.modes}>
         <button type="button" aria-pressed={!read} onClick={() => setRead(false)}>
           Private screening
         </button>
         <button type="button" aria-pressed={read} onClick={() => setRead(true)}>
-          Read manuscript 17
+          Read invoice 17
         </button>
       </div>
       <div className={s.controls}>
@@ -113,18 +119,18 @@ export function TrustDecision() {
           <>
             <label>
               <input type="checkbox" checked={running} onChange={(e) => setRunning(e.target.checked)} />
-              Citation checker connected
+              Invoice matcher connected
             </label>
             <label>
               <input type="checkbox" checked={grant} onChange={(e) => setGrant(e.target.checked)} />
-              Owner grants this checker one read
+              Owner grants this matcher one read
             </label>
           </>
         )}
       </div>
       <div aria-live="polite" aria-atomic="true">
         <div className={s.disclosure}>
-          <b>What the editor receives</b> {presentations[proof][1]}
+          <b>What the accounts payable portal receives</b> {presentations[proof][1]}
         </div>
         <div className={s.result} data-blocked={!!reason}>
           <ResultIcon size={24} aria-hidden="true" />
@@ -132,14 +138,14 @@ export function TrustDecision() {
             <strong>{result}</strong>
             {reason ??
               (read
-                ? 'Release manuscript 17 for this review. Record the decision and consume the grant.'
-                : 'The reviewer meets the training requirement. The manuscript remains private.')}
+                ? 'The matcher reads invoice 17 once and flags a mismatch. The supplier billed for 12 chairs, but purchase order 42 lists 10. The service has no permission to pay.'
+                : 'The service meets the data protection requirement. Its identity and exact rating stay private. Invoice 17 remains inaccessible.')}
           </div>
         </div>
       </div>
       <figcaption>
         Illustrative policy only. It assumes compatible proof software, valid cryptography and a separate source of
-        status evidence. No personal records are accessed.
+        status evidence. No invoice is accessed or paid.
       </figcaption>
     </figure>
   );
