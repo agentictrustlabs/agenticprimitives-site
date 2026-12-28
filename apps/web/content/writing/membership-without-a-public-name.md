@@ -1,118 +1,113 @@
-# Can Maya prove membership without a public name?
+# Can Maya prove church membership without a public name?
 
-Maya wants to attend a workshop. The organizer has reserved seats for members of AP1, the community where Maya has her Home. The registration form asks for her agent’s public name. **Maya never registered one.**
+Grace Church has paid for ten places at a community first-aid workshop. The organizer needs to know which applicants qualify. Maya wants a place. She would rather show proof of her own membership than have the church send the organizer its entire roster.
 
-She opens Home and sees **Estate Member** in her private vault. How can she have a valid membership credential and still get stuck at the first field on the form?
+Maya has never registered a public name for her agent. She signs in to Home with her email and opens her private vault. Inside is a credential that says she belongs to **Grace Church**. The signature on it belongs to **Harbor Estate**.
 
-[How verifiable credentials travel](/writing/how-verifiable-credentials-travel) follows three credentials through AP1. Here we keep just one, Estate Member, and ask two different questions. **How can the organizer check Maya’s membership? What can someone outside the workshop discover about it?**
+Why would a church accept a membership record signed by someone else?
 
-## What Maya already has
+## The church decides who belongs
 
-AP1 can issue Estate Member to a nameless person agent today. When Maya signs in, the estate checks that the sign-in credential she used currently controls her agent. AP1 Connect signs a [membership credential](https://ap1.agenticprimitives.net/credentials/EstateMembership/1/definition.json) identifying that agent by its account. Home verifies it and saves it in Maya’s vault. She can skip the step that claims a public name.
+In this example, Grace Church is an independent organization with its own agent and a private membership roll. Harbor Estate governs the church’s agent and has authority to issue membership credentials for Grace Church. The estate also serves other organizations. A signature from Harbor alone would leave the organizer with an important question. **Which organization did Maya join?**
 
-Maya can choose **Download credential** and send the file privately. The organizer can check who signed the credential, whom it identifies, whether it has expired and whether the estate has withdrawn it. This signed statement is a **verifiable credential (VC)**.
-
-Now imagine someone forwards that file to a friend. The estate’s signature still checks out. How does the organizer know who is asking for the seat?
-
-A **verifiable presentation (VP)** is a fresh answer from the holder’s agent to this organizer’s one-time request. It proves that someone authorized to act for the agent named in the credential approved this particular reply.
-
-## Where the name enters the picture
-
-The public [Credential Check demonstration](https://credential-check.agenticprimitives.net/) uses a name twice. It looks up a `.me` name to reach the right agent. It then requests **both Estate Member and Name Registered**. Maya cannot use that form. Even if someone privately introduced her agent, she would still lack the second credential.
-
-The workshop has a simpler rule. It needs membership alone. The existing verification software can ask a known agent for one credential. To use that here, we would give the organizer a private way to deliver that request to Maya’s Home. This is a proposed addition to the current demonstration.
-
-| What the organizer tries | What happens for Maya |
+| Participant | Responsibility |
 | --- | --- |
-| Check the file she downloads today | The organizer can check the issued statement. A fresh proof of control is still missing. |
-| Use the existing two-credential demonstration | The form needs a name and the policy requires proof of name ownership. |
-| Ask only for membership through a private contact | The existing credential can support the request once the private delivery route is connected. |
-| Ask using the proposed account-only exchange | Maya would need a separately issued membership credential and an authorized way to present it. No public website is required. |
+| Grace Church | Approves Maya’s membership, records her acceptance and keeps the membership current. |
+| Harbor Estate | Checks the church’s decision and its own authority to issue for Grace Church. Signs the credential and maintains its status. |
+| Maya’s personal agent | Holds the credential in her private vault and presents it when she approves a request. |
+| Workshop organizer | Asks for proof of Grace Church membership, verifies the reply and decides whether to reserve a seat. |
 
-## Try the same request two ways
+These are four distinct agents. Maya’s sign-in tells Home who controls her agent. Her Home could even be hosted elsewhere. The evidence that she belongs to Grace Church comes from the church’s approved membership record.
 
-Assume Maya and the organizer have made private contact. The organizer recognizes AP1 as an issuer and asks only for membership. Maya has the right credential for each route. Select **No public name**, then **Issuer site down**. Try pausing the software or replaying a reply. Select a symbol to inspect the evidence.
+Grace Church and Harbor Estate are fictional. The comparison below is a simulation of a credential design under development. It uses no personal records.
+
+## From an approved membership to a private credential
+
+1. **Grace Church admits Maya.** She accepts the invitation. The church records the decision against her agent’s identifier. It can do this without publishing her name or putting her on a public member list.
+2. **Harbor checks the relationship.** It checks that Grace Church approved this particular person, that the membership is active and that Harbor may issue this kind of credential for this church. An invitation still awaiting approval would fail here.
+3. **Harbor issues a verifiable credential (VC).** The signed statement identifies Maya’s agent, the specific church and the fact of membership. It also identifies the issuer, validity period and how to check for suspension or revocation. The church’s internal decision and the rest of its roll stay private.
+4. **Maya’s agent verifies and saves it.** It checks the signature, the organization, Harbor’s authority and current status before saving the credential in the vault. The workshop has learned nothing about Maya yet.
+
+The credential uses Grace Church’s stable agent identifier. Two churches can have the same display name. If Harbor also governs a second Grace Church in another town, the two organizations still have distinct identifiers.
+
+## The organizer asks for one fact
+
+Maya opens a private registration invitation. The organizer’s agent asks, “Can you prove you are a current member of this Grace Church?” Maya sees who is asking, what they will receive, why they need it and how long they intend to keep it.
+
+She approves. Her agent creates a **verifiable presentation (VP)**, a fresh reply for this organizer’s one-time challenge. Copying Maya’s credential into another application would leave the organizer without proof that Maya’s agent approved that application.
+
+The organizer checks that the church identifier matches the one in the workshop agreement. It checks that Harbor was authorized to issue for that church and that it still trusts Harbor for this purpose. Then it checks the credential’s status and the fresh reply from Maya.
+
+## Try the same membership two ways
+
+Start with **Wrong church**. Harbor’s signature is genuine, Maya controls the agent, and the membership is current. See why both routes refuse the request. Next try **No public name** and **Issuer site down**. Select a participant or symbol to see its part in the decision.
 
 ```story
 scene: proof-comparison
 ```
 
-**Cannot verify** means evidence is missing. The organizer can try again later. **Rejected** means a check failed, such as a withdrawn credential or a reply that has already been used. Both outcomes leave the seat unconfirmed.
+**Cannot verify** means the organizer lacks required evidence and can try again later. **Rejected** means a check failed. In both cases the seat stays unconfirmed.
 
-## What changes for the organizer?
+## What changes between the two routes?
 
-### Using the current AP1 credential
+### Using the existing web architecture
 
-After Maya approves sharing in Home, her agent can answer a signed request through the shared service. The organizer checks the fresh reply and the agent’s current authority. It looks up the estate’s public verification key and signed status lists. Maya needs no personal server, public name or personal website for the credential itself.
+[How verifiable credentials travel](/writing/how-verifiable-credentials-travel) explains the web-based exchange. To use that architecture here, Harbor would issue a distinct organization membership credential. Maya could receive and store it without registering a public name because the credential can identify her by her agent account.
 
-If the issuer’s website is down, a verifier that already has the required key and sufficiently fresh status information may still be able to finish. Our simulation gives the organizer an empty cache. Without that evidence it has to wait.
+A name-based lookup would be inconvenient for Maya. The organizer could instead send a signed request through an authorized private contact. Home could present the approved credential through its shared service and deliver the reply to the organizer’s secure web address. Maya would need no personal server.
 
-### Using the proposed account credential
+The organizer would check Harbor’s published verification key and signed status lists. In our outage simulation, the organizer has no cached key or fresh status lists, so it has to wait. A verifier with sufficient current evidence could finish.
 
-AP1 would sign a separate statement of the same membership through its issuer account. Maya’s agent would save that statement together with evidence of when the estate authorized it. Changing the identifier inside her existing file would break its signature.
+### Using the account-only architecture
 
-1. Maya privately introduces her agent to the organizer. An invitation could travel as a protected message or through a QR pairing. It carries no membership credential.
-2. The organizer sends a signed, one-time request. Maya checks who is asking, what they want and what they plan to keep.
-3. Maya approves a reply. Her agent signs it for this organizer and this request. She can use an independently authorized client if Home is unavailable, provided she already has her credential and supporting evidence.
-4. The organizer checks the estate’s authority when it issued the credential, Maya’s agent’s authority now and the current suspension and revocation records. The organizer can do this with shared network records, even when the estate’s website is unavailable.
+Harbor would issue a separate credential signed through its agent account. Maya and the organizer could pair privately, exchange a signed request and return a fresh presentation through a protected message. No participant needs a public name, a website or a dedicated agent workload for this exchange.
 
-If the estate changed its signing key last month, the organizer can still check who had authority when it issued Maya’s credential. If the estate revoked her membership this morning, the organizer must refuse it. The signature and the current membership decision answer different questions.
+The organizer checks Harbor’s authority at issuance, Maya’s control of her agent now and the latest available status. An ordinary change of Harbor’s signing key can leave the original credential valid. If the church ends Maya’s membership and Harbor revokes the credential, a fresh check will refuse it.
 
-**What has been demonstrated?** Test accounts on AP1’s network have completed an account-only exchange, including a change of issuer key and status checks. A limited Email Verified pilot has also run. The private Estate Member exchange and the new Smart Agent identifier below are proposed work. The interactive example simulates the decisions and uses no personal records.
+This route still requires authorized signing software, private evidence and access to shared network records. Maya can use Home or another authorized client with access to her evidence. Changing software leaves the underlying church membership intact.
 
 <details>
-<summary>How the identifiers, proof and web address fit together</summary>
+<summary>What the identifiers and signatures mean</summary>
 
-The current AP1 membership credential uses a web issuer (`did:web`) and an account holder (`did:pkh`). The issuer signs an Open Badge. Home can use an appointed presentation key for a specific approved request. The web route uses a signed request and an HTTPS reply address.
+The proposed claim is `OrganizationMember`. The subject contains Maya’s agent identifier, the chain-qualified identifier of Grace Church in `organization`, and `member: true`. The issuer is Harbor. The church identifier and the approved issuer must match the organizer’s own trusted information. Accepting an issuer simply because a credential names it would let any issuer make the claim.
 
-The existing account proof format uses `did:pkh` throughout. The proposal adds an optional Smart Agent method, `did:sa`, with explicit rules for checking the account, its current control and its history. Each approach requires an agreed proof format. A resolver alone cannot verify a credential.
+The web route can use a `did:web` issuer, a `did:pkh` holder, a signed web request and an HTTPS reply. The account route can use `did:pkh` throughout or the proposed Smart Agent method, `did:sa`, by explicit agreement. Both account approaches use [account signature verification](https://eips.ethereum.org/EIPS/eip-1271). A change of identifier inside a signed credential would invalidate the signature.
 
-A partner can also use a [web DID](https://w3c-ccg.github.io/did-method-web/) and an Agent Card to find a service. A card can advertise where to send work. A verifier still needs an authorized signing method and the right evidence. A partner that specifically requires a web subject may need a separate credential.
-
-The proposed checks build on the [W3C credential model](https://www.w3.org/TR/vc-data-model-2.0/) and [account signature verification](https://eips.ethereum.org/EIPS/eip-1271). The first membership exchange uses established accounts. A separate [predeployment signature check](https://eips.ethereum.org/EIPS/eip-6492) would let an agent demonstrate prospective control. That check alone cannot establish membership.
+A web DID and Agent Card can help a partner find a service later. The organizer still verifies who may issue for this church. The [W3C credential model](https://www.w3.org/TR/vc-data-model-2.0/) separates the issuer, the credential subject and the person or agent presenting evidence.
 
 </details>
 
 ## Can a stranger discover the relationship?
 
-Imagine a stranger already knows the address of Maya’s agent. They have no invitation, no copy of her credential and no access to either vault.
-
-**The current membership issuer keeps the act of issuing the badge private.** It allocates positions in status lists that the estate has already published. The estate updates those lists on a schedule. A stranger sees the lists, but they contain no index of which agents hold which badges. The estate keeps a private issuance record. Maya keeps her signed copy.
-
-**Home can reveal a separate association.** When Maya signs in by email or a supported social account, AP1 can automatically record which estate hosts her agent so other applications know which Home to contact. Someone who knows the agent’s address may be able to read that public routing information even if Maya has no name. They can infer a connection to AP1. They cannot use that field to prove that she received Estate Member or that it is current.
+Imagine a stranger already knows Maya’s agent identifier. Can they look up whether she belongs to Grace Church? **The design requires that this relationship stay private unless Maya chooses to disclose it.** A missing public name alone cannot provide that protection.
 
 | Who is looking? | What they could learn |
 | --- | --- |
-| A stranger | A public Home association if one was recorded. The status lists alone do not identify Maya as a member. |
-| The estate | Which agent received the credential and the evidence used to issue it. |
-| The workshop organizer after Maya approves | Her agent’s identifier and the membership she shared. Seeing that identifier again can link two visits. |
-| Someone who receives a forwarded copy | The fields in the file, including identifiers and status references. They still cannot answer a new challenge as Maya. |
+| A stranger | Harbor may publicly serve Grace Church. That fact says nothing about Maya’s membership. A public Home routing entry could reveal where her agent is hosted. |
+| Grace Church | Its own membership decision and the information Maya gave it. |
+| Harbor Estate | The evidence needed to issue, maintain and withdraw Maya’s credential for this church. |
+| The organizer, after approval | The disclosed claim and Maya’s agent identifier. A stable identifier can link separate visits. |
+| Someone who receives a forwarded copy | The details in that file. They still cannot answer a new challenge as Maya. |
 
-### What the new design must protect
+The design keeps individual membership records, invitations and receipts out of public profiles, directories and Agent Cards. It also addresses timing. A public transaction immediately after every admission could give a curious observer a clue, even if the contents were hidden.
 
-The account-only experiment records a digital fingerprint for each issuance. The fingerprint conceals the contents, but a public record made moments after a new account appeared could help an observer connect the two events.
-
-For private membership, the proposal groups evidence on a fixed schedule, including during quiet periods. Maya would keep the part that proves her credential was included. Someone looking at the shared record would see the same pattern whether the estate issued zero, one or many credentials. For Maya to keep even her connection to AP1 private, Home would need to skip the public routing entry from the start. Her authorized devices could keep a private record of how to reach Home. Removing a public entry later cannot erase its history.
-
-**The test is what a stranger can learn.** Give two test agents the same public settings. Issue one a membership credential. An observer looking at public profiles, directories, status lists and network records should be unable to tell which one received it. This is a release test for the proposed design.
+For private issuance, Harbor would publish a fixed-size update on a schedule, including when nobody joined. Maya keeps the evidence that her credential was included. The organizer checks shared updates without asking Harbor about Maya on each visit.
 
 <details>
-<summary>What we checked about privacy</summary>
+<summary>How to test whether the relationship stays private</summary>
 
-A local test compared the estate’s public lists, revision and network commitments before and after issuing a second membership. They stayed the same, and issuing the credential triggered no request to the independent observer. A separate test confirmed that the scheduled publication does change those public records. The [W3C status list design](https://www.w3.org/TR/vc-bitstring-status-list/) explains how one list can cover many credentials.
+Give two test agents the same public settings. Admit just one to Grace Church. An outsider who knows both identifiers should be unable to tell which one was admitted from public records, status updates or lookup responses. Repeat with the very first member, during a busy period and after a suspension. Test public Home routing separately. A routing field such as `atl:estate` can expose an association with a host. It cannot establish membership in Grace Church.
 
-The test used an established issuer. An estate with no prior credentials can skip an empty update, so the first scheduled change could reveal that activity has begun. The separate Home routing field, `atl:estate`, can disclose a Home association. The proposal tests both cases. A passing issuance test alone cannot certify the privacy of an entire sign-in.
+This is a release requirement. Testing the individual components does not establish that a live installation protects the whole relationship. An issuer and a recipient who share their private records could reveal it.
 
 </details>
 
-### What if the organizer needs only a yes?
-
-For a workshop, “a current member” may be enough. A compatible [anonymous credential proof](/architecture/federation-and-anonymous-credentials) could establish that fact without giving the organizer Maya’s usual account identifier. This requires an issuer, holder and verifier that support the same privacy method. Sending the full membership credential discloses more. Limiting registration to one seat per person also needs a separate check.
+For some workshops, a simple “yes” is enough. A compatible [anonymous credential proof](/architecture/federation-and-anonymous-credentials) could establish current membership in this specific church without disclosing Maya’s usual identifier. That requires support from all three parties to the proof. The full credential shown here discloses more. Enforcing one seat per person would require a separate check.
 
 ## What earns Maya a seat?
 
-The organizer trusts AP1 to confirm membership. Maya authorizes a fresh reply. The organizer checks that the credential is current and applies the workshop’s admission rule. That combination of evidence, purpose and time is the **agentic trust context** for this decision.
+The organizer trusts Harbor to attest to membership **in Grace Church**. The church admitted Maya, her credential is current and she approved a fresh reply for this workshop. Together those facts, the purpose and the time form the **agentic trust context** for the decision.
 
-The organizer can now reserve a seat. Maya has given it no permission to browse her vault, publish her membership or act on her behalf.
+The organizer can reserve a seat. It has no permission to browse Maya’s vault, read the church roll or act on her behalf.
 
-[Follow the three credentials through AP1](/writing/how-verifiable-credentials-travel) · [See what stays with an agent when its software changes](/writing/the-agent-before-the-workload)
+[Follow the credential exchange](/writing/how-verifiable-credentials-travel) · [See how an agent keeps its identity when its software changes](/writing/the-agent-before-the-workload)

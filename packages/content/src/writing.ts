@@ -26,9 +26,9 @@ export interface Writing {
 const AUTHORED: readonly Writing[] = [
   {
     slug: 'membership-without-a-public-name',
-    title: 'Can Maya prove membership without a public name?',
+    title: 'Can Maya prove church membership without a public name?',
     description:
-      'Follow a workshop organizer checking the same membership two ways. Take the issuer’s website offline, then see what a stranger could learn.',
+      'Grace Church admits Maya. Its governing estate issues the credential. Try two ways an independent workshop organizer can check her membership privately.',
     kind: 'essay',
     date: '2026-12-28',
     file: 'membership-without-a-public-name.md',

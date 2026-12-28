@@ -1,14 +1,28 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, CircleHelp, X } from 'lucide-react';
+import { Check, CircleHelp, X, Church, Landmark, UserRound, TicketCheck, ChevronRight } from 'lucide-react';
 import s from './ProofComparison.module.css';
 
 const scenarios = [
   {
+    name: 'Wrong church',
+    question: 'Can a genuine credential fail?',
+    explanation: 'Yes. Harbor issued this credential for Riverside Church. The workshop needs Grace Church. Both churches use Harbor, so checking the signature alone would admit the wrong person.',
+    web: 'reject',
+    account: 'reject',
+  },
+  {
+    name: 'Wrong issuer',
+    question: 'Can any estate sign for Grace Church?',
+    explanation: 'This credential names Grace Church, but a different estate signed it. The organizer has no evidence authorizing that estate to issue for Grace Church. Both routes refuse it.',
+    web: 'reject',
+    account: 'reject',
+  },
+  {
     name: 'No public name',
     question: 'Can both proofs pass without a name?',
-    explanation: 'Yes, once they are in contact. AP1 can already issue and store the badge without a name. For this comparison the organizer asks only for membership. The public demo also asks for proof of name ownership.',
+    explanation: 'Yes. Maya and the organizer have made private contact. Harbor signed for the right church, the membership is current, and Maya can prove control of her agent without a name.',
     web: 'pass',
     account: 'pass',
   },
@@ -36,14 +50,14 @@ const scenarios = [
   {
     name: 'Revoked',
     question: 'What if the estate withdraws approval?',
-    explanation: 'The estate has revoked both versions. Each original signature may still check out. The website’s status list and the shared chain record now both show that the estate withdrew its approval.',
+    explanation: 'Grace Church ended the membership. Harbor revoked both credentials. Their signatures remain genuine, but their current status prevents the organizer from accepting either one.',
     web: 'reject',
     account: 'reject',
   },
   {
     name: 'Replayed',
     question: 'Can someone reuse Maya’s reply?',
-    explanation: 'The organization already accepted this presentation once. Its challenge was consumed. The verifier refuses a second use even if the credential is current. Maya can answer a new request.',
+    explanation: 'The organizer already accepted this presentation once. Its challenge was consumed. The verifier refuses a second use even if the credential is current. Maya can answer a new request.',
     web: 'reject',
     account: 'reject',
   },
@@ -56,23 +70,44 @@ const outcomes = {
 };
 
 const parts = {
+  church: {
+    label: 'Grace Church',
+    question: 'Who decides who belongs?',
+    explanation: 'The church records Maya’s acceptance and its admission decision privately. The credential identifies this organization by its own stable agent identifier, even if another church shares its name.',
+  },
+  estate: {
+    label: 'Harbor Estate',
+    question: 'Who signs for the church?',
+    explanation: 'Harbor governs Grace Church. It checks the active membership record, issues the credential to Maya and maintains its status. The organizer independently checks that Harbor may issue for this church.',
+  },
+  organizer: {
+    label: 'Organizer',
+    question: 'Who decides about the seat?',
+    explanation: 'The workshop organizer checks the church, issuer, current status and Maya’s one-time reply. It receives no access to the rest of the church’s membership roll.',
+  },
   maya: {
     label: 'Maya’s agent',
     question: 'Who is presenting?',
-    explanation: 'AP1 can issue Estate Member to Maya’s agent and save it in her vault without a public name. The live two-credential demo uses a name to find her. Here the organization is already in contact and asks only for membership. Both routes check current control of her agent.',
+    explanation: 'Maya holds Harbor’s signed statement of membership in Grace Church in her vault. She can present it without a public name. She approves the request before her agent signs a reply for this organizer.',
   },
   issuer: {
     label: 'Issuer website',
     question: 'What does the estate publish?',
-    explanation: 'The estate publishes its verification keys and signed lists of suspensions and revocations. The organization checks Maya’s saved credential against that public evidence. The estate can do this without hosting a personal website for Maya.',
+    explanation: 'The estate publishes its verification keys and signed lists of suspensions and revocations. The organizer checks Maya’s saved credential against that public evidence. The estate can do this without hosting a personal website for Maya.',
   },
   chain: {
     label: 'Chain record',
     question: 'Where is the credential?',
-    explanation: 'Maya keeps the credential privately. Along with it she shares the evidence needed to match it to a dated record. The verifier checks the issuer’s authority at that time and reads current status from the chain.',
+    explanation: 'Harbor publishes a scheduled batch digest. Maya holds the credential and its private inclusion evidence. The organizer checks the estate’s authority at issuance and the latest signed status update.',
   },
 };
 type Part = keyof typeof parts;
+const participants = [
+  ['church', Church, 'Admits Maya'],
+  ['estate', Landmark, 'Issues proof'],
+  ['maya', UserRound, 'Presents proof'],
+  ['organizer', TicketCheck, 'Checks proof'],
+] as const;
 
 function Illustration({ part }: { part: Part }) {
   return (
@@ -139,7 +174,7 @@ function Illustration({ part }: { part: Part }) {
 }
 
 export function ProofComparison() {
-  const [scenario, select] = useState(2);
+  const [scenario, select] = useState(0);
   const [part, inspect] = useState<Part | null>(null);
   const current = scenarios[scenario]!;
   const detail = part ? parts[part] : current;
@@ -153,7 +188,7 @@ export function ProofComparison() {
         onClick={() => inspect(null)}
         aria-controls="proof-explanation"
       >
-        <span>{kind === 'web' ? 'AP1 credential' : 'Proposed'}</span>
+        <span>{kind === 'web' ? 'Web route' : 'Account route'}</span>
         <b>{kind === 'web' ? 'Web issuer' : 'Account only'}</b>
         <strong><Icon size={17} strokeWidth={2.5} />{label}</strong>
       </button>
@@ -161,10 +196,20 @@ export function ProofComparison() {
   };
 
   return (
-    <figure id="proof-comparison" className={s.figure} aria-label="Estate Member verification simulation">
+    <figure id="proof-comparison" className={s.figure} aria-label="Church membership verification simulation">
       <div className={s.title}>
-        <span>Estate Member · Simulation</span>
-        <strong>Can Maya prove her membership?</strong>
+        <span>Church membership · Simulation</span>
+        <strong>Can Maya prove she belongs to Grace Church?</strong>
+      </div>
+      <div className={s.people} role="group" aria-label="How the credential travels">
+        {participants.map(([key, Icon, action], index) => (
+          <button key={key} type="button" aria-label={parts[key].label} aria-pressed={part === key}
+            onClick={() => inspect(part === key ? null : key)} aria-controls="proof-explanation">
+            <Icon size={23} aria-hidden="true" />
+            <span><b>{parts[key].label}</b>{action}</span>
+            {index < 3 && <ChevronRight aria-hidden="true" size={18} />}
+          </button>
+        ))}
       </div>
       <div className={s.choices} role="group" aria-label="Change the scenario">
         {scenarios.map(({ name }, i) => (
@@ -197,7 +242,7 @@ export function ProofComparison() {
           {route('account')}
         </div>
         <div id="proof-explanation" className={s.detail} role="region" aria-live="polite" aria-atomic="true" aria-label="Explanation">
-          <span>{part ? parts[part].label : 'Organization’s decision'}</span>
+          <span>{part ? parts[part].label : 'Organizer’s decision'}</span>
           <strong>{detail.question}</strong>
           <div>{detail.explanation}</div>
           {part && <button type="button" onClick={() => inspect(null)}>Back to results</button>}
@@ -206,7 +251,7 @@ export function ProofComparison() {
           </div>
         </div>
       </div>
-      <figcaption>Maya has no public name. Assume private contact and two separately issued credentials. Both routes check current control of her account. Select a symbol or result for details.</figcaption>
+      <figcaption>Both routes ask about Grace Church. Select a participant, symbol or result to explore the check. This simulation uses fictional records.</figcaption>
     </figure>
   );
 }
