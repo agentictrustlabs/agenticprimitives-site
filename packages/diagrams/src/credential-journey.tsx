@@ -25,7 +25,7 @@ export const vcPlaces: Record<VcScene, Partial<Record<VcSite, Place>>> = {
   verify: {
     vault: [470,128,sea], maya: [730,128,sea],
     agent: [322,250,sea], app: [600,250,rose,'Requester'], policy: [872,250,rose,'App decision'],
-    vp: [322,378,violet,'Holder proof'], vc: [600,378,brass,'Issuer signature'], trust: [872,378,blue,'Issuer authority'],
+    vp: [322,378,violet,'Holder proof'], vc: [600,378,brass,'Issuer signature'], trust: [872,378,blue,'Issuer trust'],
     memberCheck: [322,506,brass,'Estate Member'], emailCheck: [600,506,brass,'Email Verified'], nameCheck: [872,506,violet,'Name Registered'],
     status: [470,634,blue], registry: [730,634,violet],
   },

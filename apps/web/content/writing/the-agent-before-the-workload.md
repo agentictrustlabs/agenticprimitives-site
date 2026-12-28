@@ -22,7 +22,7 @@ Northstar illustrates the design. [AP1 Home today](#how-ap1-saves-a-credential-t
 
 ## What exists on the first day
 
-**Who signed in?** Maya. Home checks that the sign-in she used is authorized to manage Northstar’s invoice service. An email linked only for access to Home gives her no power to approve changes for the service.
+**Who signed in?** Maya. Home checks her sign-in and then checks whether the service account recognizes her as a custodian. An email linked only for access to Home gives her no power to approve changes for the service.
 
 **Who received approval?** The Invoice Processing Service. Northstar’s procurement team signs an **Approved Invoice Processor** credential identifying that service. Maya can approve sharing the proof with accounts payable without disclosing her sign-in address.
 
@@ -42,7 +42,7 @@ eip155:10:0x2222222222222222222222222222222222222222
 did:pkh:eip155:10:0x2222222222222222222222222222222222222222
 ```
 
-The account defines who can authorize an action and how custody can change. The identifier stays the same through an authorized handover. In the proposed exchange, each party uses `did:pkh` without a separate controller registry. Other systems may use `did:ethr` and record controller or delegate changes in an [Ethereum registry](https://eips.ethereum.org/EIPS/eip-1056).
+The account defines which signatures it accepts and how custody can change. The identifier stays the same through a handover. In the proposed exchange, each party uses `did:pkh` without a separate controller registry. Other systems may use `did:ethr` and record controller or delegate changes in an [Ethereum registry](https://eips.ethereum.org/EIPS/eip-1056).
 
 </details>
 
@@ -98,11 +98,11 @@ Northstar decides separately whether to list the service, who may look up its ad
 1. **Before the matcher is connected**, Maya shares the profile privately. A signed invitation identifies the service agent, specifies the intended recipient and tells accounts payable where to check for updates. There is no address for submitting an invoice yet.
 2. **When the matcher is ready**, Northstar publishes a signed service record for the invited team. It can include that record in a new invitation. Someone already invited can prove they are the intended recipient and retrieve the record through a shared resolver.
 3. **When the software moves**, Northstar signs an updated record. The resolver can return it but cannot rewrite its destination. The portal checks the signer, service identity, audience, version, expiry, status and endpoint proof before connecting.
-4. **When the relationship ends**, withdraw the discovery grant to stop future lookups. A client might remember the old address. Revoke authority to use the service independently and check it on every call.
+4. **When the relationship ends**, withdraw the discovery grant to stop future lookups. A client might remember the old address. Withdraw any separate grant to use the service, too. The service checks that grant on every call.
 
 **An invitation lets the team find the service. The invoice owner still decides whether the matcher can read invoice 17.**
 
-AP’s [private resolution demonstration](https://agenticprimitives-demo-resolution.pages.dev/) illustrates that boundary on a test network. [How resolution and authority differ](/writing/resolution-is-not-authority) explains the design.
+AP’s [private resolution demonstration](https://agenticprimitives-demo-resolution.pages.dev/) illustrates that boundary on a test network. [How discovery differs from permission to act](/writing/resolution-is-not-authority) explains the design.
 
 ## How do you advertise a capability before it can run?
 
@@ -143,22 +143,23 @@ The accounts payable portal asks, “Has procurement approved this service?” M
 1. **Procurement issues a credential.** Its signed statement identifies Northstar’s Invoice Processing Service as an approved processor. This verifiable credential (VC) stays in the service agent’s vault.
 2. **The portal requests proof.** It specifies the fact it needs, the intended recipient, a deadline and a one-time challenge.
 3. **Maya approves sharing.** The app uses the saved credential to produce a signed reply for that request. This fresh response is a verifiable presentation (VP).
-4. **The portal verifies the reply.** It checks that procurement is trusted for this role, the approval is current and the response came from someone authorized to act for the invoice service. It accepts the challenge once.
+4. **The portal checks the presentation.** It verifies the service agent’s signature on the VP, checks that the reply addresses this portal and meets the deadline, and accepts the challenge only once.
+5. **The portal checks the credential.** It verifies procurement’s signature on the VC, confirms that it trusts procurement to approve this service, and checks the claim, dates, suspension and revocation.
 
-The portal receives proof of approval. It never gets Maya’s sign-in code or access to the service’s vault.
+The portal learns that procurement approved this service. Maya keeps her sign-in private. The portal gains no access to the service’s vault, and the matcher still needs permission to read an invoice.
 
 ### Procurement changes its signing key
 
-Suppose procurement issues the credential in January and changes its signing key in March. In July the portal checks two different moments. Did procurement authorize the credential in January? Can the service present it today, and has procurement suspended or revoked it since then?
+Suppose procurement issues the credential in January and changes its signing key in March. In July the portal checks two different moments. Did procurement’s account accept the signature in January? Does the invoice service’s account accept this new presentation signature today? The portal also needs to know whether procurement has suspended or revoked the credential.
 
 <details>
 <summary>How to verify a presentation with no agent website</summary>
 
-In the proposed account-only exchange the issuer, holder and verifier all use `did:pkh`. The [W3C credential data model](https://www.w3.org/TR/vc-data-model-2.0/) supplies the structure. [EIP-712](https://eips.ethereum.org/EIPS/eip-712) specifies the typed data to sign. For a deployed smart account, [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) lets the verifier check whether the account accepts a signature. Resolving the DID alone cannot establish that authority.
+In the proposed account-only exchange the issuer, holder and verifier all use `did:pkh`. The [W3C credential data model](https://www.w3.org/TR/vc-data-model-2.0/) supplies the structure. [EIP-712](https://eips.ethereum.org/EIPS/eip-712) specifies the typed data to sign. For a deployed smart account, [ERC-1271](https://eips.ethereum.org/EIPS/eip-1271) lets the verifier check whether the account accepts a signature. Resolving `did:pkh` identifies the account to check. The verifier still has to check the signature against that account.
 
-A timestamped commitment to the signed credential can establish when it existed. The verifier uses historical chain evidence to check the issuer at that finalized block. It checks the holder’s authority, issuer trust, suspension and permanent revocation today. The credential and invoice stay private.
+A timestamped commitment to the signed credential can establish when it existed. The verifier checks the issuer signature against the issuer account’s rules at that finalized block. It uses the holder account’s current rules for the presentation signature. It checks issuer trust and credential status today. The original credential and invoice stay off the public chain.
 
-One candidate uses [Ethereum Attestation Service](https://github.com/ethereum-attestation-service/eas-contracts/blob/master/contracts/EAS.sol) for timestamping and revocation, with separate suspension records. Another batches issuance commitments. The holder carries an inclusion proof and fresh status pages that can be checked against published revocation and suspension lists. The verifier needs to support the issuer’s chosen approach. When status evidence gets too old, it must withhold access.
+One candidate uses [Ethereum Attestation Service](https://github.com/ethereum-attestation-service/eas-contracts/blob/master/contracts/EAS.sol) for timestamping and revocation, with separate suspension records. Another batches issuance commitments. The holder carries an inclusion proof and fresh status pages that can be checked against published revocation and suspension lists. The verifier needs to support the issuer’s chosen approach. When status evidence gets too old, the verifier cannot confirm the credential is current.
 
 The strict acceptance test goes beyond ordinary Home sign-in. Remove all agent-specific servers and DNS records, generate a fresh presentation and verify it. This requires an independently available authorized signer, a local copy of the credential, preloaded schemas and trust roots, and current and historical chain state. Email sign-in alone cannot meet that test if its shared services are offline.
 
@@ -166,7 +167,9 @@ The strict acceptance test goes beyond ordinary Home sign-in. Remove all agent-s
 
 ## Who can act before the matcher is connected?
 
-Maya lets her colleague Jules edit the service profile through March 31. This **delegation** names who may act for the service. Its **caveats** limit what Jules can do and for how long. Jules can edit the description, cannot read invoices or pay suppliers, and cannot pass the permission on.
+**Authority** comes from delegation and entitlements. A delegation says who may act for an agent and on what terms. An entitlement says what the owner of a resource allows that caller to do.
+
+Maya lets her colleague Jules edit the service profile through March 31. The **caveats** on that delegation limit what Jules can do and for how long. Jules can edit the description, cannot read invoices or pay suppliers, and cannot pass the permission on.
 
 ### Can one agent delegate to another?
 
@@ -228,7 +231,7 @@ The invoice service can use the shared runtime without publishing a web DID. If 
 
 | Resource | What a client learns |
 | --- | --- |
-| `https://invoices.example/.well-known/did.json` | The exact web DID, authorized public verification methods for the roles offered, and a link to the Agent Card |
+| `https://invoices.example/.well-known/did.json` | The exact web DID, public verification methods and their purposes, and a link to the Agent Card |
 | `https://invoices.example/.well-known/agent-card.json` | Advertised operations, input and output formats, security requirements and current interface URLs |
 | `https://invoices.example/api/a2a` | One possible message destination, provided the current card advertises it |
 
@@ -254,7 +257,7 @@ These protocols are choices for this example. For the AP implementation and its 
 | --- | --- | --- | --- |
 | AP1 Home today | A `did:web` issuer for Estate Member, Email Verified or Name Registered | The person’s agent, with a `did:pkh` holder proof when sharing | The issuer’s web keys and status information, a fresh holder proof for sharing and the verifier’s trust policy |
 | Proposed account only | Procurement issuer’s `did:pkh` | Invoice service’s `did:pkh` | Account-aware proof checks, shared chain state and current status. Even the verifier can use `did:pkh`. |
-| Proposed web subject | An issuer the partner accepts | Invoice service’s `did:web` | A credential naming the web subject, a holder proof authorized by that DID and evidence tying it to the correct account when required |
+| Proposed web subject | An issuer the partner accepts | Invoice service’s `did:web` | A credential naming the web subject, a holder signature checked against the DID document’s authentication key and evidence tying it to the correct account when required |
 
 A partner requiring a web issuer and one requiring a web subject are asking for different things. Reuse a credential whenever both policies accept it. When the signed identifier must change, the issuer must approve a separate credential. Keep the variants together privately so withdrawal of the underlying approval reaches both.
 
@@ -272,7 +275,7 @@ The new matcher proves which service it represents and runs a comparison using s
 
 | What Northstar keeps | What Northstar checks again |
 | --- | --- |
-| The service identity, vault and history | The replacement program’s identity and its authority to represent the service |
+| The service identity, vault and history | The replacement program’s identity and its delegation to act for the service |
 | Procurement’s current approval of the service | Any approval or test that covered a specific software version |
 | Relationships with invited teams | The new address and each team’s current lookup rights |
 | The record of the earlier read | Fresh permission from the owner for another read |
@@ -373,7 +376,7 @@ An **agentic trust context** is the evidence a decision maker accepts for a part
 
 Passing private screening leaves a question open. Is the service that procurement later approves the same candidate that qualified? If continuity matters, the parties can use a proof format that links both steps to the same application key. That deliberately connects the two events. Otherwise procurement needs to recheck the rating when it approves the service.
 
-Try the two decisions below. First qualify a candidate privately. Then request access to invoice 17. Select **Proof of approval (VP)** and see why procurement approval alone leaves the invoice locked.
+Try the two decisions below. First qualify a candidate privately. Then request access to invoice 17. Select **Proof of approval (VP)** and see why procurement approval alone leaves the invoice locked. With the matcher connected, try granting it one read. The decision changes even though the credential stays the same.
 
 ```story
 scene: agent-trust
@@ -383,10 +386,10 @@ For a real read, the document service assembles a short-lived trust context.
 
 | Question | Evidence for this request |
 | --- | --- |
-| Who is calling? | The matcher identifies itself and proves that it can act for Northstar’s Invoice Processing Service. |
-| Who approved the agent? | Procurement signed the credential. Its authority checks out at issuance and its approval is still current. |
-| Is this the right request? | The response is fresh, addressed to this verifier and bound to its challenge. The matcher’s delegation remains valid. |
-| What may happen next? | The invoice owner allows one read of invoice 17 to compare it with purchase order 42 before the deadline. Payment is outside the grant. |
+| Who is calling? | The matcher identifies itself. The document service checks its current delegation to act for Northstar’s Invoice Processing Service. |
+| Who approved the agent? | The portal trusts procurement for this claim. Procurement’s signature was valid at issuance and the credential is still current. |
+| Is this the right request? | The service agent’s presentation signature is valid now. The reply is fresh, addressed to this verifier and bound to its one-time challenge. |
+| What may happen next? | The invoice owner’s grant covers one read of invoice 17 for comparison with order 42. The document service checks the deadline and whether the read has already been used. Payment is outside the grant. |
 
 Record the decision, policy version, evidence references, time and outcome in a receipt. Keep private claims out of the receipt when a proof result suffices. Recheck the relevant facts when the task resumes or the software changes.
 

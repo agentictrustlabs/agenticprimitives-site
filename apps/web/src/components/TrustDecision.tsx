@@ -59,7 +59,7 @@ export function TrustDecision() {
         return 'A rating cannot establish which service Northstar approved. Request proof of approval (VP).';
       if (!running) return 'The invoice matcher is paused. The service can keep its approval.';
       if (!grant)
-        return 'The service is approved. The invoice owner must also authorize this matcher to read invoice 17.';
+        return 'The service’s approval checks out. The invoice owner must also authorize this matcher to read invoice 17.';
     }
     return null;
   }
@@ -144,8 +144,9 @@ export function TrustDecision() {
         </div>
       </div>
       <figcaption>
-        Illustrative policy only. It assumes compatible proof software, valid cryptography and a separate source of
-        status evidence. No invoice is accessed or paid.
+        This simulation assumes valid signatures, compatible proof software and a separate source of status evidence.
+        For the invoice check, assume Northstar has delegated matching to the connected program. The owner’s grant
+        controls the read. No invoice is accessed or paid.
       </figcaption>
     </figure>
   );

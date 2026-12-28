@@ -26,7 +26,7 @@ const steps = [
     location: 'Shared runtime',
     question: 'What runs on Maya’s behalf?',
     answer:
-      'AP1 runs the checks for her agent. It verifies the issuer, intended holder, claim, dates and current status before saving. Many agents can use the same service while keeping separate permissions.',
+      'AP1 runs the checks for Maya’s agent. It verifies Connect’s signature, checks issuer trust and confirms the holder, claim, dates, suspension and revocation status.',
   },
   {
     icon: Vault,
@@ -34,7 +34,7 @@ const steps = [
     location: 'Personal vault',
     question: 'Where does the credential stay?',
     answer:
-      'The runtime uses permission to write this record in her agent’s encrypted vault. Home can retrieve it later. If Maya approves sharing a proof, the recipient gets that proof and no access to her vault.',
+      'The runtime uses a separate grant to write this record in her agent’s encrypted vault. Home can retrieve it later. If Maya approves sharing a proof, the recipient gets that proof and no access to her vault.',
   },
 ] as const;
 

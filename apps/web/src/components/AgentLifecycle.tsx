@@ -25,7 +25,7 @@ const phases = [
     focus: 'verifier',
     heading: 'Prove who approved the service',
     caption:
-      'Procurement signs an approval for this service. Maya shares a fresh proof with accounts payable, which can check it before Northstar picks a matcher.',
+      'Procurement signs a credential for the service. With Maya’s consent, the service agent signs a fresh presentation for accounts payable. Both signatures can be checked before Northstar picks a matcher.',
   },
   {
     name: 'Delegate',
@@ -39,7 +39,7 @@ const phases = [
     focus: 'service',
     heading: 'Connect the invoice matcher',
     caption:
-      'Maya lets the software look up purchase order 42. To compare it with invoice 17, the matcher also needs permission from the invoice owner to read it once.',
+      'Maya delegates matching to this program. Purchasing lets it look up order 42. Reading invoice 17 also requires a one-time grant from the invoice owner.',
   },
   {
     name: 'Pause',
@@ -187,7 +187,7 @@ function detail(key: Actor, step: number, invited: boolean) {
           ? 'Procurement signed a credential identifying the invoice service. The original stays in the service’s vault. Procurement keeps the approval record.'
           : 'Procurement can approve the service agent before anyone connects a matcher. The credential records which agent the company trusts for this role.',
         check:
-          'Check the issuer’s authority at issuance and whether the approval is current, suspended or revoked.',
+          'Verify procurement’s signature at issuance. Check that procurement is trusted to approve this service and check the dates, suspension and revocation status.',
         rows: [
           ['Issuer', 'Procurement'],
           ['Subject', 'Invoice service'],
@@ -200,10 +200,10 @@ function detail(key: Actor, step: number, invited: boolean) {
         subtitle: 'Presentation verifier',
         value: approved ? 'Approval and fresh proof' : 'Request pending',
         description: approved
-          ? 'Maya approves sharing. The portal checks procurement’s credential and the service agent’s fresh reply. The portal gets no access to the vault.'
+          ? 'Maya consents to sharing. The portal verifies procurement’s credential and the service agent’s fresh presentation. The proof gives the portal no access to the vault.'
           : 'The portal asks whether procurement approved this agent to process invoices. A profile describes what the service offers but cannot establish approval.',
         check:
-          'Verify who replied, who the reply was intended for and whether it is fresh. Refuse a reused reply.',
+          'Check the holder’s signature, intended recipient, deadline and one-time challenge. Refuse a reused reply.',
         rows: [
           ['Approval', approved ? 'Verified' : 'No evidence'],
           ['Challenge', approved ? 'Consumed' : 'Not sent'],
@@ -227,7 +227,7 @@ function detail(key: Actor, step: number, invited: boolean) {
               ? 'The old matcher has lost access. A replacement must prove it serves the same agent and obtain its own permissions.'
               : 'The service agent’s identity and vault already work. The matcher will need permission to compare invoices with orders.',
         check: live
-          ? 'Verify that the software represents the service agent. Enforce the order and invoice permissions separately.'
+          ? 'Check the program’s delegation to act for the service. Then check the purchase order and invoice grants separately.'
           : 'Stopping the matcher leaves the agent’s credentials and vault available.',
         rows: [
           ...(replacement ? [['Old matcher', 'Access withdrawn']] : []),

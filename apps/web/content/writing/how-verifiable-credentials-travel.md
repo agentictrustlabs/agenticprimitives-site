@@ -4,7 +4,7 @@ Maya types a six-digit code from her usual inbox into AP1 Home. **Two credential
 
 A verifiable credential (VC) is a signed statement another party can check. In two recent AP1 tests, Home became usable in about 10 seconds after code entry. The whole first visit, from opening the page to holding all three credentials, took about 40 seconds. [See where the time goes](#where-the-time-goes).
 
-**Select a building** to inspect its inputs, checks and outputs. Follow a single issuer, switch to **Claim a name** for the payment and registration, or try **Request & verify** to share two credentials with one app. The simulation uses no real account or wallet. Its animation speed is independent of the measured times.
+**Select a building** to inspect its inputs, checks and outputs. Follow a single issuer, switch to **Claim a name** for the payment and registration, or try **Request & verify** to share two credentials with one app. The simulation uses fictional accounts. Its animation speed is independent of the measured times.
 
 ```story
 scene: credentials
@@ -44,11 +44,11 @@ The [email credential](https://ap1.agenticprimitives.net/credentials/EmailVerifi
 
 ## How AP1 signs each credential
 
-[AP1’s Connect service agent](https://ap1.agenticprimitives.net/a/0x9b3dee9f4efef3f0e3710afb9c1994990e5a9799/did.json) is the issuer of both estate credentials. Its public identifier leads to the verification keys. The issuing key stays with the estate’s signing service.
+[AP1’s Connect service agent](https://ap1.agenticprimitives.net/a/0x9b3dee9f4efef3f0e3710afb9c1994990e5a9799/did.json) is the issuer of both estate credentials. Resolving its decentralized identifier (DID) tells a verifier which public keys to use. The verifier checks a signature with the matching key and decides separately whether to trust Connect for this claim. The private signing key stays with the estate.
 
 1. **Reserve.** Connect records the evidence in its private issuer vault and reserves entries in the suspension and revocation lists. A retry can find work already under way.
 2. **Build.** Connect constructs a document with its issuer, holder, claim, validity dates and status references. Fingerprints identify the exact definition and policy used.
-3. **Approve.** An approver checks the evidence against the estate’s rules and signs a short-lived approval for that exact document. An authority service checks the approval and the estate’s delegation.
+3. **Approve.** An approver checks the evidence against the estate’s rules and signs a short-lived approval for that exact document. A separate service verifies that approval and checks the estate’s delegation to Connect.
 4. **Sign.** The estate signer checks the order. The key service checks the required signing evidence and signs with Connect’s issuing key. Each credential has its own signature and travels as a `vc+jwt`.
 
 ## Why a signed credential can still say “Being issued”
@@ -65,9 +65,11 @@ A receipt kept for a pending request can help finish that same issuance for up t
 
 When Connect delivers a credential, the **holder verifier** inside Maya’s agent checks it before saving it in her encrypted [personal vault](/writing/vault-is-the-record).
 
-1. **Who signed it?** The agent resolves the expected issuer’s public key and verifies the signature. It checks that the estate still authorizes Connect to issue this credential under this definition.
+1. **Who signed it?** The agent resolves the issuer’s DID, verifies the signature and checks that the estate still recognizes Connect as the issuer for this credential definition.
 2. **Who and what is it about?** The holder must match Maya’s agent. The type, claim, definition and policy must match what the agent requested. For membership it also checks the exact achievement.
 3. **Can it be used now?** The dates must be valid and the credential must pass both the suspension and revocation checks.
+
+A successful check establishes what the issuer signed. To save the credential, Maya’s agent also needs a grant to write that record in her vault.
 
 Home receives the result for each card. **Issued** means the agent holds a copy that passed verification on the latest read. The vault can still hold a signed copy after it expires or is revoked. If the agent cannot establish current status, Home reports **Could not be checked**.
 
@@ -79,7 +81,7 @@ Follow [Claim a name](/writing/how-verifiable-credentials-travel?view=claim#cred
 2. **Declare and pay.** If Maya’s agent has yet to declare its type, it can declare itself a Person and pay for its own first .me name in a single town transaction with one signature. The exception is specific to this case. A conflicting type still fails.
 3. **Register on AP Commons.** A relay checks the town message and carries the paid claim to Commons. Home can make one request that waits up to six seconds for the result and returns the registered owner. Maya can now own a name while the VC is still missing.
 4. **Prove the registration.** Her agent locates the original action and the finalized Commons registration. It prepares two proofs in parallel, one to enroll the registration and one to request the credential. The **Name issuer** checks the link between the chains, the current owner and the registration epoch, which identifies this period of ownership.
-5. **Deliver and save.** When the checks pass, the issuer can return the signed credential in the first reply. If delivery needs more time, the agent can resume using an offer reference. It checks issuer authority, signature, holder, dates, status and ownership before saving the credential.
+5. **Deliver and save.** When the checks pass, the issuer can return the signed credential in the first reply. If delivery needs more time, the agent can resume using an offer reference. Before saving, the agent checks that it trusts this issuer for name registrations. It verifies the signature, holder, dates, status and current ownership.
 
 The [naming policy](https://names.agenticprimitives.net/credentials/NameRegistered/1/policy.json) ties the credential to the registration. A transfer can change a later ownership check before the VC expires. If registration succeeded but the issuer could not confirm the evidence, Maya should retry the credential for the name she owns. She has no reason to pay twice.
 
@@ -103,11 +105,12 @@ In **Issue & store**, open **Compare the three Home cards** and compare **No fre
 
 [Credential Check](https://credential-check.agenticprimitives.net) asks for **Estate Member and Name Registered** together. Maya’s Email Verified credential stays private. Try [Request & verify](/writing/how-verifiable-credentials-travel?view=verify#credential-journey) with **Member + name** to step through the exchange.
 
-1. **Ask.** The app resolves Maya’s .me name to her agent. It sends a signed OpenID4VP request from one agent to the other. The query identifies both required credentials. The request specifies the recipient, return destination, expiry and a fresh one-time challenge.
-2. **Review.** Maya’s agent checks the request and looks up both unexpired credentials. Home shows the requester and the documents for review. Maya approves the exact pair for this request and authorizes the key that will present them. Declining discloses neither credential.
+1. **Ask.** The app looks up Maya’s .me name to find her agent. This lookup gives the app a destination. It sends a signed OpenID4VP request from one agent to the other. The query identifies both required credentials. The request specifies the recipient, return destination, expiry and a fresh one-time challenge.
+2. **Review.** Maya’s agent checks the request and looks up both unexpired credentials. Home shows the requester and the documents for review. Maya approves the exact pair for this request and confirms which key her agent will use to sign the reply. Declining discloses neither credential.
 3. **Present.** A verifiable presentation (VP) binds a credential to the holder and this exchange. Maya’s agent posts one response directly to the app. Its `vp_token` contains two signed `vp+jwt` presentations, one for each original VC. They share a holder, audience and challenge. Neither issuer has to issue a new VC.
 4. **Verify the holder.** The app consumes the open request once, matches its state and checks expiry, audience, challenge, the exact set of responses and holder signatures. Both presentations must come from the agent the app asked, under its current control.
 5. **Verify both VCs.** The app trusts AP1 Connect for the specific membership achievement and AP Commons naming for the Name Registered type. It resolves each issuer’s published key and checks the issuer signature, subject, dates, claim and suspension and revocation status. Both credentials must pass. A missing, expired or unverifiable name leaves the request unsatisfied even when membership passes.
+6. **Return the result.** Credential Check reports whether the evidence satisfies the request. A service that protects a resource makes its own access decision. For example, even after both credentials pass, Maya’s vault refuses to let an app read a record without a grant.
 
 ### What another requester can learn
 

@@ -15,28 +15,28 @@ const scenarios = [
   {
     name: 'Wrong issuer',
     question: 'Can any estate sign for Grace Church?',
-    explanation: 'This credential names Grace Church, but a different estate signed it. The organizer has no evidence authorizing that estate to issue for Grace Church. Both routes refuse it.',
+    explanation: 'This credential names Grace Church, but a different estate signed it. The organizer does not trust that estate to confirm Grace Church membership. Both routes refuse it.',
     web: 'reject',
     account: 'reject',
   },
   {
     name: 'No public name',
     question: 'Can both proofs pass without a name?',
-    explanation: 'Yes. Maya and the organizer have made private contact. Harbor signed for the right church, the membership is current, and Maya can prove control of her agent without a name.',
+    explanation: 'Yes. Maya can show control of her agent without a name. The organizer verifies Harbor’s claim and her fresh reply. If all ten seats are taken, Maya still has to wait.',
     web: 'pass',
     account: 'pass',
   },
   {
     name: 'Workload paused',
     question: 'Does Maya need a personal server?',
-    explanation: 'Maya’s dedicated software is paused. Shared Home services and the requester’s reply address still work. For the account route, Maya has an authorized signer and a private copy of the evidence.',
+    explanation: 'Maya’s dedicated software is paused. Shared Home services and the requester’s reply address still work. For the account route, Maya can sign through her account and has a private copy of the evidence.',
     web: 'pass',
     account: 'pass',
   },
   {
     name: 'Issuer site down',
     question: 'Why do the results differ?',
-    explanation: 'This verifier has no cached issuer keys or fresh status lists. It cannot reach the estate website. For the separately issued account credential it can still check the original approval and current status on the chain.',
+    explanation: 'This verifier has no cached issuer keys or fresh status lists. It cannot reach the estate website. For the account credential it can check the original signature and current status using shared chain data and Maya’s private evidence.',
     web: 'unknown',
     account: 'pass',
   },
@@ -50,7 +50,7 @@ const scenarios = [
   {
     name: 'Revoked',
     question: 'What if the estate withdraws approval?',
-    explanation: 'Grace Church ended the membership. Harbor revoked both credentials. Their signatures remain genuine, but their current status prevents the organizer from accepting either one.',
+    explanation: 'Grace Church ended the membership. Harbor revoked the credential in each example. Their signatures remain genuine, but their current status prevents the organizer from accepting either one.',
     web: 'reject',
     account: 'reject',
   },
@@ -83,7 +83,7 @@ const parts = {
   organizer: {
     label: 'Organizer',
     question: 'Who decides about the seat?',
-    explanation: 'The workshop organizer checks the church, issuer, current status and Maya’s one-time reply. It receives no access to the rest of the church’s membership roll.',
+    explanation: 'The organizer verifies the membership claim and Maya’s one-time reply. Then it checks whether any seats remain. The organizer never needs access to the church’s full membership roll.',
   },
   maya: {
     label: 'Maya’s agent',
@@ -93,12 +93,12 @@ const parts = {
   issuer: {
     label: 'Issuer website',
     question: 'What does the estate publish?',
-    explanation: 'The estate publishes its verification keys and signed lists of suspensions and revocations. The organizer checks Maya’s saved credential against that public evidence. The estate can do this without hosting a personal website for Maya.',
+    explanation: 'Resolving Harbor’s web DID returns its verification keys. The organizer uses the matching key to check Harbor’s signature. It also checks issuer trust and fresh suspension and revocation lists.',
   },
   chain: {
     label: 'Chain record',
     question: 'Where is the credential?',
-    explanation: 'Harbor publishes a scheduled batch digest. Maya holds the credential and its private inclusion evidence. The organizer checks the estate’s authority at issuance and the latest signed status update.',
+    explanation: 'Harbor publishes a scheduled batch digest. Maya holds the credential and its private inclusion evidence. The organizer checks Harbor’s signature against its account at issuance and checks the latest signed status update.',
   },
 };
 type Part = keyof typeof parts;
@@ -242,7 +242,7 @@ export function ProofComparison() {
           {route('account')}
         </div>
         <div id="proof-explanation" className={s.detail} role="region" aria-live="polite" aria-atomic="true" aria-label="Explanation">
-          <span>{part ? parts[part].label : 'Organizer’s decision'}</span>
+          <span>{part ? parts[part].label : 'Proof check'}</span>
           <strong>{detail.question}</strong>
           <div>{detail.explanation}</div>
           {part && <button type="button" onClick={() => inspect(null)}>Back to results</button>}

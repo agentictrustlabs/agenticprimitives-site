@@ -73,7 +73,7 @@ function estate(kind: 'member' | 'email'): VcStep[] {
     { title: membership ? 'Deliver membership' : 'Deliver email', from: kind, to: 'agent', packet: label,
       detail: 'Once a confirmed publication covers its entries, the ' + issuer + ' returns the signed ' + label + ' credential to Maya’s agent.' },
     { title: membership ? 'Verify membership' : 'Verify email', from: 'agent', to: 'local', packet: label,
-      detail: 'The verifier inside Maya’s agent checks the issuer, signature, holder, dates and policy. It checks Connect’s authority for ' + (membership ? 'this membership achievement.' : 'the estate’s mailbox claim.') },
+      detail: 'The verifier inside Maya’s agent checks the issuer, signature, holder, dates and policy. It checks that the estate recognizes Connect as the issuer for ' + (membership ? 'this membership achievement.' : 'the estate’s mailbox claim.') },
     { title: membership ? 'Check member status' : 'Check email status', from: 'status', to: 'local', packet: 'Two status lists',
       detail: 'The holder verifier checks the signed suspension and revocation entries for ' + label + '. An unreadable or stale list leaves the result unknown.' },
     { title: membership ? 'Save membership' : 'Save email', from: 'agent', to: 'vault', packet: label,
@@ -102,7 +102,7 @@ const naming: VcStep[] = [
   { title: 'Issue the name VC', from: 'name', to: 'agent', packet: 'Name Registered',
     detail: 'AP Commons naming signs with its own key. When the delivery checks pass, the issuer returns the VC in the registration reply. Otherwise the agent can use the saved offer reference later.' },
   { title: 'Verify the name', from: 'agent', to: 'local', packet: 'Name Registered',
-    detail: 'The holder verifier checks the naming issuer’s authority, signature, holder and dates. It also checks current ownership and epoch on Commons.' },
+    detail: 'Maya’s agent checks that it trusts the naming issuer, verifies the signature and matches the holder and dates. It checks current ownership and epoch on Commons.' },
   { title: 'Read name status', from: 'status', to: 'local', packet: 'Naming status lists',
     detail: 'The holder needs current suspension and revocation evidence for the name issuer. A missing list means that validity is unknown. Buying the same name again would not fix it.' },
   { title: 'Save the name VC', from: 'agent', to: 'vault', packet: 'Name Registered',
@@ -147,8 +147,8 @@ export function verificationSteps(kind: VcType | 'pair', format: VcFormat, test:
   steps.push(
     { title: 'Inspect the VC', from: vp ? 'vp' : 'app', to: 'vc', packet: 'Issuer-signed VC',
       detail: 'The VC verifier checks the signed document against the expected issuer, credential definition, policy, holder and validity dates. It must verify the issuer signature even inside a valid VP.' },
-    { title: 'Establish trust', from: 'trust', to: 'vc', packet: 'Keys and authority',
-      detail: 'The verifier resolves ' + signedBy + '’s authorized key and verifies the signature. It checks the issuer’s authority for this exact type under a trust root the app accepts.' },
+    { title: 'Establish trust', from: 'trust', to: 'vc', packet: 'Keys and trust',
+      detail: 'The verifier uses ' + signedBy + '’s published key to check the signature. It checks the issuer’s accreditation for this credential type against the app’s trust policy.' },
     { title: 'Test the claim', from: 'vc', to: verifier, packet: label,
       detail: 'The ' + vcLabels[verifier] + ' checks ' + claim + '. ' + (kind === 'member' ? 'A generic Open Badge is insufficient.' : kind === 'email' ? 'This cannot establish a particular address or domain.' : 'A name that points at an agent can have a different owner.') },
   );
@@ -160,7 +160,7 @@ export function verificationSteps(kind: VcType | 'pair', format: VcFormat, test:
     detail: 'The verifier checks the issuer’s signed lists for suspension and revocation, including purpose, index and freshness. It does not send Maya’s credential to the issuer.' });
   if (test === 'Revoked' || test === 'Status unavailable') return [...steps, test === 'Revoked'
     ? { title: 'Refuse the credential', from: verifier, to: 'policy', packet: 'Revoked', result: 'stop', detail: 'A current list marks this credential revoked. The signature can still be valid, but the claim is unusable.' }
-    : { title: 'Defer the decision', from: verifier, to: 'policy', packet: 'Status unknown', result: 'wait', detail: 'The verifier lacks a current signed list. The app waits for an authoritative result and grants no access on this evidence.' }];
+    : { title: 'Defer the decision', from: verifier, to: 'policy', packet: 'Status unknown', result: 'wait', detail: 'The verifier needs a fresh, signed list. The app withholds access until it can confirm status.' }];
   steps.push(
     { title: 'Return the checks', from: verifier, to: 'policy', packet: vp ? 'Claim + holder verified' : 'Claim verified',
       detail: vp ? 'The verifier consumes the challenge once and returns the verified claim and holder result to the app’s policy.' : 'The verifier confirms the issuer’s claim. The file still leaves control of the holder account unproven.' },
@@ -186,7 +186,7 @@ function credentialCheckSteps(test: VcTest): VcStep[] {
     detail: 'Maya declines. Her agent sends a denial to the requester. Neither credential is shared.' }];
   steps.push(
     { title: 'Approve one request', from: 'maya', to: 'agent', packet: 'Key binding and approval',
-      detail: 'Maya authorizes the presentation key for her agent and approves this exact set for this recipient. The presenter checks and consumes that approval before signing.' },
+      detail: 'Maya confirms the key her agent will use and approves this exact set for this recipient. The presenter checks and consumes that approval before signing.' },
     { title: 'Present both VCs', from: 'agent', to: 'app', packet: 'Two VPs in one response',
       detail: 'The agent posts one response directly to Credential Check. Its vp_token contains a separate signed presentation for each credential. Both use the same recipient and challenge.' },
     { title: 'Match the request', from: 'app', to: 'vp', packet: 'One-time request',
@@ -198,7 +198,7 @@ function credentialCheckSteps(test: VcTest): VcStep[] {
     { title: 'Check both issuers', from: 'vp', to: 'vc', packet: 'Two original VCs',
       detail: 'The presentations must belong to the same agent the app asked. Each contains its original issuer-signed credential. A valid holder signature cannot replace either issuer signature.' },
     { title: 'Resolve issuer keys', from: 'trust', to: 'vc', packet: 'Two public DID documents',
-      detail: 'This app is configured to trust AP1 Connect for membership and AP Commons naming for the name. It resolves their published assertion keys and checks signatures and dates.' },
+      detail: 'DID resolution gives the app each issuer’s verification key. The app checks signatures and dates. Its own policy trusts Connect for membership and AP Commons naming for the name.' },
     { title: 'Match membership', from: 'vc', to: 'memberCheck', packet: 'Estate Member',
       detail: 'The app checks the exact membership achievement and its subject. A different badge cannot satisfy this request.' },
     { title: 'Read estate status', from: 'status', to: 'memberCheck', packet: 'AP1 status lists',
