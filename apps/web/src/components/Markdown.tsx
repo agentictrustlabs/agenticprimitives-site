@@ -6,6 +6,7 @@ import { Mermaid } from '@/components/Mermaid';
 import { TownStory } from '@/components/TownStory';
 import { PersonVault } from '@/components/PersonVault';
 import { TrustDecision } from '@/components/TrustDecision';
+import { ProofComparison } from './ProofComparison';
 import { AgentLifecycle } from '@/components/AgentLifecycle';
 import { CredentialStory } from '@/components/CredentialStory';
 import { CredentialTiming } from '@/components/CredentialTiming';
@@ -110,6 +111,7 @@ export function Markdown({ source, stackTables = false }: { source: string; stac
             // The player is drawn on the dark panel the example pages use, and breaks out of the prose column so the
             // picture can be read.
             const opts = Object.fromEntries(code.split('\n').map((l) => l.split(':').map((x) => x.trim())).filter((kv) => kv[0]).map(([k, ...v]) => [k, v.join(':')]));
+            if (opts.scene === 'proof-comparison') return <ProofComparison key={i} />;
             if (opts.scene === 'person-vault') return <PersonVault key={i} />;
             if (opts.scene === 'agent-trust') return <TrustDecision key={i} />;
             if (opts.scene === 'before-workload') return <AgentLifecycle key={i} />;

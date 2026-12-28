@@ -25,6 +25,18 @@ export interface Writing {
 /** Standalone essays, then the 21-day "The missing layer" series. Full text lives on this site. */
 const AUTHORED: readonly Writing[] = [
   {
+    slug: 'membership-without-a-public-name',
+    title: 'Can Maya prove membership without a public name?',
+    description:
+      'Follow a workshop organizer checking the same membership two ways. Take the issuer’s website offline, then see what a stranger could learn.',
+    kind: 'essay',
+    date: '2026-12-28',
+    file: 'membership-without-a-public-name.md',
+    map: '/writing/membership-proof.png',
+    mapAnchor: 'proof-comparison',
+    stackTables: true,
+  },
+  {
     slug: 'the-agent-before-the-workload',
     title: 'One agent, even as the software changes',
     description:
