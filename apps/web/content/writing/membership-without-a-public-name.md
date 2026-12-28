@@ -4,7 +4,7 @@ Grace Church has paid for ten places at a community first-aid workshop. The orga
 
 Maya has never registered a public name for her agent. She signs in to Home with her email and opens her private vault. Inside is a credential that says she belongs to **Grace Church**. The signature on it belongs to **Harbor Estate**.
 
-Why would a church accept a membership record signed by someone else?
+How can the workshop organizer tell whether Harbor can speak for Grace Church?
 
 ## The church decides who belongs
 
@@ -54,7 +54,7 @@ scene: proof-comparison
 
 [How verifiable credentials travel](/writing/how-verifiable-credentials-travel) explains the web-based exchange. To use that architecture here, Harbor would issue a distinct organization membership credential. Maya could receive and store it without registering a public name because the credential can identify her by her agent account.
 
-A name-based lookup would be inconvenient for Maya. The organizer could instead send a signed request through an authorized private contact. Home could present the approved credential through its shared service and deliver the reply to the organizer’s secure web address. Maya would need no personal server.
+The organizer cannot find Maya by a public name she never registered. With her permission, the organizer could send a signed request through a private contact instead. Home could present the approved credential through its shared service and deliver the reply to the organizer’s secure web address. Maya would need no personal server.
 
 The organizer would check Harbor’s published verification key and signed status lists. In our outage simulation, the organizer has no cached key or fresh status lists, so it has to wait. A verifier with sufficient current evidence could finish.
 
@@ -76,6 +76,14 @@ The web route can use a `did:web` issuer, a `did:pkh` holder, a signed web reque
 A web DID and Agent Card can help a partner find a service later. The organizer still verifies who may issue for this church. The [W3C credential model](https://www.w3.org/TR/vc-data-model-2.0/) separates the issuer, the credential subject and the person or agent presenting evidence.
 
 </details>
+
+## What we tested
+
+In a local prototype, we gave the workshop a genuine signature from Harbor on a credential for **Riverside Church**. Harbor serves both churches. The workshop refused the credential because its agreement specified Grace Church. It also refused a credential naming Grace Church when the wrong estate signed it.
+
+Then we changed Maya’s passkey. A reply she had signed just before the change was still in transit. The organizer refused it. Maya approved a fresh reply with her new passkey and the organizer accepted it. **Grace Church did nothing, and Harbor issued nothing new.** Maya’s membership had stayed the same.
+
+In a separate test we added a web address for Maya’s agent, moved the software twice and withdrew the address. The same signed church credential worked throughout. These tests used fictional participants, local authority records and simulated routing. Issuing private church credentials to real people still requires the privacy checks below.
 
 ## Can a stranger discover the relationship?
 
